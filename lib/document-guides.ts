@@ -169,12 +169,8 @@ export const documentGuides: DocumentGuide[] = [
             "货还在工厂时就问这个账户在不在。账户里的产品信息和进口商信息，必须是商业发票和提单将要写的那些信息。货物证书必须和这两份文件一致。用简称开的户，或用发票上不会出现的品名开的户，要在申请货物证书之前改好，而不是等吉达已经读过一次之后。",
           ),
           P(
-            "The importer is also the party named when a marking rule applies. Since 1 October 2026, the Saudi Arabia page says products under ten technical regulations must show the importer's name and commercial registration number. The ten regulations are listed in the next paragraph. Whether this product is one of them is a question for the HS code and for the clearance partner, not a conclusion this page can make.",
-            "涉及标识要求时，写上的也是这个进口商。沙特页写明：自 2026 年 10 月 1 日起，10 项技术法规下的产品须标注进口商名称和商业登记号。这 10 项列在下一段。这票货是不是其中之一，问 HS 编码和清关伙伴，不是本页能下的结论。",
-          ),
-          P(
-            "From 1 October 2026, products under ten technical regulations must carry the Saudi supplier's name and commercial registration (CR) number on the product itself: LPG tankers; watercraft; tanks; trailers and semi-trailers; electrical self-balancing boards; simple pressure vessels; child restraint systems and strollers; building materials part 3 (hydraulic links); solar photovoltaic systems; and electrical lifts for buildings and facilities. The supplier is the Saudi importer or local manufacturer, not the overseas factory — get the exact registered name and CR number from the Saudi customer before production, and check with the clearance partner whether the product falls under one of the ten.",
-            "自 2026 年 10 月 1 日起，十项技术法规覆盖的产品须在产品本体上标明沙特供应商（进口商或本地制造商）的名称与商业登记号（CR 号）：LPG 罐车、水上器具、罐体、挂车与半挂车、电动平衡车、简单压力容器、儿童约束系统与婴儿车、建材第三部分（水硬性胶凝材料）、太阳能光伏系统、建筑物与设施用电梯。供应商是沙特进口商或本地制造商，不是海外工厂——生产前向沙特客户拿到准确的注册名称与 CR 号，并请清关伙伴确认产品是否属于这十项之一。",
+            "The importer is also the party named when a marking rule applies. Since 1 October 2026, the Saudi Arabia page says products under ten technical regulations must show the importer's name and commercial registration number. This note does not list those ten regulations. They are not listed on that page either. Whether this product is one of them is a question for the HS code and for the clearance partner, not a conclusion this page can make.",
+            "涉及标识要求时，写上的也是这个进口商。沙特页写明：自 2026 年 10 月 1 日起，10 项技术法规下的产品须标注进口商名称和商业登记号。本篇不列出那 10 项。沙特页也没有逐项列出。这票货是不是其中之一，问 HS 编码和清关伙伴，不是本页能下的结论。",
           ),
         ],
       },
