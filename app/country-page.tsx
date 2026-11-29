@@ -31,6 +31,8 @@ export default function CountryPage({
   const faqs = countryFaqs(country, stats, today, lang);
   const publishedGuides = new Set(getGuides().map((guide) => guide.slug));
   const hasFreeDays = stats.origins.some((o) => o.freeDays);
+  const hq = stats.containers["40HC"];
+  const transitRange = country.transit ? pick(country.transit.range) : "";
   return (
     <SubpageShell lang={lang} className="guide-page country-page" languageHref={href(country.slug, !zh)}>
       <JsonLd data={countryJsonLd(country, stats, today, lang)} />
@@ -43,6 +45,16 @@ export default function CountryPage({
         <p className="guide-meta">
           RedSeaRate · {t("Prices updated", "价格更新于")} <time dateTime={today}>{today}</time>
         </p>
+
+        {country.summary && <p className="country-summary">{pick(country.summary)}</p>}
+        {country.slug === "shipping-from-china-to-saudi-arabia" && hq && (
+          <p className="country-summary">
+            {t(
+              `China to Saudi Arabia shipping price (ocean freight, port-to-port to Jeddah): 40HQ median ${money(hq.median)} per container, ${hq.count} quotes, as of ${today}. Transit ${transitRange}. Excludes origin and destination charges, duty and VAT.`,
+              `中国到沙特海运价格（海运费，港到港，至吉达）：40HQ 中位数 ${money(hq.median)} /柜，${hq.count} 条报价，截至 ${today}。航程 ${transitRange}。不含起运港和目的港费用、关税和增值税。`,
+            )}
+          </p>
+        )}
 
         <div className="answer-box">
           {faqs.slice(0, 2).map((f) => <p key={f.q}>{f.a}</p>)}

@@ -9,6 +9,7 @@ export type Country = {
   destination: (typeof destinations)[number]["id"];
   name: Localized;
   title: Localized;
+  summary?: Localized;
   transit: { range: Localized; note: Localized } | null;
   documents: Localized[];
   taxes: Localized | null;
@@ -112,6 +113,10 @@ export const countries: Country[] = [
     title: L(
       "Shipping from China to Jordan: Aqaba Rates, Transit & Customs",
       "中国到约旦海运：亚喀巴 40HQ 运价、航程与清关",
+    ),
+    summary: L(
+      "Shipping from China to Jordan goes through Aqaba, Jordan's only seaport. Ocean freight takes 20-35 days port to port (direct about 20-28 days, transhipment adds 3-7 days). Outside the Aqaba Special Economic Zone duty is commonly 5% (0-30%) plus 16% general sales tax; inside ASEZA a flat 5% applies. Current 40HQ price: see below.",
+      "中国发往约旦的货物都经亚喀巴港，那是约旦唯一的海港。海运港到港需 20-35 天（直达约 20-28 天，中转增加 3-7 天）。亚喀巴经济特区以外，关税通常 5%（0-30%）外加 16% 一般销售税；特区内统一 5%。当前 40HQ 运价见下方。",
     ),
     transit: {
       range: L("20–35 days", "20–35 天"),

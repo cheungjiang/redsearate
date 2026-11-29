@@ -1658,12 +1658,20 @@
       ],
       "status": "publish",
       "published": "2026-11-10",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "order": 4,
       "body": [
         {
           "type": "heading2",
           "text": "A process note, not clearance advice"
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "SABER certificate requirements for Jeddah, in short. Every shipment to Saudi Arabia needs a SABER Shipment Certificate (SCoC): SAR 350 before VAT, valid 90 days, and it must match the bill of lading and commercial invoice. Regulated products also need a Product Certificate of Conformity (PCoC) registered on SABER, valid for up to 1 year. Non-regulated products use an importer self-declaration. The HS code decides which applies."
+            }
+          ]
         },
         {
           "type": "paragraph",
@@ -1683,7 +1691,7 @@
         },
         {
           "type": "heading2",
-          "text": "Step 1: check the HS code"
+          "text": "Step 1: check the HS code (does the product need SABER certificate requirements?)"
         },
         {
           "type": "paragraph",
@@ -1711,7 +1719,7 @@
         },
         {
           "type": "heading2",
-          "text": "Step 2: the importer opens SABER"
+          "text": "Step 2: the importer opens the SABER account"
         },
         {
           "type": "paragraph",
@@ -1747,7 +1755,7 @@
         },
         {
           "type": "heading2",
-          "text": "Step 3: the product certificate"
+          "text": "Step 3: the product certificate (PCoC)"
         },
         {
           "type": "paragraph",
@@ -1775,7 +1783,7 @@
         },
         {
           "type": "heading2",
-          "text": "Step 4: the shipment certificate"
+          "text": "Step 4: the SABER shipment certificate (SCoC)"
         },
         {
           "type": "paragraph",
@@ -1803,7 +1811,7 @@
         },
         {
           "type": "heading2",
-          "text": "Step 5: Jeddah customs reads it"
+          "text": "Step 5: Jeddah customs reads the SABER document"
         },
         {
           "type": "paragraph",
@@ -1957,12 +1965,20 @@
       ],
       "status": "publish",
       "published": "2026-11-10",
-      "updated": "2026-11-28",
+      "updated": "2026-11-29",
       "order": 4,
       "body": [
         {
           "type": "heading2",
           "text": "这是流程说明，不是清关意见"
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "运往吉达的 SABER 证书要求，简要版。每一票运往沙特的货物都需要 SABER 装运证书（SCoC）：SAR 350（不含增值税），有效期 90 天，必须与提单和商业发票一致。受监管产品还需要在 SABER 上登记产品合格证书（PCoC），有效期最长 1 年。非受监管产品使用进口商自我声明。具体适用哪一种，由 HS 编码决定。"
+            }
+          ]
         },
         {
           "type": "paragraph",
@@ -1982,7 +1998,7 @@
         },
         {
           "type": "heading2",
-          "text": "第 1 步：核对 HS 编码"
+          "text": "第 1 步：确认 HS 编码（产品是否需要 SABER 证书）"
         },
         {
           "type": "paragraph",
@@ -2010,7 +2026,7 @@
         },
         {
           "type": "heading2",
-          "text": "第 2 步：进口商开设 SABER"
+          "text": "第 2 步：进口商开通 SABER 账户"
         },
         {
           "type": "paragraph",
@@ -2046,7 +2062,7 @@
         },
         {
           "type": "heading2",
-          "text": "第 3 步：产品符合性证书"
+          "text": "第 3 步：产品合格证书（PCoC）"
         },
         {
           "type": "paragraph",
@@ -2074,7 +2090,7 @@
         },
         {
           "type": "heading2",
-          "text": "第 4 步：货物符合性证书"
+          "text": "第 4 步：SABER 装运证书（SCoC）"
         },
         {
           "type": "paragraph",
@@ -2102,7 +2118,7 @@
         },
         {
           "type": "heading2",
-          "text": "第 5 步：吉达海关读取证书"
+          "text": "第 5 步：吉达海关核验 SABER 单证"
         },
         {
           "type": "paragraph",
@@ -4616,18 +4632,18 @@
       ],
       "status": "publish",
       "published": "2026-11-22",
-      "updated": "2026-11-22",
+      "updated": "2026-11-29",
       "order": 9,
       "body": [
         {
           "type": "heading2",
-          "text": "The one-line difference"
+          "text": "DDP vs DAP: what is the difference?"
         },
         {
           "type": "paragraph",
           "richText": [
             {
-              "text": "DAP and DDP are both delivery terms. Under DAP, the seller delivers the goods to the named place and the buyer handles import clearance and pays duty and VAT. Under DDP, the seller delivers to the named place and also handles import clearance and pays duty and VAT. The delivery point can be the same; the difference is who owns the import file and the tax liability."
+              "text": "DDP vs DAP in one answer: under DAP the seller delivers to the named place and the buyer handles import clearance and pays duty and VAT. Under DDP the seller delivers to the named place and also handles import clearance and pays duty and VAT. The delivery point can be the same. What changes is who owns the import file and the tax liability."
             }
           ]
         },
@@ -4927,18 +4943,18 @@
       ],
       "status": "publish",
       "published": "2026-11-22",
-      "updated": "2026-11-22",
+      "updated": "2026-11-29",
       "order": 9,
       "body": [
         {
           "type": "heading2",
-          "text": "一句话区别"
+          "text": "DDP 和 DAP 有什么区别？"
         },
         {
           "type": "paragraph",
           "richText": [
             {
-              "text": "DAP 和 DDP 都是交货条款。DAP 下，卖方把货送到指定地点，买方负责进口清关并支付关税和增值税。DDP 下，卖方送到指定地点，同时负责进口清关并支付关税和增值税。交货点可以一样，差别在于谁承担进口申报和税负。"
+              "text": "DDP 和 DAP，一句话回答：DAP 下，卖方把货送到指定地点，买方办理进口清关并缴纳关税和增值税。DDP 下，卖方送到指定地点，同时办理进口清关并缴纳关税和增值税。交货地点可以相同，区别在于谁持有进口文件、谁承担税务责任。"
             }
           ]
         },
@@ -5238,12 +5254,20 @@
       ],
       "status": "publish",
       "published": "2026-11-22",
-      "updated": "2026-11-22",
+      "updated": "2026-11-29",
       "order": 10,
       "body": [
         {
           "type": "heading2",
           "text": "Why it is a separate booking"
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "Shipping batteries by sea to the Red Sea, in short. Batteries are dangerous goods and need a separate carrier acceptance under the IMDG Code before booking, not just an extra fee. You need the right UN number (for example UN3480 for lithium-ion batteries shipped alone, UN3481 when packed with or contained in equipment), the MSDS, the UN38.3 test summary, a dangerous goods declaration and the carrier's DG approval. A route that tranships through a hub can be refused even if the origin booking is accepted, so ask whether the transhipment port has confirmed acceptance in writing."
+            }
+          ]
         },
         {
           "type": "paragraph",
@@ -5394,6 +5418,14 @@
           "richText": [
             {
               "text": "Red Sea routings can involve a transhipment at Jeddah, Jebel Ali, Djibouti, Colombo or Singapore. Each hub has its own DG rules. War-risk insurance and the carrier's war-risk surcharge are separate from the DG acceptance, but both can affect whether the booking is commercially viable."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "Jebel Ali is one of the hubs where Red Sea services can tranship. Each hub has its own dangerous goods rules, so confirm acceptance for your UN number and class in writing before booking."
             }
           ]
         },
@@ -5605,12 +5637,20 @@
       ],
       "status": "publish",
       "published": "2026-11-22",
-      "updated": "2026-11-22",
+      "updated": "2026-11-29",
       "order": 10,
       "body": [
         {
           "type": "heading2",
           "text": "为什么是单独订舱"
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "电池海运到红海航线，简要版。电池属于危险品，订舱前需要按 IMDG 规则单独获得船公司接受，而不仅仅是多收一笔费用。需要正确的 UN 编号（例如单独运输的锂离子电池为 UN3480，与设备包装或安装在设备内的为 UN3481）、MSDS、UN38.3 测试摘要、危险品申报单和船公司的危险品批准。经枢纽港中转的航线，即使起运港订舱被接受，也可能被拒，所以要问清中转港是否已书面确认接受。"
+            }
+          ]
         },
         {
           "type": "paragraph",
@@ -5761,6 +5801,14 @@
           "richText": [
             {
               "text": "红海航线可能经吉达、杰贝阿里、吉布提、科伦坡或新加坡中转，每个枢纽有自己的危险品规则。战争风险保险和船公司的战争风险附加费与危险品接收是两件事，但都会影响这票货是否划算。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "杰贝阿里是红海航线可能中转的枢纽港之一。每个枢纽港都有自己的危险品规则，订舱前请就你的 UN 编号和类别取得书面确认。"
             }
           ]
         },
