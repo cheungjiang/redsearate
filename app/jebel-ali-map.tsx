@@ -5,7 +5,7 @@ import {
   JEBEL_ALI_ROUTE_START,
 } from "../lib/jebel-ali-land";
 
-export function JebelAliMap({ lang }: { lang: "en" | "zh" }) {
+export function JebelAliMap({ lang }: { lang: "en" | "zh" | "ar" }) {
   const zh = lang === "zh";
   const label = zh
     ? "从中国沿海经马六甲海峡、阿拉伯海和霍尔木兹海峡到杰贝阿里的路线示意"

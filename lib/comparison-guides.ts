@@ -1,6 +1,6 @@
 import type { Guide } from "./content.ts";
 
-const L = (en: string, zh: string) => ({ en, zh });
+const L = (en: string, zh: string, ar?: string) => (ar === undefined ? { en, zh } : { en, zh, ar });
 const P = (en: string, zh: string) => ({ kind: "p" as const, text: L(en, zh) });
 const UL = (items: [string, string][]) => ({ kind: "ul" as const, items: items.map(([en, zh]) => L(en, zh)) });
 const LINKS = (items: [string, string, string][]) => ({

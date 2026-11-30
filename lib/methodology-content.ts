@@ -3,7 +3,7 @@ import type { GuideBlock, GuideSection, Localized } from "./content.ts";
 // Seed copy for /methodology/. The page reads the bilingual document from the
 // Notion content snapshot; this object is the migration source and the last
 // local fallback.
-const L = (en: string, zh: string): Localized => ({ en, zh });
+const L = (en: string, zh: string, ar?: string): Localized => (ar === undefined ? { en, zh } : { en, zh, ar });
 const P = (en: string, zh: string): GuideBlock => ({ kind: "p", text: L(en, zh) });
 const UL = (items: [string, string][]): GuideBlock => ({
   kind: "ul",

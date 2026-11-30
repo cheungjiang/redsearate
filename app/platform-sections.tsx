@@ -6,9 +6,9 @@ import { RatesTable } from "./rates-table";
 import type { JebelAliReference } from "../lib/jebel-ali-prices";
 import { assertIndexCard, countrySlug, destinations, extraOriginNames, origins, type Shipment, type Snapshot } from "../lib/rates";
 
-type Locale = { lang: "en" | "zh" };
+type Locale = { lang: "en" | "zh" | "ar" };
 const translate = (lang: Locale["lang"]) =>
-  (en: string, zh: string) => lang === "zh" ? zh : en;
+  (en: string, zh: string, ar?: string) => (lang === "zh" ? zh : lang === "ar" ? (ar ?? en) : en);
 
 export function IndexSnapshot({ lang, liveEntries, demoEntries, asOf, brief, home = false }: Locale & { liveEntries: IndexEntry[]; demoEntries: IndexEntry[] | null; asOf: string; brief?: string; home?: boolean }) {
   const t = translate(lang);
@@ -45,7 +45,7 @@ export function IndexSnapshot({ lang, liveEntries, demoEntries, asOf, brief, hom
         {entries.map(({ port, median, weekChange, sampleSize, weeklyMedians }) => (
           <article className="index-port" key={port.id} data-state={median === null ? "awaiting" : "live"}>
             <span className="index-code">{assertIndexCard(port)}</span>
-            <h3><a href={`${lang === "zh" ? "/zh" : ""}/${countrySlug(port.id)}/`}>{lang === "zh" ? port.zh : port.id}</a></h3>
+            <h3><a href={`${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/${countrySlug(port.id)}/`}>{lang === "zh" ? port.zh : port.id}</a></h3>
             <dl>
               <div className="index-price-row"><dt>{t("40HQ median", "40HQ 中位数")}</dt><dd className="index-median">{median === null ? home ? t("Awaiting first quote", "等待首批报价") : t("Unavailable", "暂不可用") : `$${median.toLocaleString("en-US")}`}</dd></div>
               <div><dt>{t("Week on week", "周环比")}</dt><dd className="index-change" data-direction={weekChange === null ? "building" : weekChange > 0 ? "up" : weekChange < 0 ? "down" : "flat"}>{changeText(weekChange)}</dd></div>

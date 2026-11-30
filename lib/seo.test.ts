@@ -77,7 +77,7 @@ test("country descriptions are unique and name the right import document", () =>
   assert.match(description("shipping-from-china-to-djibouti"), /ECTN and Ethiopia transit documents/);
 });
 
-function guidePlain(guide: (typeof guides)[number], lang: "en" | "zh") {
+function guidePlain(guide: (typeof guides)[number], lang: "en" | "zh" | "ar") {
   const bits = [guide.lead[lang]];
   for (const section of guide.sections) {
     bits.push(section.heading[lang]);

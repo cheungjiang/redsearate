@@ -2,7 +2,7 @@ import type { Localized } from "./content.ts";
 import { INDEX_WINDOW_DAYS } from "./platform.ts";
 import { addDays, destinations, marketSummary, shanghaiDate, type PriceEntry } from "./rates.ts";
 
-const L = (en: string, zh: string): Localized => ({ en, zh });
+const L = (en: string, zh: string, ar?: string): Localized => (ar === undefined ? { en, zh } : { en, zh, ar });
 
 export type Country = {
   slug: string;

@@ -3,7 +3,7 @@
 // also be imported by tests and by the seed exporter.
 
 export const CONTENT_SNAPSHOT_VERSION = 1;
-export const CONTENT_LANGUAGES = ["en", "zh"] as const;
+export const CONTENT_LANGUAGES = ["en", "zh", "ar"] as const;
 export const CONTENT_KINDS = ["guide", "faq", "brief", "methodology"] as const;
 export const CONTENT_PLACEMENTS = ["guide", "home", "faq", "methodology", "brief"] as const;
 export const CONTENT_STATUSES = ["draft", "publish"] as const;

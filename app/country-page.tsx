@@ -9,7 +9,7 @@ import SubpageShell from "./subpage-shell";
 export default function CountryPage({
   lang, country, stats, today, laneSlugs = {}, routeLinks = [],
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   country: Country;
   stats: CountryStats;
   today: string;
@@ -17,9 +17,10 @@ export default function CountryPage({
   routeLinks?: { slug: string; en: string; zh: string }[];
 }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => zh ? cn : en;
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const pick = (text: { en: string; zh: string }) => zh ? text.zh : text.en;
-  const home = zh ? "/zh/" : "/";
+  const home = `${prefix}/`;
   const href = (slug: string, inZh = zh) => `${inZh ? "/zh" : ""}/${slug}/`;
   const port = destinations.find((d) => d.id === country.destination)!;
   const portName = zh ? port.zh : port.id;
@@ -76,7 +77,7 @@ export default function CountryPage({
               <tbody>
                 {stats.origins.map((o) => (
                   <tr key={o.origin}>
-                    <th scope="row">{laneSlugs[o.origin] ? <a href={`${zh ? "/zh" : ""}/${laneSlugs[o.origin]}/`}>{originName(o.origin)}</a> : originName(o.origin)}</th>
+                    <th scope="row">{laneSlugs[o.origin] ? <a href={`${prefix}/${laneSlugs[o.origin]}/`}>{originName(o.origin)}</a> : originName(o.origin)}</th>
                     <td>{cell(o.containers["20GP"])}</td>
                     <td>{cell(o.containers["40HC"])}</td>
                     <td>{o.carriers.join(", ") || "—"}</td>
@@ -102,7 +103,7 @@ export default function CountryPage({
             <ul>
               {routeLinks.map((route) => (
                 <li key={route.slug}>
-                  <a href={`${zh ? "/zh" : ""}/${route.slug}/`}>{zh ? route.zh : route.en}</a>
+                  <a href={`${prefix}/${route.slug}/`}>{zh ? route.zh : route.en}</a>
                 </li>
               ))}
             </ul>
@@ -122,19 +123,19 @@ export default function CountryPage({
         <h2>{t("Documents and customs", "单证与清关")}</h2>
         <ul>{country.documents.map((d) => <li key={d.en}>{pick(d)}</li>)}</ul>
         {country.slug === "shipping-from-china-to-saudi-arabia" && publishedGuides.has("shipping-to-jeddah-saber") && (
-          <p><a href={`${zh ? "/zh" : ""}/guides/shipping-to-jeddah-saber/`}>{t("Jeddah: SABER in 5 steps", "吉达：SABER 分五步")}</a></p>
+          <p><a href={`${prefix}/guides/shipping-to-jeddah-saber/`}>{t("Jeddah: SABER in 5 steps", "吉达：SABER 分五步")}</a></p>
         )}
         {country.slug === "shipping-from-china-to-egypt" && publishedGuides.has("shipping-to-sokhna-acid") && (
-          <p><a href={`${zh ? "/zh" : ""}/guides/shipping-to-sokhna-acid/`}>{t("Sokhna: the ACID number in 3 steps", "苏赫纳：ACID 编号分三步")}</a></p>
+          <p><a href={`${prefix}/guides/shipping-to-sokhna-acid/`}>{t("Sokhna: the ACID number in 3 steps", "苏赫纳：ACID 编号分三步")}</a></p>
         )}
         {country.slug === "shipping-from-china-to-jordan" && publishedGuides.has("jordan-import-clearance-aqaba") && (
-          <p><a href={`${zh ? "/zh" : ""}/guides/jordan-import-clearance-aqaba/`}>{t("Jordan: Aqaba import clearance", "约旦：亚喀巴进口清关")}</a></p>
+          <p><a href={`${prefix}/guides/jordan-import-clearance-aqaba/`}>{t("Jordan: Aqaba import clearance", "约旦：亚喀巴进口清关")}</a></p>
         )}
         {country.slug === "shipping-from-china-to-djibouti" && publishedGuides.has("djibouti-import-clearance-ethiopia-transit") && (
-          <p><a href={`${zh ? "/zh" : ""}/guides/djibouti-import-clearance-ethiopia-transit/`}>{t("Djibouti: ECTN and Ethiopia transit", "吉布提：ECTN 与埃塞过境")}</a></p>
+          <p><a href={`${prefix}/guides/djibouti-import-clearance-ethiopia-transit/`}>{t("Djibouti: ECTN and Ethiopia transit", "吉布提：ECTN 与埃塞过境")}</a></p>
         )}
         {country.slug === "shipping-from-china-to-sudan" && publishedGuides.has("sudan-import-clearance-port-sudan") && (
-          <p><a href={`${zh ? "/zh" : ""}/guides/sudan-import-clearance-port-sudan/`}>{t("Sudan: ACD and Port Sudan clearance", "苏丹：ACD 与苏丹港清关")}</a></p>
+          <p><a href={`${prefix}/guides/sudan-import-clearance-port-sudan/`}>{t("Sudan: ACD and Port Sudan clearance", "苏丹：ACD 与苏丹港清关")}</a></p>
         )}
         {country.taxes && <p>{pick(country.taxes)}</p>}
 

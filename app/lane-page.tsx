@@ -9,18 +9,19 @@ const money = (n: number) => `US$${n.toLocaleString("en-US")}`;
 export default function LanePage({
   lang, lane, today,
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   lane: LanePageData;
   today: string;
 }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => zh ? cn : en;
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const pick = (text: { en: string; zh: string }) => zh ? text.zh : text.en;
   const country = countries.find((item) => item.slug === lane.countrySlug) as Country;
   const faqs = laneFaqs(lane, today, lang);
   const countryHref = lanePath(lane.countrySlug, lang);
   const ratesHref = zh ? "/zh/rates/" : "/rates/";
-  const home = zh ? "/zh/" : "/";
+  const home = `${prefix}/`;
   const quotes = (n: number) => zh ? `${n} 条报价` : `${n} ${n === 1 ? "quote" : "quotes"}`;
   return (
     <SubpageShell lang={lang} className="guide-page country-page" languageHref={lanePath(lane.slug, zh ? "en" : "zh")}>

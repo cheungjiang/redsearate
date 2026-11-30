@@ -20,14 +20,15 @@ import NewsletterSignup from "./newsletter-signup";
 export default function MarketBriefPage({
   lang, brief, previous, next,
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   brief: MarketBrief;
   previous: string | null;
   next: string | null;
 }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => (zh ? cn : en);
-  const home = zh ? "/zh/" : "/";
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
+  const home = `${prefix}/`;
   const ratesHref = zh ? "/zh/rates/" : "/rates/";
   const faqHref = zh ? "/zh/faq/" : "/faq/";
   const dataAsOf = brief.dataAsOf ?? brief.date;
@@ -38,7 +39,7 @@ export default function MarketBriefPage({
   };
   const countryHref = (destination: string) => {
     const country = countries.find((item) => item.destination === destination);
-    return `${zh ? "/zh" : ""}/${country?.slug ?? ""}/`;
+    return `${prefix}/${country?.slug ?? ""}/`;
   };
   const range = (port: BriefPort) =>
     port.low != null && port.high != null ? `${briefMoney(port.low)}–${briefMoney(port.high)}` : "—";
@@ -140,7 +141,7 @@ export default function MarketBriefPage({
         <ul>
           {countries.map((country) => (
             <li key={country.slug}>
-              <a href={`${zh ? "/zh" : ""}/${country.slug}/`}>{portName(country.destination)}</a>
+              <a href={`${prefix}/${country.slug}/`}>{portName(country.destination)}</a>
             </li>
           ))}
         </ul>

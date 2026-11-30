@@ -16,7 +16,7 @@ export function InquiryDialog({
   children,
   dialogRef,
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   intent: "quote" | "booking";
   inquiryText: string;
   cargo: string;
@@ -29,7 +29,7 @@ export function InquiryDialog({
   dialogRef: RefObject<HTMLDialogElement | null>;
 }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => (zh ? cn : en);
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   return (
     <dialog
       ref={dialogRef}

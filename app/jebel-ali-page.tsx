@@ -25,9 +25,10 @@ import { JebelAliPlanner } from "./jebel-ali-planner";
 import { JsonLd } from "./json-ld";
 import SubpageShell from "./subpage-shell";
 
-export default function JebelAliPage({ lang, today }: { lang: "en" | "zh"; today: string }) {
+export default function JebelAliPage({ lang, today }: { lang: "en" | "zh" | "ar"; today: string }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => (zh ? cn : en);
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const pick = (text: { en: string; zh: string }) => (zh ? text.zh : text.en);
   const href = (inZh = zh) => `${inZh ? "/zh" : ""}/${JEBEL_ALI_SLUG}/`;
   const quotes = readJebelAliQuotes();
@@ -243,7 +244,7 @@ export default function JebelAliPage({ lang, today }: { lang: "en" | "zh"; today
         </p>
         <div className="guide-grid">
           {guides.filter((guide) => guide.slug === "red-sea-freight-rate-factors" || guide.slug === "jeddah-sokhna-aqaba-gateway" || guide.slug === "first-shipment-checklist").map((guide) => (
-            <a className="guide-card" key={guide.slug} href={`${zh ? "/zh" : ""}/guides/${guide.slug}/`}>
+            <a className="guide-card" key={guide.slug} href={`${prefix}/guides/${guide.slug}/`}>
               <span className="article-tag">
                 {pick(guide.tag)} <span>{t("FULL GUIDE", "全文")}</span>
               </span>
@@ -257,7 +258,7 @@ export default function JebelAliPage({ lang, today }: { lang: "en" | "zh"; today
         </div>
         {guides.some((guide) => guide.slug === "red-sea-vs-jebel-ali") && (
           <p>
-            <a className="text-button" href={`${zh ? "/zh" : ""}/guides/red-sea-vs-jebel-ali/`}>
+            <a className="text-button" href={`${prefix}/guides/red-sea-vs-jebel-ali/`}>
               {t("Red Sea vs Jebel Ali: which gateway?", "红海还是杰贝阿里：怎么选门户？")}
             </a>
           </p>

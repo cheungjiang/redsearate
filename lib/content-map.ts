@@ -12,10 +12,10 @@ import type { MethodologyDoc } from "./methodology-content.ts";
 export type HomeFaq = { q: Localized; a: Localized };
 export type BriefNote = Partial<Record<ContentLanguage, string>>;
 
-const L = (en: string, zh: string): Localized => ({ en, zh });
-const FAQ_HEADING = /^(faq|frequently asked questions|常见问题)$/i;
-const QUESTION_PREFIX = /^(?:Q|问)\s*[:：]\s*/i;
-const ANSWER_PREFIX = /^(?:A|答)\s*[:：]\s*/i;
+const L = (en: string, zh: string, ar?: string): Localized => (ar === undefined ? { en, zh } : { en, zh, ar });
+const FAQ_HEADING = /^(faq|frequently asked questions|常见问题|الأسئلة الشائعة|أسئلة شائعة)$/i;
+const QUESTION_PREFIX = /^(?:Q|问|س)\s*[:：]\s*/i;
+const ANSWER_PREFIX = /^(?:A|答|ج)\s*[:：]\s*/i;
 
 type DocumentSection = { heading: string; blocks: ContentBlock[] };
 
@@ -49,28 +49,32 @@ function linkItems(block: ContentBlock) {
   return { text: block.richText[0].text, href: block.richText[0].href };
 }
 
-function pairBlocks(en: ContentBlock[], zh: ContentBlock[]): GuideBlock[] | null {
+function pairBlocks(en: ContentBlock[], zh: ContentBlock[], ar?: ContentBlock[]): GuideBlock[] | null {
   if (en.length !== zh.length) return null;
+  if (ar && ar.length !== en.length) return null;
   const blocks: GuideBlock[] = [];
   for (let index = 0; index < en.length; index++) {
     const a = en[index];
     const b = zh[index];
+    const c = ar?.[index];
     if (a.type !== b.type) return null;
+    if (c && c.type !== a.type) return null;
     if (a.type === "paragraph" && b.type === "paragraph") {
-      blocks.push({ kind: "p", text: L(contentText(a.richText), contentText(b.richText)) });
+      blocks.push({ kind: "p", text: L(contentText(a.richText), contentText(b.richText), c && c.type === "paragraph" ? contentText(c.richText) : undefined) });
       continue;
     }
     if (a.type === "quote" && b.type === "quote") {
-      blocks.push({ kind: "p", text: L(contentText(a.richText), contentText(b.richText)) });
+      blocks.push({ kind: "p", text: L(contentText(a.richText), contentText(b.richText), c && c.type === "quote" ? contentText(c.richText) : undefined) });
       continue;
     }
     if (a.type === "links" && b.type === "links") {
       if (a.items.length !== b.items.length) return null;
+      if (c && (c.type !== "links" || c.items.length !== a.items.length)) return null;
       blocks.push({
         kind: "links",
         items: a.items.map((item, itemIndex) => ({
           href: item.href,
-          text: L(item.text, b.items[itemIndex].text),
+          text: L(item.text, b.items[itemIndex].text, c && c.type === "links" ? c.items[itemIndex].text : undefined),
         })),
       });
       continue;
@@ -78,29 +82,33 @@ function pairBlocks(en: ContentBlock[], zh: ContentBlock[]): GuideBlock[] | null
     if (a.type === "bulleted_list_item" && b.type === "bulleted_list_item") {
       const groupEn: ContentBlock[] = [a];
       const groupZh: ContentBlock[] = [b];
+      const groupAr: ContentBlock[] | undefined = c ? [c] : undefined;
       while (
         index + 1 < en.length &&
         en[index + 1].type === "bulleted_list_item" &&
-        zh[index + 1].type === "bulleted_list_item"
+        zh[index + 1].type === "bulleted_list_item" &&
+        (!ar || ar[index + 1].type === "bulleted_list_item")
       ) {
         index++;
         groupEn.push(en[index]);
         groupZh.push(zh[index]);
+        groupAr?.push(ar![index]);
       }
       const linksEn = groupEn.map(linkItems);
       const linksZh = groupZh.map(linkItems);
-      if (linksEn.every(Boolean) && linksZh.every(Boolean)) {
+      const linksAr = groupAr?.map(linkItems);
+      if (linksEn.every(Boolean) && linksZh.every(Boolean) && (!linksAr || linksAr.every(Boolean))) {
         blocks.push({
           kind: "links",
           items: linksEn.map((item, itemIndex) => ({
             href: item!.href,
-            text: L(item!.text, linksZh[itemIndex]!.text),
+            text: L(item!.text, linksZh[itemIndex]!.text, linksAr?.[itemIndex]?.text),
           })),
         });
       } else {
         blocks.push({
           kind: "ul",
-          items: groupEn.map((item, itemIndex) => L(blockText(item), blockText(groupZh[itemIndex]))),
+          items: groupEn.map((item, itemIndex) => L(blockText(item), blockText(groupZh[itemIndex]), groupAr ? blockText(groupAr[itemIndex]) : undefined)),
         });
       }
       continue;
@@ -108,18 +116,21 @@ function pairBlocks(en: ContentBlock[], zh: ContentBlock[]): GuideBlock[] | null
     if (a.type === "numbered_list_item" && b.type === "numbered_list_item") {
       const groupEn: ContentBlock[] = [a];
       const groupZh: ContentBlock[] = [b];
+      const groupAr: ContentBlock[] | undefined = c ? [c] : undefined;
       while (
         index + 1 < en.length &&
         en[index + 1].type === "numbered_list_item" &&
-        zh[index + 1].type === "numbered_list_item"
+        zh[index + 1].type === "numbered_list_item" &&
+        (!ar || ar[index + 1].type === "numbered_list_item")
       ) {
         index++;
         groupEn.push(en[index]);
         groupZh.push(zh[index]);
+        groupAr?.push(ar![index]);
       }
       blocks.push({
         kind: "ol",
-        items: groupEn.map((item, itemIndex) => L(blockText(item), blockText(groupZh[itemIndex]))),
+        items: groupEn.map((item, itemIndex) => L(blockText(item), blockText(groupZh[itemIndex]), groupAr ? blockText(groupAr[itemIndex]) : undefined)),
       });
       continue;
     }
@@ -128,23 +139,26 @@ function pairBlocks(en: ContentBlock[], zh: ContentBlock[]): GuideBlock[] | null
   return blocks;
 }
 
-function pairSections(en: ContentDocument, zh: ContentDocument): GuideSection[] | null {
+function pairSections(en: ContentDocument, zh: ContentDocument, ar?: ContentDocument): GuideSection[] | null {
   const enSections = sectionsOf(en);
   const zhSections = sectionsOf(zh);
+  const arSections = ar ? sectionsOf(ar) : undefined;
   if (enSections.length !== zhSections.length) return null;
+  if (arSections && arSections.length !== enSections.length) return null;
   const sections: GuideSection[] = [];
   for (let index = 0; index < enSections.length; index++) {
     const a = enSections[index];
     const b = zhSections[index];
-    const blocks = pairBlocks(a.blocks, b.blocks);
+    const c = arSections?.[index];
+    const blocks = pairBlocks(a.blocks, b.blocks, c?.blocks);
     if (!blocks) return null;
-    sections.push({ heading: L(a.heading, b.heading), blocks });
+    sections.push({ heading: L(a.heading, b.heading, c?.heading), blocks });
   }
   return sections;
 }
 
 function extractFaqs(sections: GuideSection[]): { sections: GuideSection[]; faqs: GuideFaq[] } {
-  const index = sections.findIndex((section) => FAQ_HEADING.test(section.heading.en) || FAQ_HEADING.test(section.heading.zh));
+  const index = sections.findIndex((section) => FAQ_HEADING.test(section.heading.en) || FAQ_HEADING.test(section.heading.zh) || (section.heading.ar ? FAQ_HEADING.test(section.heading.ar) : false));
   if (index < 0) return { sections, faqs: [] };
   const faqSection = sections[index];
   const faqs: GuideFaq[] = [];
@@ -154,12 +168,15 @@ function extractFaqs(sections: GuideSection[]): { sections: GuideSection[]; faqs
     const text = block.text;
     const enQuestion = QUESTION_PREFIX.test(text.en);
     const zhQuestion = QUESTION_PREFIX.test(text.zh);
+    const arQuestion = text.ar ? QUESTION_PREFIX.test(text.ar) : false;
     const enAnswer = ANSWER_PREFIX.test(text.en);
     const zhAnswer = ANSWER_PREFIX.test(text.zh);
+    const arAnswer = text.ar ? ANSWER_PREFIX.test(text.ar) : false;
     if (enQuestion && zhQuestion) {
       question = {
         en: text.en.replace(QUESTION_PREFIX, "").trim(),
         zh: text.zh.replace(QUESTION_PREFIX, "").trim(),
+        ...(arQuestion && text.ar ? { ar: text.ar.replace(QUESTION_PREFIX, "").trim() } : {}),
       };
       continue;
     }
@@ -169,6 +186,7 @@ function extractFaqs(sections: GuideSection[]): { sections: GuideSection[]; faqs
         a: {
           en: text.en.replace(ANSWER_PREFIX, "").trim(),
           zh: text.zh.replace(ANSWER_PREFIX, "").trim(),
+          ...(arAnswer && text.ar ? { ar: text.ar.replace(ANSWER_PREFIX, "").trim() } : {}),
         },
       });
       question = null;
@@ -178,19 +196,19 @@ function extractFaqs(sections: GuideSection[]): { sections: GuideSection[]; faqs
   return { sections: sections.filter((_, sectionIndex) => sectionIndex !== index), faqs };
 }
 
-function guideFromPair(en: ContentDocument, zh: ContentDocument): Guide | null {
-  const sections = pairSections(en, zh);
+function guideFromPair(en: ContentDocument, zh: ContentDocument, ar?: ContentDocument): Guide | null {
+  const sections = pairSections(en, zh, ar);
   if (!sections) return null;
   // The FAQ section is extracted from the paired sections, so the FAQ list is
   // already bilingual. Run the parser once and keep the result.
   const parsed = extractFaqs(sections);
-  const published = en.published ?? zh.published;
-  const updated = [en.updated, zh.updated].filter(Boolean).sort().at(-1);
+  const published = en.published ?? zh.published ?? ar?.published;
+  const updated = [en.updated, zh.updated, ar?.updated].filter(Boolean).sort().at(-1);
   return {
     slug: en.slug,
-    tag: L(en.tags[0] ?? "GUIDE", zh.tags[0] ?? en.tags[0] ?? "指南"),
-    title: L(en.title, zh.title),
-    lead: L(en.lead ?? en.description, zh.lead ?? zh.description),
+    tag: L(en.tags[0] ?? "GUIDE", zh.tags[0] ?? en.tags[0] ?? "指南", ar?.tags[0]),
+    title: L(en.title, zh.title, ar?.title),
+    lead: L(en.lead ?? en.description, zh.lead ?? zh.description, ar?.lead ?? ar?.description),
     ...(published ? { published } : {}),
     ...(updated ? { updated } : {}),
     ...(parsed.faqs.length ? { faqs: parsed.faqs } : {}),
@@ -214,7 +232,7 @@ export function documentsToGuides(documents: ContentDocument[]): Guide[] {
   const guides: Guide[] = [];
   for (const group of groups.values()) {
     if (!group.en || !group.zh) continue;
-    const guide = guideFromPair(group.en, group.zh);
+    const guide = guideFromPair(group.en, group.zh, group.ar);
     if (guide) guides.push(guide);
   }
   return guides.sort((a, b) => {
@@ -231,8 +249,8 @@ export function documentsToHomeFaqs(documents: ContentDocument[]): HomeFaq[] {
     if (!group.en || !group.zh) continue;
     if (group.en.placement !== "home" || group.zh.placement !== "home") continue;
     faqs.push({
-      q: L(group.en.title, group.zh.title),
-      a: L(contentBodyText(group.en) || group.en.description, contentBodyText(group.zh) || group.zh.description),
+      q: L(group.en.title, group.zh.title, group.ar?.title),
+      a: L(contentBodyText(group.en) || group.en.description, contentBodyText(group.zh) || group.zh.description, group.ar ? contentBodyText(group.ar) || group.ar.description : undefined),
     });
   }
   return faqs;
@@ -251,17 +269,18 @@ export function documentsToFaqItems(documents: ContentDocument[], lang: ContentL
 export function documentsToMethodology(documents: ContentDocument[]): MethodologyDoc | null {
   const en = documents.find((document) => document.kind === "methodology" && document.slug === "methodology" && document.language === "en" && document.status === "publish");
   const zh = documents.find((document) => document.kind === "methodology" && document.slug === "methodology" && document.language === "zh" && document.status === "publish");
+  const ar = documents.find((document) => document.kind === "methodology" && document.slug === "methodology" && document.language === "ar" && document.status === "publish");
   if (!en || !zh) return null;
-  const sections = pairSections(en, zh);
+  const sections = pairSections(en, zh, ar);
   if (!sections) return null;
   return {
     slug: "methodology",
-    tag: L(en.tags[0] ?? "DATA & METHOD", zh.tags[0] ?? "数据与方法"),
-    title: L(en.title, zh.title),
-    description: L(en.description, zh.description),
-    lead: L(en.lead ?? en.description, zh.lead ?? zh.description),
-    published: en.published ?? zh.published ?? "2026-11-08",
-    updated: [en.updated, zh.updated].filter(Boolean).sort().at(-1) ?? "2026-11-23",
+    tag: L(en.tags[0] ?? "DATA & METHOD", zh.tags[0] ?? "数据与方法", ar?.tags[0]),
+    title: L(en.title, zh.title, ar?.title),
+    description: L(en.description, zh.description, ar?.description),
+    lead: L(en.lead ?? en.description, zh.lead ?? zh.description, ar?.lead ?? ar?.description),
+    published: en.published ?? zh.published ?? ar?.published ?? "2026-11-08",
+    updated: [en.updated, zh.updated, ar?.updated].filter(Boolean).sort().at(-1) ?? "2026-11-23",
     sections,
   };
 }

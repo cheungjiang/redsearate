@@ -21,7 +21,7 @@ export function JebelAliPlanner({
   whatsapp,
   ratesHref,
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   origins: Origin[];
   lanes: Lane[];
   transitDays: number;
@@ -31,7 +31,7 @@ export function JebelAliPlanner({
   ratesHref: string;
 }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => (zh ? cn : en);
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const [tab, setTab] = useState<"quote" | "sailings">("quote");
   const [origin, setOrigin] = useState(origins[0]?.id ?? "");
   const [container, setContainer] = useState<Container>("40HQ");

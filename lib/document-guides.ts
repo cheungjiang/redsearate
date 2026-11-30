@@ -1,6 +1,6 @@
 // Jeddah SABER and Sokhna ACID notes. Facts are only the ones already in the
 // Instagram card briefs and on the Saudi Arabia and Egypt country pages.
-const L = (en: string, zh: string) => ({ en, zh });
+const L = (en: string, zh: string, ar?: string) => (ar === undefined ? { en, zh } : { en, zh, ar });
 type Localized = ReturnType<typeof L>;
 
 type GuideBlock =

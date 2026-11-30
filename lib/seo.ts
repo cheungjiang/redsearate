@@ -20,8 +20,8 @@ export const METHODOLOGY_DESCRIPTION = {
   en: "How RedSeaRate collects China–Red Sea 40HQ quotes, builds the 28-day median, removes outliers and what the index leaves out.",
   zh: "红海运价指数如何收集中国至红海 40HQ 报价、计算近 28 天中位数、剔除离群值，以及这些数字不包含什么。",
 } as const;
-type Lang = "en" | "zh";
-const home = (lang: Lang) => (lang === "zh" ? "/zh/" : "/");
+type Lang = "en" | "zh" | "ar";
+const home = (lang: Lang) => (lang === "zh" ? "/zh/" : lang === "ar" ? "/ar/" : "/");
 
 export function pageMetadata({
   lang,
@@ -33,7 +33,7 @@ export function pageMetadata({
 }: {
   lang: Lang;
   path: string;
-  alternates: { en: string; zh: string };
+  alternates: { en: string; zh: string; ar?: string };
   title: string;
   description: string;
   type?: "website" | "article";
@@ -49,15 +49,15 @@ export function pageMetadata({
     description,
     alternates: {
       canonical: path,
-      languages: { en: alternates.en, "zh-CN": alternates.zh, "x-default": alternates.en },
+      languages: { en: alternates.en, "zh-CN": alternates.zh, ...(alternates.ar ? { ar: alternates.ar } : {}), "x-default": alternates.en },
     },
     openGraph: {
       title,
       description,
       url: path,
       siteName: "RedSeaRate",
-      locale: lang === "zh" ? "zh_CN" : "en_US",
-      alternateLocale: lang === "zh" ? "en_US" : "zh_CN",
+      locale: lang === "zh" ? "zh_CN" : lang === "ar" ? "ar_SA" : "en_US",
+      alternateLocale: lang === "zh" ? "en_US" : lang === "ar" ? "en_US" : "zh_CN",
       type,
       images: [image],
     },
@@ -111,7 +111,7 @@ export function homeJsonLd(
         name: "RedSeaRate",
         alternateName: "红海运价",
         description: "China to Red Sea ocean freight rates, estimates and booking inquiries.",
-        inLanguage: ["en", "zh-CN"],
+        inLanguage: ["en", "zh-CN", "ar"],
         publisher: { "@id": organization["@id"] },
       },
       {
@@ -134,7 +134,7 @@ export function homeJsonLd(
         ? [{
             "@type": "FAQPage",
             url: `${SITE}${home(lang)}`,
-            inLanguage: zh ? "zh-CN" : "en",
+            inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
             isPartOf: { "@id": `${SITE}/#website` },
             mainEntity: homeFaqs.map((f) => ({
               "@type": "Question",
@@ -165,7 +165,7 @@ export function faqPageJsonLd(items: { q: string; a: string }[], lang: Lang, pat
       {
         "@type": "FAQPage",
         url: `${SITE}${path}`,
-        inLanguage: zh ? "zh-CN" : "en",
+        inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
         mainEntity: items.map((item) => ({
           "@type": "Question",
           name: item.q,
@@ -197,7 +197,7 @@ export function methodologyJsonLd(
   },
 ) {
   const zh = lang === "zh";
-  const path = `${zh ? "/zh" : ""}/methodology/`;
+  const path = `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/methodology/`;
   const title = zh ? meta.title.zh : meta.title.en;
   const description = zh ? meta.description.zh : meta.description.en;
   return {
@@ -207,7 +207,7 @@ export function methodologyJsonLd(
         "@type": "Article",
         headline: title,
         description,
-        inLanguage: zh ? "zh-CN" : "en",
+        inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
         datePublished: meta.published,
         dateModified: meta.updated,
         image: `${SITE}/og.jpg`,
@@ -225,14 +225,14 @@ export function methodologyJsonLd(
 
 export function guideJsonLd(guide: Guide, lang: Lang) {
   const zh = lang === "zh";
-  const path = `${zh ? "/zh" : ""}/guides/${guide.slug}/`;
+  const path = `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/guides/${guide.slug}/`;
   const title = zh ? guide.title.zh : guide.title.en;
   const graph: object[] = [
     {
       "@type": "Article",
       headline: title,
       description: guideDescription(guide, lang),
-      inLanguage: zh ? "zh-CN" : "en",
+      inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
       datePublished: guide.published ?? GUIDES_PUBLISHED,
       dateModified: guide.updated ?? GUIDES_UPDATED,
       image: `${SITE}/og.jpg`,
@@ -245,7 +245,7 @@ export function guideJsonLd(guide: Guide, lang: Lang) {
     graph.push({
       "@type": "FAQPage",
       url: `${SITE}${path}`,
-      inLanguage: zh ? "zh-CN" : "en",
+      inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
       mainEntity: guide.faqs.map((faq) => ({
         "@type": "Question",
         name: zh ? faq.q.zh : faq.q.en,
@@ -262,7 +262,7 @@ export function guideJsonLd(guide: Guide, lang: Lang) {
 }
 
 export function guideDescription(guide: Guide, lang: Lang) {
-  const lead = lang === "zh" ? guide.lead.zh : guide.lead.en;
+  const lead = lang === "zh" ? guide.lead.zh : lang === "ar" ? (guide.lead.ar ?? guide.lead.en) : guide.lead.en;
   const limit = lang === "zh" ? 80 : 155;
   return lead.length > limit ? `${lead.slice(0, limit - 1).trimEnd()}…` : lead;
 }
@@ -281,12 +281,12 @@ const SABER_SEO = {
 } as const;
 
 export function guideSeoTitle(guide: Guide, lang: Lang) {
-  if (guide.slug === "shipping-to-jeddah-saber") return SABER_SEO[lang].title;
-  return `${lang === "zh" ? guide.title.zh : guide.title.en} | RedSeaRate`;
+  if (guide.slug === "shipping-to-jeddah-saber") return SABER_SEO[lang === "ar" ? "en" : lang].title;
+  return `${lang === "zh" ? guide.title.zh : lang === "ar" ? (guide.title.ar ?? guide.title.en) : guide.title.en} | RedSeaRate`;
 }
 
 export function guideSeoDescription(guide: Guide, lang: Lang) {
-  if (guide.slug === "shipping-to-jeddah-saber") return SABER_SEO[lang].description;
+  if (guide.slug === "shipping-to-jeddah-saber") return SABER_SEO[lang === "ar" ? "en" : lang].description;
   return guideDescription(guide, lang);
 }
 
@@ -358,7 +358,7 @@ export function marketBrief(index: IndexEntry[], today: string, lang: Lang) {
 
 export function ratesJsonLd(lang: Lang) {
   const zh = lang === "zh";
-  const path = zh ? "/zh/rates/" : "/rates/";
+  const path = lang === "zh" ? "/zh/rates/" : lang === "ar" ? "/ar/rates/" : "/rates/";
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -471,7 +471,7 @@ export function countrySeoTitle(country: Country, lang: Lang) {
 
 export function countryJsonLd(country: Country, stats: CountryStats, today: string, lang: Lang) {
   const zh = lang === "zh";
-  const path = `${zh ? "/zh" : ""}/${country.slug}/`;
+  const path = `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/${country.slug}/`;
   const title = zh ? country.title.zh : country.title.en;
   return {
     "@context": "https://schema.org",
@@ -480,7 +480,7 @@ export function countryJsonLd(country: Country, stats: CountryStats, today: stri
         "@type": "Article",
         headline: title,
         description: countryDescription(country, stats, lang),
-        inLanguage: zh ? "zh-CN" : "en",
+        inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
         datePublished: PAGES_PUBLISHED,
         dateModified: today,
         image: `${SITE}/og.jpg`,
@@ -492,7 +492,7 @@ export function countryJsonLd(country: Country, stats: CountryStats, today: stri
       {
         "@type": "FAQPage",
         url: `${SITE}${path}`,
-        inLanguage: zh ? "zh-CN" : "en",
+        inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
         mainEntity: countryFaqs(country, stats, today, lang).map((f) => ({
           "@type": "Question",
           name: f.q,
@@ -501,7 +501,7 @@ export function countryJsonLd(country: Country, stats: CountryStats, today: stri
       },
       breadcrumbs([
         { name: "RedSeaRate", path: home(lang) },
-        { name: zh ? "航线运价" : "Rates", path: zh ? "/zh/rates/" : "/rates/" },
+        { name: zh ? "航线运价" : "Rates", path: lang === "zh" ? "/zh/rates/" : lang === "ar" ? "/ar/rates/" : "/rates/" },
         { name: title, path },
       ]),
     ],
@@ -510,8 +510,8 @@ export function countryJsonLd(country: Country, stats: CountryStats, today: stri
 
 export function jebelAliJsonLd(stats: CountryStats, today: string, lang: Lang) {
   const zh = lang === "zh";
-  const path = `${zh ? "/zh" : ""}/${JEBEL_ALI_SLUG}/`;
-  const title = JEBEL_ALI_TITLE[lang];
+  const path = `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/${JEBEL_ALI_SLUG}/`;
+  const title = JEBEL_ALI_TITLE[lang === "ar" ? "en" : lang];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -519,7 +519,7 @@ export function jebelAliJsonLd(stats: CountryStats, today: string, lang: Lang) {
         "@type": "Article",
         headline: title,
         description: jebelAliDescription(today, lang),
-        inLanguage: zh ? "zh-CN" : "en",
+        inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
         datePublished: PAGES_PUBLISHED,
         dateModified: today,
         image: `${SITE}/og.jpg`,
@@ -530,7 +530,7 @@ export function jebelAliJsonLd(stats: CountryStats, today: string, lang: Lang) {
       {
         "@type": "FAQPage",
         url: `${SITE}${path}`,
-        inLanguage: zh ? "zh-CN" : "en",
+        inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
         mainEntity: jebelAliFaqs(today, lang, stats).map((faq) => ({
           "@type": "Question",
           name: faq.q,
@@ -539,7 +539,7 @@ export function jebelAliJsonLd(stats: CountryStats, today: string, lang: Lang) {
       },
       breadcrumbs([
         { name: "RedSeaRate", path: home(lang) },
-        { name: zh ? "航线运价" : "Rates", path: zh ? "/zh/rates/" : "/rates/" },
+        { name: zh ? "航线运价" : "Rates", path: lang === "zh" ? "/zh/rates/" : lang === "ar" ? "/ar/rates/" : "/rates/" },
         { name: title, path },
       ]),
     ],
@@ -557,7 +557,7 @@ export function marketBriefJsonLd(brief: MarketBrief, lang: Lang) {
         "@type": "Article",
         headline,
         description: briefDescription(brief, lang),
-        inLanguage: zh ? "zh-CN" : "en",
+        inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
         datePublished: brief.date,
         dateModified: brief.date,
         image: `${SITE}/og.jpg`,
@@ -586,7 +586,7 @@ export function marketBriefIndexJsonLd(briefs: MarketBrief[], lang: Lang) {
         url: `${SITE}${path}`,
         name: briefIndexTitle(lang),
         description: briefIndexDescription(lang),
-        inLanguage: zh ? "zh-CN" : "en",
+        inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
         publisher: organization,
         mainEntity: {
           "@type": "ItemList",

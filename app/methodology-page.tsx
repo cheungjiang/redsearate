@@ -5,9 +5,9 @@ import { methodologyJsonLd } from "../lib/seo";
 import { JsonLd } from "./json-ld";
 import SubpageShell from "./subpage-shell";
 
-function Blocks({ lang, blocks }: { lang: "en" | "zh"; blocks: GuideBlock[] }) {
+function Blocks({ lang, blocks }: { lang: "en" | "zh" | "ar"; blocks: GuideBlock[] }) {
   const pick = (text: { en: string; zh: string }) => (lang === "zh" ? text.zh : text.en);
-  const href = (path: string) => /^https?:\/\//.test(path) ? path : `${lang === "zh" ? "/zh" : ""}${path}`;
+  const href = (path: string) => /^https?:\/\//.test(path) ? path : `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}${path}`;
   return blocks.map((block, index) => {
     if (block.kind === "p") return <p key={index}>{pick(block.text)}</p>;
     if (block.kind === "ul") {
@@ -34,11 +34,12 @@ function Blocks({ lang, blocks }: { lang: "en" | "zh"; blocks: GuideBlock[] }) {
   });
 }
 
-export default function MethodologyPage({ lang, content }: { lang: "en" | "zh"; content: MethodologyDoc }) {
+export default function MethodologyPage({ lang, content }: { lang: "en" | "zh" | "ar"; content: MethodologyDoc }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => (zh ? cn : en);
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const pick = (text: { en: string; zh: string }) => (zh ? text.zh : text.en);
-  const home = zh ? "/zh/" : "/";
+  const home = `${prefix}/`;
   const rates = zh ? "/zh/rates/" : "/rates/";
   return (
     <SubpageShell lang={lang} className="guide-page country-page" languageHref={zh ? "/methodology/" : "/zh/methodology/"}>

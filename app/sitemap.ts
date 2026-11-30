@@ -14,7 +14,11 @@ export default async function sitemap() {
   const guides = getGuides();
   const methodology = getMethodology();
   const lanes = await getLanePlan();
-  const pages = [
+  // Arabic URLs are listed only once the page has real Arabic content;
+  // the /ar/ routes exist for plumbing, but an Arabic URL must not claim
+  // English fallback text as Arabic. Guides gate on a published ar doc.
+  type PageEntry = { en: string; zh: string; ar?: string; modified: string };
+  const pages: PageEntry[] = [
     { en: "/", zh: "/zh/", modified: today },
     { en: "/rates/", zh: "/zh/rates/", modified: today },
     { en: "/faq/", zh: "/zh/faq/", modified: today },
@@ -30,15 +34,16 @@ export default async function sitemap() {
     ...guides.map((guide) => ({
       en: `/guides/${guide.slug}/`,
       zh: `/zh/guides/${guide.slug}/`,
+      ...(guide.title.ar ? { ar: `/ar/guides/${guide.slug}/` } : {}),
       modified: guide.updated ?? GUIDES_UPDATED,
     })),
     ...marketBriefSitemap(),
   ];
-  return pages.flatMap(({ en, zh, modified }) =>
-    [en, zh].map((path) => ({
+  return pages.flatMap(({ en, zh, ar, modified }) =>
+    [en, zh, ar].filter((path): path is string => Boolean(path)).map((path) => ({
       url: `${SITE}${path}`,
       lastModified: modified,
-      alternates: { languages: { en: `${SITE}${en}`, "zh-CN": `${SITE}${zh}`, "x-default": `${SITE}${en}` } },
+      alternates: { languages: { en: `${SITE}${en}`, "zh-CN": `${SITE}${zh}`, ...(ar ? { ar: `${SITE}${ar}` } : {}), "x-default": `${SITE}${en}` } },
     })),
   );
 }

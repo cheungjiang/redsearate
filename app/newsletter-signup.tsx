@@ -1,9 +1,9 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { newsletterUrl } from "../lib/newsletter";
 
-export default function NewsletterSignup({ lang }: { lang: "en" | "zh" }) {
+export default function NewsletterSignup({ lang }: { lang: "en" | "zh" | "ar" }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => zh ? cn : en;
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const signup = newsletterUrl(lang);
   const archive = zh ? "/zh/market-brief/" : "/market-brief/";
   return (

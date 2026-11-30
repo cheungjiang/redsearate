@@ -12,13 +12,14 @@ const money = (n: number) => `US$${n.toLocaleString("en-US")}`;
 export default function FaqPage({
   lang, rows, items,
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   rows: FaqRow[];
   items: FaqItem[];
 }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => (zh ? cn : en);
-  const home = zh ? "/zh/" : "/";
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
+  const home = `${prefix}/`;
   const path = zh ? "/zh/faq/" : "/faq/";
   const ratesHref = zh ? "/zh/rates/" : "/rates/";
   const briefHref = zh ? "/zh/market-brief/" : "/market-brief/";
@@ -83,7 +84,7 @@ export default function FaqPage({
                   <td>{statCell(row.stats.containers["40GP"])}</td>
                   <td>{statCell(row.stats.containers["40HC"])}</td>
                   <td>{transit(row)}</td>
-                  <td><a href={`${zh ? "/zh" : ""}/${row.country.slug}/`}>{t("See rates", "查看运价")}</a></td>
+                  <td><a href={`${prefix}/${row.country.slug}/`}>{t("See rates", "查看运价")}</a></td>
                 </tr>
               ))}
             </tbody>
@@ -110,7 +111,7 @@ export default function FaqPage({
         <ul className="guide-links">
           {related.map((guide) => (
             <li key={guide.slug}>
-              <a href={`${zh ? "/zh" : ""}/guides/${guide.slug}/`}>{zh ? guide.title.zh : guide.title.en}</a>
+              <a href={`${prefix}/guides/${guide.slug}/`}>{zh ? guide.title.zh : guide.title.en}</a>
             </li>
           ))}
           <li><a href={briefHref}>{t("This week's market brief", "本周市场简报")}</a></li>
@@ -118,7 +119,7 @@ export default function FaqPage({
           <li><a href={zh ? "/zh/methodology/" : "/methodology/"}>{t("How the rate index is built", "红海运价指数的方法与边界")}</a></li>
           {countries.map((country) => (
             <li key={country.slug}>
-              <a href={`${zh ? "/zh" : ""}/${country.slug}/`}>{portName(country.destination)}</a>
+              <a href={`${prefix}/${country.slug}/`}>{portName(country.destination)}</a>
             </li>
           ))}
         </ul>
