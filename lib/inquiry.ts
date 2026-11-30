@@ -1,4 +1,4 @@
-type Lang = "en" | "zh";
+type Lang = "en" | "zh" | "ar";
 
 const pick = (lang: Lang, en: string, zh: string) => (lang === "zh" ? zh : en);
 const dollars = (n: number) => "$" + n.toLocaleString("en-US");

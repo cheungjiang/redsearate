@@ -47,34 +47,34 @@ export function briefMoney(amount: number) {
   return `US$${amount.toLocaleString("en-US")}`;
 }
 
-export function briefDateLabel(date: string, lang: "en" | "zh") {
+export function briefDateLabel(date: string, lang: "en" | "zh" | "ar") {
   const [year, month, day] = date.split("-").map(Number);
   if (lang === "zh") return `${year} 年 ${month} 月 ${day} 日`;
   return `${day} ${months[month - 1]} ${year}`;
 }
 
-export function briefTitle(date: string, lang: "en" | "zh") {
+export function briefTitle(date: string, lang: "en" | "zh" | "ar") {
   const label = briefDateLabel(date, lang);
   return lang === "zh"
     ? `红海运价市场简报 — ${label} | RedSeaRate`
     : `Red Sea Freight Market Brief — ${label} | RedSeaRate`;
 }
 
-export function briefHeading(date: string, lang: "en" | "zh") {
+export function briefHeading(date: string, lang: "en" | "zh" | "ar") {
   const label = briefDateLabel(date, lang);
   return lang === "zh" ? `红海运价市场简报 — ${label}` : `Red Sea Freight Market Brief — ${label}`;
 }
 
-export function briefIndexTitle(lang: "en" | "zh") {
+export function briefIndexTitle(lang: "en" | "zh" | "ar") {
   return lang === "zh" ? "红海运价市场简报 | RedSeaRate" : "Red Sea Freight Market Brief | RedSeaRate";
 }
 
-export function briefPath(date: string | null, lang: "en" | "zh") {
+export function briefPath(date: string | null, lang: "en" | "zh" | "ar") {
   const prefix = lang === "zh" ? "/zh" : "";
   return date ? `${prefix}/market-brief/${date}/` : `${prefix}/market-brief/`;
 }
 
-export function briefSampleNote(count: number | null, lang: "en" | "zh") {
+export function briefSampleNote(count: number | null, lang: "en" | "zh" | "ar") {
   if (count == null || count >= BRIEF_SAMPLE_NOTE_BELOW) return null;
   return lang === "zh" ? "样本未满 5 条" : "Fewer than 5 quotes";
 }
@@ -92,7 +92,7 @@ const joinPorts = (names: string[], zh: boolean) => {
 // Data-driven bullets for the weekly report template. The first issue can
 // carry a hand-written `note`; these lines keep every later issue useful even
 // when nobody writes new copy.
-export function briefHighlights(brief: MarketBrief, lang: "en" | "zh"): string[] {
+export function briefHighlights(brief: MarketBrief, lang: "en" | "zh" | "ar"): string[] {
   const zh = lang === "zh";
   const name = (port: BriefPort) => {
     const destination = destinations.find((item) => item.id === port.destination);
@@ -165,7 +165,7 @@ export function buildMarketBrief(entries: PriceEntry[], date: string, previous?:
   };
 }
 
-export function briefDescription(brief: MarketBrief, lang: "en" | "zh") {
+export function briefDescription(brief: MarketBrief, lang: "en" | "zh" | "ar") {
   const parts = brief.ports.map((port) => {
     const name = lang === "zh"
       ? destinations.find((item) => item.id === port.destination)?.zh ?? port.destination
@@ -182,13 +182,13 @@ export function briefDescription(brief: MarketBrief, lang: "en" | "zh") {
   return `${briefDateLabel(brief.date, "en")}: ${parts.join(", ")}.`;
 }
 
-export function briefIndexDescription(lang: "en" | "zh") {
+export function briefIndexDescription(lang: "en" | "zh" | "ar") {
   return lang === "zh"
     ? "每周一归档的中国到红海 40HQ 市场中位数。每期数字按当周冻结。"
     : "Monday archive of China to Red Sea 40HQ market medians. Each issue keeps the figures from that week.";
 }
 
-export function briefSummary(brief: MarketBrief, lang: "en" | "zh") {
+export function briefSummary(brief: MarketBrief, lang: "en" | "zh" | "ar") {
   return brief.ports.map((port) => {
     const name = lang === "zh"
       ? destinations.find((item) => item.id === port.destination)?.zh ?? port.destination

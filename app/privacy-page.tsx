@@ -1,9 +1,10 @@
 import SubpageShell from "./subpage-shell";
 
-export default function PrivacyPage({ lang }: { lang: "en" | "zh" }) {
+export default function PrivacyPage({ lang }: { lang: "en" | "zh" | "ar" }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => zh ? cn : en;
-  const home = zh ? "/zh/" : "/";
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
+  const home = `${prefix}/`;
   return (
     <SubpageShell lang={lang} className="guide-page" languageHref={zh ? "/privacy/" : "/zh/privacy/"}>
       <article className="guide-article wrap">

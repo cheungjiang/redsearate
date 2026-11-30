@@ -10,10 +10,11 @@ import { JsonLd } from "./json-ld";
 import SubpageShell from "./subpage-shell";
 import NewsletterSignup from "./newsletter-signup";
 
-export default function MarketBriefIndex({ lang, briefs }: { lang: "en" | "zh"; briefs: MarketBrief[] }) {
+export default function MarketBriefIndex({ lang, briefs }: { lang: "en" | "zh" | "ar"; briefs: MarketBrief[] }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => (zh ? cn : en);
-  const home = zh ? "/zh/" : "/";
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
+  const home = `${prefix}/`;
   const portName = (id: string) => (zh ? destinations.find((item) => item.id === id)?.zh ?? id : id);
   return (
     <SubpageShell lang={lang} className="guide-page country-page" languageHref={briefPath(null, zh ? "en" : "zh")}>

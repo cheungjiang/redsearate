@@ -12,7 +12,7 @@ import NewsletterSignup from "./newsletter-signup";
 export default function RatesPage({
   lang, snapshot, index, daily, summary, simulation, jebelAli,
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   snapshot: Snapshot;
   index: IndexEntry[];
   daily: DailyIndexSeries[];
@@ -21,7 +21,7 @@ export default function RatesPage({
   jebelAli: JebelAliReference[];
 }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => zh ? cn : en;
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   return (
     <SubpageShell lang={lang} className="rates-page" current="rates" languageHref={zh ? "/rates/" : "/zh/rates/"}>
       <div className="rates-page-intro wrap">

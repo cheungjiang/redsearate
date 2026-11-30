@@ -8,7 +8,7 @@ import BrandLogo from "./brand-logo";
 export default function SubpageShell({
   lang, className, current, languageHref, children,
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   className: string;
   current?: string;
   languageHref: string;
@@ -16,8 +16,9 @@ export default function SubpageShell({
 }) {
   const [menu, setMenu] = useState(false);
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => zh ? cn : en;
-  const home = zh ? "/zh/" : "/";
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
+  const home = `${prefix}/`;
   return (
     <div className={`editorial-site ${className}`}>
       <a className="skip" href="#main">{t("Skip to content", "跳至正文")}</a>

@@ -1,4 +1,5 @@
 import { guides, faqs, type Guide, type GuideBlock, type GuideSection } from "./content.ts";
+import type { Localized } from "./content.ts";
 import {
   contentBodyText,
   truncateText,
@@ -14,23 +15,26 @@ import { methodologyContent, type MethodologyDoc } from "./methodology-content.t
 
 const text = (value: string) => [{ text: value }];
 
+// Arabic strings are optional everywhere: fall back to English when untranslated.
+const at = (value: Localized, lang: ContentLanguage) => value[lang] ?? value.en;
+
 function sectionBlocks(block: GuideBlock, lang: ContentLanguage): ContentBlock[] {
-  if (block.kind === "p") return [{ type: "paragraph", richText: text(block.text[lang]) }];
+  if (block.kind === "p") return [{ type: "paragraph", richText: text(at(block.text, lang)) }];
   if (block.kind === "ul") {
-    return block.items.map((item) => ({ type: "bulleted_list_item", richText: text(item[lang]) }));
+    return block.items.map((item) => ({ type: "bulleted_list_item", richText: text(at(item, lang)) }));
   }
   if (block.kind === "ol") {
-    return block.items.map((item) => ({ type: "numbered_list_item", richText: text(item[lang]) }));
+    return block.items.map((item) => ({ type: "numbered_list_item", richText: text(at(item, lang)) }));
   }
   return [{
     type: "links",
-    items: block.items.map((item) => ({ text: item.text[lang], href: item.href })),
+    items: block.items.map((item) => ({ text: at(item.text, lang), href: item.href })),
   }];
 }
 
 function sectionsBody(sections: GuideSection[], lang: ContentLanguage): ContentBlock[] {
   return sections.flatMap((section) => [
-    { type: "heading2" as const, text: section.heading[lang] },
+    { type: "heading2" as const, text: at(section.heading, lang) },
     ...section.blocks.flatMap((block) => sectionBlocks(block, lang)),
   ]);
 }
@@ -49,14 +53,14 @@ function guideFaqBody(guide: Guide, lang: ContentLanguage): ContentBlock[] {
 function guideDocuments(): ContentDocument[] {
   return guides.flatMap((guide, index) =>
     (["en", "zh"] as const).map((lang) => ({
-      title: guide.title[lang],
+      title: at(guide.title, lang),
       slug: guide.slug,
       language: lang,
       kind: "guide" as const,
       placement: "guide" as const,
-      description: guide.lead[lang],
-      lead: guide.lead[lang],
-      tags: [guide.tag[lang]],
+      description: at(guide.lead, lang),
+      lead: at(guide.lead, lang),
+      tags: [at(guide.tag, lang)],
       status: "publish" as const,
       published: guide.published,
       updated: guide.updated,
@@ -69,16 +73,16 @@ function guideDocuments(): ContentDocument[] {
 function homeFaqDocuments(): ContentDocument[] {
   return faqs.flatMap((faq, index) =>
     (["en", "zh"] as const).map((lang) => ({
-      title: faq.q[lang],
+      title: at(faq.q, lang),
       slug: `home-faq-${index + 1}`,
       language: lang,
       kind: "faq" as const,
       placement: "home" as const,
-      description: truncateText(faq.a[lang], lang === "zh" ? 80 : 155),
+      description: truncateText(at(faq.a, lang), lang === "zh" ? 80 : 155),
       tags: ["Home FAQ"],
       status: "publish" as const,
       order: index + 1,
-      body: [{ type: "paragraph" as const, richText: text(faq.a[lang]) }],
+      body: [{ type: "paragraph" as const, richText: text(at(faq.a, lang)) }],
     })),
   );
 }
@@ -103,14 +107,14 @@ function faqPageDocuments(): ContentDocument[] {
 function methodologyDocuments(): ContentDocument[] {
   const content: MethodologyDoc = methodologyContent;
   return (["en", "zh"] as const).map((lang) => ({
-    title: content.title[lang],
+    title: at(content.title, lang),
     slug: content.slug,
     language: lang,
     kind: "methodology" as const,
     placement: "methodology" as const,
-    description: content.description[lang],
-    lead: content.lead[lang],
-    tags: [content.tag[lang]],
+    description: at(content.description, lang),
+    lead: at(content.lead, lang),
+    tags: [at(content.tag, lang)],
     status: "publish" as const,
     published: content.published,
     updated: content.updated,
@@ -123,7 +127,7 @@ function briefDocuments(): ContentDocument[] {
   return readMarketBriefs().flatMap((brief) => {
     if (!brief.note) return [];
     return (["en", "zh"] as const).map((lang) => {
-      const note = brief.note![lang];
+      const note = at(brief.note!, lang);
       return {
         title: briefTitle(brief.date, lang),
         slug: brief.date,

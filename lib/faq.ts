@@ -11,7 +11,7 @@ type ContainerKey = "20GP" | "40GP" | "40HC";
 const money = (n: number) => `US$${n.toLocaleString("en-US")}`;
 const containerLabel = (key: ContainerKey) => key === "40HC" ? "40HQ" : key;
 
-const statText = (stat: CountryStats["containers"][ContainerKey], lang: "en" | "zh") => {
+const statText = (stat: CountryStats["containers"][ContainerKey], lang: "en" | "zh" | "ar") => {
   if (!stat) return lang === "zh" ? "暂无" : "n/a";
   return lang === "zh"
     ? `${money(stat.median)}（${stat.count} 条报价）`
@@ -20,19 +20,19 @@ const statText = (stat: CountryStats["containers"][ContainerKey], lang: "en" | "
 
 const portOf = (row: FaqRow) => destinations.find((item) => item.id === row.country.destination)!;
 
-const portName = (row: FaqRow, lang: "en" | "zh") => {
+const portName = (row: FaqRow, lang: "en" | "zh" | "ar") => {
   const port = portOf(row);
   return lang === "zh" ? port.zh : port.id;
 };
 
-const transitText = (row: FaqRow, lang: "en" | "zh") => {
+const transitText = (row: FaqRow, lang: "en" | "zh" | "ar") => {
   if (row.country.transit) return lang === "zh" ? row.country.transit.range.zh : row.country.transit.range.en;
   return lang === "zh"
     ? "中国直航有限，很多货需经吉达、杰贝阿里或吉布提中转，具体以询价确认为准。"
     : "Direct sailings from China are limited; much cargo tranships via Jeddah, Jebel Ali or Djibouti, so confirm the routing with your quote.";
 };
 
-const containerSummary = (rows: FaqRow[], key: ContainerKey, lang: "en" | "zh") =>
+const containerSummary = (rows: FaqRow[], key: ContainerKey, lang: "en" | "zh" | "ar") =>
   rows
     .map((row) => `${portName(row, lang)} ${statText(row.stats.containers[key], lang)}`)
     .join(lang === "zh" ? "；" : "; ");
@@ -59,7 +59,7 @@ export function faqRows(): FaqRow[] {
   });
 }
 
-export function faqItems(lang: "en" | "zh", rows: FaqRow[]): FaqItem[] {
+export function faqItems(lang: "en" | "zh" | "ar", rows: FaqRow[]): FaqItem[] {
   const zh = lang === "zh";
   const items: FaqItem[] = [
     {

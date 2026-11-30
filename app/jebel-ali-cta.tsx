@@ -14,14 +14,14 @@ export function JebelAliCta({
   carrier,
   whatsapp,
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   transitDays: number;
   direct: boolean;
   carrier: string;
   whatsapp: string[];
 }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => (zh ? cn : en);
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const [cargo, setCargo] = useState("");
   const [copied, setCopied] = useState("");
   const [assigned, setAssigned] = useState("");

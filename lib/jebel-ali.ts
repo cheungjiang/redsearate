@@ -8,12 +8,12 @@ export const JEBEL_ALI_TITLE = {
   zh: "中国到杰贝阿里海运：运价与航程",
 } as const;
 
-export function jebelAliTitle(lang: "en" | "zh") {
-  return `${JEBEL_ALI_TITLE[lang]} | RedSeaRate`;
+export function jebelAliTitle(lang: "en" | "zh" | "ar") {
+  return `${JEBEL_ALI_TITLE[lang === "ar" ? "en" : lang]} | RedSeaRate`;
 }
 
 // Title tag only. The H1 and the Article headline keep the longer wording.
-export function jebelAliSeoTitle(lang: "en" | "zh") {
+export function jebelAliSeoTitle(lang: "en" | "zh" | "ar") {
   return lang === "zh"
     ? "中国到杰贝阿里海运：运价与航程 | RedSeaRate"
     : "China to Jebel Ali Freight Rates & Transit | RedSeaRate";
@@ -37,7 +37,7 @@ export const jebelAliSailings = [
 export type JebelAliSailing = (typeof jebelAliSailings)[number];
 export type JebelAliContainer = "20GP" | "40GP" | "40HQ";
 
-export function jebelAliOriginName(id: string, lang: "en" | "zh") {
+export function jebelAliOriginName(id: string, lang: "en" | "zh" | "ar") {
   if (lang === "en") return id;
   return origins.find((port) => port.id === id)?.zh ?? extraOriginNames[id] ?? id;
 }
@@ -56,13 +56,13 @@ export function jebelAliQuote(origin: string, container: JebelAliContainer) {
   return { origin: sailing.origin, etd: sailing.etd, container };
 }
 
-function joinNames(names: string[], lang: "en" | "zh") {
+function joinNames(names: string[], lang: "en" | "zh" | "ar") {
   if (lang === "zh" || names.length < 2) return names.join("、");
   if (names.length === 2) return `${names[0]} and ${names[1]}`;
   return `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
 }
 
-const etdLines = (sailings: readonly JebelAliSailing[], lang: "en" | "zh") => {
+const etdLines = (sailings: readonly JebelAliSailing[], lang: "en" | "zh" | "ar") => {
   const groups = new Map<string, string[]>();
   for (const sailing of sailings) {
     const names = groups.get(sailing.etd) ?? [];
@@ -74,7 +74,7 @@ const etdLines = (sailings: readonly JebelAliSailing[], lang: "en" | "zh") => {
   );
 };
 
-export function jebelAliDescription(_today: string, lang: "en" | "zh") {
+export function jebelAliDescription(_today: string, lang: "en" | "zh" | "ar") {
   if (!jebelAliSailings.length) {
     return lang === "zh"
       ? "已列的中国到杰贝阿里船期已过。杰贝阿里在迪拜，不是沙特港。请重新询价。"
@@ -85,10 +85,10 @@ export function jebelAliDescription(_today: string, lang: "en" | "zh") {
     : `Rates from China origin ports to Jebel Ali, ${JEBEL_ALI_TRANSIT_DAYS} days direct, plus one listed sailing. Jebel Ali is in Dubai, separate from the Red Sea index.`;
 }
 
-const quotesLabel = (n: number, lang: "en" | "zh") =>
+const quotesLabel = (n: number, lang: "en" | "zh" | "ar") =>
   lang === "zh" ? `${n} 条报价` : `${n} ${n === 1 ? "quote" : "quotes"}`;
 
-export function jebelAliOverview(stats: CountryStats, today: string, lang: "en" | "zh") {
+export function jebelAliOverview(stats: CountryStats, today: string, lang: "en" | "zh" | "ar") {
   const zh = lang === "zh";
   const port = zh ? "杰贝阿里" : "Jebel Ali";
   const hq = stats.containers["40HC"];
@@ -109,7 +109,7 @@ export function jebelAliOverview(stats: CountryStats, today: string, lang: "en" 
     : `As of ${today}, the median 40HQ ocean freight market rate from China to ${port} is ${jebelAliMoney(hq.median)} per container, based on ${quotesLabel(hq.count, lang)} in the last ${INDEX_WINDOW_DAYS} days (range ${range}).${gpSentence}`;
 }
 
-export function jebelAliCheapest(stats: CountryStats, lang: "en" | "zh") {
+export function jebelAliCheapest(stats: CountryStats, lang: "en" | "zh" | "ar") {
   const zh = lang === "zh";
   const port = zh ? "杰贝阿里" : "Jebel Ali";
   const minQuotes = 3;
@@ -127,13 +127,13 @@ export function jebelAliCheapest(stats: CountryStats, lang: "en" | "zh") {
     : `In the last ${INDEX_WINDOW_DAYS} days, ${name} had the lowest 40HQ median to ${port}, at ${jebelAliMoney(sample.median)} (${quotesLabel(sample.count, lang)}), out of ${candidates.length} origin ${candidates.length === 1 ? "port" : "ports"} compared, among origin ports with at least ${minQuotes} quotes. Add trucking from your factory: the nearest port is often the cheapest in total.`;
 }
 
-export function jebelAliMarketNote(stats: CountryStats, lang: "en" | "zh") {
+export function jebelAliMarketNote(stats: CountryStats, lang: "en" | "zh" | "ar") {
   return lang === "zh"
     ? `市场参考，不是可订舱报价。港到港海运费，美元/柜，近 ${INDEX_WINDOW_DAYS} 天收集的报价中位数（共 ${stats.quotes} 条）。不含本地费用、关税和内陆运输。`
     : `A market reference, not a bookable offer. Port-to-port ocean freight in USD per container, the median of quotes collected in the last ${INDEX_WINDOW_DAYS} days (${stats.quotes} in total). Local charges, duty and inland transport are not included.`;
 }
 
-export function jebelAliFaqs(today: string, lang: "en" | "zh", stats: CountryStats) {
+export function jebelAliFaqs(today: string, lang: "en" | "zh" | "ar", stats: CountryStats) {
   const zh = lang === "zh";
   const etd = zh
     ? `${etdLines(jebelAliSailings, lang).join("。")}。`

@@ -57,8 +57,8 @@ export function laneSlug(originSlug: string, destinationId: string) {
   return `shipping-from-${originSlug}-to-${destinationId.toLowerCase().replace(/ /g, "-")}`;
 }
 
-export function lanePath(slug: string, lang: "en" | "zh") {
-  return `${lang === "zh" ? "/zh" : ""}/${slug}/`;
+export function lanePath(slug: string, lang: "en" | "zh" | "ar") {
+  return `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/${slug}/`;
 }
 
 const laneDocumentGuides: Record<string, string> = {
@@ -69,7 +69,7 @@ const laneDocumentGuides: Record<string, string> = {
   "Port Sudan": "sudan-import-clearance-port-sudan",
 };
 
-export function laneDocumentGuidePath(destination: string, lang: "en" | "zh") {
+export function laneDocumentGuidePath(destination: string, lang: "en" | "zh" | "ar") {
   const slug = laneDocumentGuides[destination];
   return slug ? `${lang === "zh" ? "/zh" : ""}/guides/${slug}/` : null;
 }
@@ -239,19 +239,19 @@ export function parseLaneRegistry(value: unknown): LaneRegistry {
 
 const money = (n: number) => `US$${n.toLocaleString("en-US")}`;
 
-export function laneTitle(lane: LanePageData, lang: "en" | "zh") {
+export function laneTitle(lane: LanePageData, lang: "en" | "zh" | "ar") {
   return lang === "zh"
     ? `${lane.originZh}到${lane.destZh}海运费 | RedSeaRate`
     : `${lane.originEn} to ${lane.destEn} Shipping Rates | RedSeaRate`;
 }
 
-export function laneHeading(lane: LanePageData, lang: "en" | "zh") {
+export function laneHeading(lane: LanePageData, lang: "en" | "zh" | "ar") {
   return lang === "zh"
     ? `${lane.originZh}到${lane.destZh}海运费`
     : `${lane.originEn} to ${lane.destEn} Shipping Rates`;
 }
 
-export function laneDescription(lane: LanePageData, lang: "en" | "zh") {
+export function laneDescription(lane: LanePageData, lang: "en" | "zh" | "ar") {
   const zh = lang === "zh";
   if (lane.median === null) {
     const sample = lane.count > 0
@@ -267,7 +267,7 @@ export function laneDescription(lane: LanePageData, lang: "en" | "zh") {
     : `${lane.originEn} to ${lane.destEn} 40HQ median ${price} from ${lane.count} quotes. Port-to-port ocean freight, transit and booking inquiries.`;
 }
 
-export function laneTransit(lane: LanePageData, lang: "en" | "zh") {
+export function laneTransit(lane: LanePageData, lang: "en" | "zh" | "ar") {
   const zh = lang === "zh";
   if (lane.transit) {
     return zh
@@ -283,7 +283,7 @@ export function laneTransit(lane: LanePageData, lang: "en" | "zh") {
   return zh ? "航程以询价确认为准。" : "Confirm the transit time with your quote.";
 }
 
-export function laneRouting(lane: LanePageData, lang: "en" | "zh") {
+export function laneRouting(lane: LanePageData, lang: "en" | "zh" | "ar") {
   const zh = lang === "zh";
   if (lane.direct > 0 && lane.transhipped === 0) {
     return zh ? "这条航线有直航船期，具体以询价确认为准。" : "Direct sailings appear on this route; confirm the routing with your quote.";
@@ -297,7 +297,7 @@ export function laneRouting(lane: LanePageData, lang: "en" | "zh") {
   return zh ? "直航或中转以具体船期为准，询价时请确认。" : "Direct or transhipment depends on the sailing; confirm it with your quote.";
 }
 
-export function laneFaqs(lane: LanePageData, today: string, lang: "en" | "zh") {
+export function laneFaqs(lane: LanePageData, today: string, lang: "en" | "zh" | "ar") {
   const country = countryFor(lane.destination);
   const zh = lang === "zh";
   const quotes = zh ? `${lane.count} 条报价` : `${lane.count} ${lane.count === 1 ? "quote" : "quotes"}`;
@@ -336,7 +336,7 @@ export function laneFaqs(lane: LanePageData, today: string, lang: "en" | "zh") {
   ];
 }
 
-export function laneJsonLd(lane: LanePageData, today: string, lang: "en" | "zh") {
+export function laneJsonLd(lane: LanePageData, today: string, lang: "en" | "zh" | "ar") {
   const zh = lang === "zh";
   const path = lanePath(lane.slug, lang);
   const country = countryFor(lane.destination);

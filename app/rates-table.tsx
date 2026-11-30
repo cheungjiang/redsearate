@@ -6,14 +6,14 @@ import { addDays, destinations, extraOriginNames, origins, type Shipment, type S
 export function RatesTable({
   lang, snapshot, shipment, samples = [], jebelAli = [], onSelect,
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   snapshot: Snapshot;
   shipment: Shipment;
   samples?: SampleRate[];
   jebelAli?: JebelAliReference[];
   onSelect?: (destination: string) => void;
 }) {
-  const t = (en: string, zh: string) => lang === "zh" ? zh : en;
+  const t = (en: string, zh: string, ar?: string) => (lang === "zh" ? zh : lang === "ar" ? (ar ?? en) : en);
   const port = (id: string) => lang === "zh"
     ? [...origins, ...destinations].find((p) => p.id === id)?.zh ?? extraOriginNames[id] ?? id
     : id;

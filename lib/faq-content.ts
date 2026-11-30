@@ -3,7 +3,7 @@
 // through lib/content-store.ts at build time.
 export type FaqItem = { q: string; a: string };
 
-export function staticFaqItems(lang: "en" | "zh"): FaqItem[] {
+export function staticFaqItems(lang: "en" | "zh" | "ar"): FaqItem[] {
   const zh = lang === "zh";
   return [
     {

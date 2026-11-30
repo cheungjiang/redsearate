@@ -81,7 +81,7 @@ export function getHomeFaqs(): HomeFaq[] {
   return documentsToHomeFaqs(contentDocuments());
 }
 
-export function getFaqPageItems(lang: "en" | "zh"): FaqItem[] {
+export function getFaqPageItems(lang: "en" | "zh" | "ar"): FaqItem[] {
   return documentsToFaqItems(contentDocuments(), lang);
 }
 

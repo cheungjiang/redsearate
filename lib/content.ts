@@ -5,7 +5,7 @@ import { originGuides } from "./origin-guides.ts";
 import { importGuides } from "./import-guides.ts";
 import { comparisonGuides } from "./comparison-guides.ts";
 
-const L = (en: string, zh: string) => ({ en, zh });
+const L = (en: string, zh: string, ar?: string) => (ar === undefined ? { en, zh } : { en, zh, ar });
 export type Localized = ReturnType<typeof L>;
 
 export type GuideBlock =

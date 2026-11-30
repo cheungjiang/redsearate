@@ -3,8 +3,8 @@ import signupUrls from "../data/newsletter.json" with { type: "json" };
 // Public Substack signup links, never credentials. Both site languages currently
 // use one English publication; an unset entry still disables that site's link.
 export function newsletterUrl(
-  lang: "en" | "zh",
-  urls: { en: string | null; zh: string | null } = signupUrls,
+  lang: "en" | "zh" | "ar",
+  urls: { en: string | null; zh: string | null; ar?: string | null } = signupUrls,
 ): string | null {
   const value = urls[lang]?.trim();
   if (!value) return null;

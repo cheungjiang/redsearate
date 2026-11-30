@@ -56,7 +56,7 @@ export default function Home({
   guides,
   faqs,
 }: {
-  lang: "en" | "zh";
+  lang: "en" | "zh" | "ar";
   snapshot: Snapshot;
   index: IndexEntry[];
   daily: DailyIndexSeries[];
@@ -68,8 +68,9 @@ export default function Home({
   faqs: HomeFaq[];
 }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => (zh ? cn : en);
-  const pick = (text: Localized) => (zh ? text.zh : text.en);
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
+  const pick = (text: Localized) => (lang === "zh" ? text.zh : lang === "ar" ? (text.ar ?? text.en) : text.en);
   const [shipment, setShipment] = useState<Shipment>(defaultShipment);
   const [result, setResult] = useState<
     (ReturnType<typeof estimate> & { pricedOrigin: string }) | null
@@ -596,7 +597,7 @@ export default function Home({
               <a
                 className="guide-card"
                 key={g.slug}
-                href={`${zh ? "/zh" : ""}/guides/${g.slug}/`}
+                href={`${prefix}/guides/${g.slug}/`}
               >
                 <span className="article-tag">
                   {pick(g.tag)} <span>{t("FULL GUIDE", "全文")}</span>

@@ -1,5 +1,5 @@
 import { ArrowRight } from "lucide-react";
-import type { Guide, GuideBlock } from "../lib/content";
+import type { Guide, GuideBlock, Localized } from "../lib/content";
 import { getGuides } from "../lib/content-store";
 import { guideLaneLinks } from "../lib/document-guides";
 import { getLanePlan } from "../lib/lanes.server";
@@ -19,9 +19,9 @@ function sectionIds(guide: Guide) {
   });
 }
 
-function Blocks({ lang, blocks }: { lang: "en" | "zh"; blocks: GuideBlock[] }) {
-  const pick = (text: { en: string; zh: string }) => (lang === "zh" ? text.zh : text.en);
-  const href = (path: string) => /^https?:\/\//.test(path) ? path : `${lang === "zh" ? "/zh" : ""}${path}`;
+function Blocks({ lang, blocks }: { lang: "en" | "zh" | "ar"; blocks: GuideBlock[] }) {
+  const pick = (text: Localized) => (lang === "zh" ? text.zh : lang === "ar" ? (text.ar ?? text.en) : text.en);
+  const href = (path: string) => /^https?:\/\//.test(path) ? path : `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}${path}`;
   return blocks.map((block, index) => {
     if (block.kind === "p") return <p key={index}>{pick(block.text)}</p>;
     if (block.kind === "ul") {
@@ -54,12 +54,13 @@ const originalGuides = new Set([
   "first-shipment-checklist",
 ]);
 
-export default async function GuidePage({ lang, guide }: { lang: "en" | "zh"; guide: Guide }) {
+export default async function GuidePage({ lang, guide }: { lang: "en" | "zh" | "ar"; guide: Guide }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => zh ? cn : en;
-  const home = zh ? "/zh/" : "/";
+  const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
+  const home = `${prefix}/`;
   const href = (slug: string, inZh = zh) => `${inZh ? "/zh" : ""}/guides/${slug}/`;
-  const pick = (text: { en: string; zh: string }) => zh ? text.zh : text.en;
+  const pick = (text: Localized) => (lang === "zh" ? text.zh : lang === "ar" ? (text.ar ?? text.en) : text.en);
   const ids = sectionIds(guide);
   const updated = guide.updated ?? GUIDES_UPDATED;
   const allGuides = getGuides();
@@ -103,7 +104,7 @@ export default async function GuidePage({ lang, guide }: { lang: "en" | "zh"; gu
         {laneLinks.length > 0 && (
           <ul className="guide-links">
             {laneLinks.map((lane) => (
-              <li key={lane.href}><a href={`${zh ? "/zh" : ""}${lane.href}`}>{zh ? lane.zh : lane.en}</a></li>
+              <li key={lane.href}><a href={`${prefix}${lane.href}`}>{zh ? lane.zh : lane.en}</a></li>
             ))}
           </ul>
         )}

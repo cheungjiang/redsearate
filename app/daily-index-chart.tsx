@@ -41,9 +41,9 @@ function scale(values: number[]) {
   return { low, high, ticks };
 }
 
-export default function DailyIndexChart({ lang, series }: { lang: "en" | "zh"; series: DailyIndexSeries[] }) {
+export default function DailyIndexChart({ lang, series }: { lang: "en" | "zh" | "ar"; series: DailyIndexSeries[] }) {
   const zh = lang === "zh";
-  const t = (en: string, cn: string) => (zh ? cn : en);
+  const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const dates = series[0]?.points.map((point) => point.date) ?? [];
   const values = series.flatMap((row) => row.points.flatMap((point) => point.median ?? []));
   const name = (row: DailyIndexSeries) => (zh ? row.port.zh : row.port.id);
