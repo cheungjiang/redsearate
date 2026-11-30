@@ -16,19 +16,19 @@ export default function LanePage({
   const zh = lang === "zh";
   const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
   const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
-  const pick = (text: { en: string; zh: string }) => zh ? text.zh : text.en;
+  const pick = (text: { en: string; zh: string; ar?: string }) => (lang === "zh" ? text.zh : lang === "ar" ? (text.ar ?? text.en) : text.en);
   const country = countries.find((item) => item.slug === lane.countrySlug) as Country;
   const faqs = laneFaqs(lane, today, lang);
   const countryHref = lanePath(lane.countrySlug, lang);
-  const ratesHref = zh ? "/zh/rates/" : "/rates/";
+  const ratesHref = `${prefix}/rates/`;
   const home = `${prefix}/`;
   const quotes = (n: number) => zh ? `${n} 条报价` : `${n} ${n === 1 ? "quote" : "quotes"}`;
   return (
-    <SubpageShell lang={lang} className="guide-page country-page" languageHref={lanePath(lane.slug, zh ? "en" : "zh")}>
+    <SubpageShell lang={lang} className="guide-page country-page" languageHref={lanePath(lane.slug, lang === "en" ? "zh" : "en")}>
       <JsonLd data={laneJsonLd(lane, today, lang)} />
       <article className="guide-article country-article wrap">
         <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航")}>
-          <a href={zh ? "/zh/" : "/"}>RedSeaRate</a>
+          <a href={`${prefix}/`}>RedSeaRate</a>
           {" / "}
           <a href={ratesHref}>{t("Rates", "航线运价")}</a>
           {" / "}

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import type { Guide, Localized } from "./content.ts";
-import { destinations, extraOriginNames, origins } from "./rates.ts";
+import { destinations, extraOriginArNames, extraOriginNames, origins } from "./rates.ts";
 import type { Country, CountryStats } from "./countries.ts";
 import { JEBEL_ALI_SLUG, JEBEL_ALI_TITLE, jebelAliDescription, jebelAliFaqs } from "./jebel-ali.ts";
 import { briefDescription, briefHeading, briefIndexDescription, briefIndexTitle, briefPath, type MarketBrief } from "./market-brief.ts";
@@ -375,22 +375,29 @@ const money = (n: number) => `US$${n.toLocaleString("en-US")}`;
 // Answer-first questions for a country page, written from the live statistics.
 export function countryFaqs(country: Country, stats: CountryStats, today: string, lang: Lang) {
   const zh = lang === "zh";
+  const ar = lang === "ar";
   const port = destinations.find((d) => d.id === country.destination)!;
-  const portName = zh ? port.zh : port.id;
-  const name = zh ? country.name.zh : country.name.en;
+  const portName = ar ? port.ar : zh ? port.zh : port.id;
+  const name = ar ? (country.name.ar ?? country.name.en) : zh ? country.name.zh : country.name.en;
   const originName = (id: string) =>
-    zh ? origins.find((o) => o.id === id)?.zh ?? extraOriginNames[id] ?? id : id;
+    ar ? origins.find((o) => o.id === id)?.ar ?? extraOriginArNames[id] ?? id
+    : zh ? origins.find((o) => o.id === id)?.zh ?? extraOriginNames[id] ?? id
+    : id;
   const hq = stats.containers["40HC"];
   const gp = stats.containers["20GP"];
-  const quotes = (n: number) => (zh ? `${n} 条报价` : `${n} ${n === 1 ? "quote" : "quotes"}`);
+  const quotes = (n: number) => (ar ? `${n} عرض سعر` : zh ? `${n} 条报价` : `${n} ${n === 1 ? "quote" : "quotes"}`);
   const faqs: { q: string; a: string }[] = [];
   faqs.push({
-    q: zh ? `中国到${name}一个集装箱海运费多少钱？` : `How much does it cost to ship a container from China to ${name}?`,
+    q: ar ? `كم تبلغ تكلفة شحن حاوية من الصين إلى ${name}؟` : zh ? `中国到${name}一个集装箱海运费多少钱？` : `How much does it cost to ship a container from China to ${name}?`,
     a: hq
-      ? zh
+      ? ar
+        ? `حتى ${today}، يبلغ متوسط 40HQ للشحن البحري من الصين إلى ${portName} ${money(hq.median)} للحاوية، استنادًا إلى ${quotes(hq.count)} خلال آخر ${INDEX_WINDOW_DAYS} يومًا (النطاق ${money(hq.low)}–${money(hq.high)}).${gp ? ` ويبلغ متوسط 20GP ${money(gp.median)} (${quotes(gp.count)}).` : ""} وهذه أرقام الشحن البحري من ميناء إلى ميناء، ولا تشمل الرسوم المحلية والرسوم الجمركية والنقل الداخلي.`
+        : zh
         ? `截至 ${today}，中国到${portName}的 40HQ 海运市场中位数为每柜 ${money(hq.median)}，基于近 ${INDEX_WINDOW_DAYS} 天的 ${quotes(hq.count)}（区间 ${money(hq.low)}–${money(hq.high)}）。${gp ? `20GP 中位数为 ${money(gp.median)}（${quotes(gp.count)}）。` : ""}以上为港到港海运费，不含港杂、关税和内陆运输。`
         : `As of ${today}, the median 40HQ ocean freight market rate from China to ${portName} is ${money(hq.median)} per container, based on ${quotes(hq.count)} in the last ${INDEX_WINDOW_DAYS} days (range ${money(hq.low)}–${money(hq.high)}).${gp ? ` The 20GP median is ${money(gp.median)} (${quotes(gp.count)}).` : ""} These are port-to-port ocean freight figures, excluding local charges, duty and inland transport.`
-      : zh
+      : ar
+        ? `لم تُجمع أي عروض أسعار سوقية 40HQ من الصين إلى ${portName} خلال آخر ${INDEX_WINDOW_DAYS} يومًا. اطلب عرض سعر.`
+        : zh
         ? `近 ${INDEX_WINDOW_DAYS} 天暂未收集到中国到${portName}的 40HQ 市场报价，请直接询价。`
         : `We have no 40HQ market quotes from China to ${portName} in the last ${INDEX_WINDOW_DAYS} days. Ask us for a quote.`,
   });
@@ -401,51 +408,62 @@ export function countryFaqs(country: Country, stats: CountryStats, today: string
   const cheapest = candidates[0];
   const s = cheapest?.containers["40HC"];
   faqs.push({
-    q: zh ? `从中国哪个港口出运到${portName}最便宜？` : `Which Chinese port is cheapest for shipping to ${portName}?`,
+    q: ar ? `من أي ميناء صيني يكون الشحن إلى ${portName} أرخص؟` : zh ? `从中国哪个港口出运到${portName}最便宜？` : `Which Chinese port is cheapest for shipping to ${portName}?`,
     a: !cheapest || !s
-      ? zh
+      ? ar
+        ? "لا تزال العينات حسب ميناء الشحن لهذا الميناء قليلة — قارن الجدول أدناه مع أعداد العينات."
+        : zh
         ? "该港口按起运港拆开的样本仍然偏少，请对照下方表格和样本量一起看。"
         : "Origin-level samples are still thin for this port — compare the table below together with the sample counts."
-      : zh
+      : ar
+        ? `خلال آخر ${INDEX_WINDOW_DAYS} يومًا، كان متوسط 40HQ الأدنى إلى ${portName} من ${originName(cheapest.origin)}، بقيمة ${money(s.median)} (${quotes(s.count)})، من بين ${candidates.length} ميناء شحن جرت مقارنتها، ضمن موانئ الشحن التي لديها ${MIN_ORIGIN_QUOTES} عروض أسعار على الأقل. أضف النقل بالشاحنة من مصنعك: فأقرب ميناء هو الأرخص في الغالب من حيث التكلفة الإجمالية.`
+        : zh
         ? `近 ${INDEX_WINDOW_DAYS} 天的报价中，在至少有 ${MIN_ORIGIN_QUOTES} 条报价的起运港里，${originName(cheapest.origin)}出运的 40HQ 中位数最低，为 ${money(s.median)}（${quotes(s.count)}），共比较了 ${candidates.length} 个起运港。离工厂最近的港口加上拖车费，往往才是总成本最低的选择。`
         : `In the last ${INDEX_WINDOW_DAYS} days, ${originName(cheapest.origin)} had the lowest 40HQ median to ${portName}, at ${money(s.median)} (${quotes(s.count)}), out of ${candidates.length} origin ${candidates.length === 1 ? "port" : "ports"} compared, among origin ports with at least ${MIN_ORIGIN_QUOTES} quotes. Add trucking from your factory: the nearest port is often the cheapest in total.`,
   });
   faqs.push({
-    q: zh ? `中国到${name}海运要多久？` : `How long does shipping from China to ${name} take?`,
+    q: ar ? `كم تستغرق مدة الشحن من الصين إلى ${name}؟` : zh ? `中国到${name}海运要多久？` : `How long does shipping from China to ${name} take?`,
     a: country.transit
-      ? zh ? `${country.transit.range.zh}。${country.transit.note.zh}` : `${country.transit.range.en}. ${country.transit.note.en}`
-      : zh
+      ? ar ? `${country.transit.range.ar ?? country.transit.range.en}. ${country.transit.note.ar ?? country.transit.note.en}` : zh ? `${country.transit.range.zh}。${country.transit.note.zh}` : `${country.transit.range.en}. ${country.transit.note.en}`
+      : ar
+        ? `الرحلات المباشرة من الصين إلى ${portName} محدودة، وكثير من البضائع يعيد الشحن، لذا تعتمد مدة النقل على الربط. أكّد المسار عند طلب عرض السعر.`
+        : zh
         ? `中国到${portName}直航有限，很多货物需中转，时效取决于衔接情况，请在询价时确认航线。`
         : `Direct sailings from China to ${portName} are limited and much cargo is transhipped, so transit depends on the connection. Confirm the routing when you ask for a quote.`,
   });
   faqs.push({
-    q: zh ? `出运到${name}需要哪些文件？` : `What documents do I need to ship to ${name}?`,
-    a: country.documents.slice(0, 2).map((d) => (zh ? d.zh : d.en)).join(zh ? "" : " "),
+    q: ar ? `ما المستندات اللازمة للشحن إلى ${name}؟` : zh ? `出运到${name}需要哪些文件？` : `What documents do I need to ship to ${name}?`,
+    a: country.documents.slice(0, 2).map((d) => (ar ? (d.ar ?? d.en) : zh ? d.zh : d.en)).join(zh ? "" : " "),
   });
   return faqs;
 }
 
 export function countryDescription(country: Country, stats: CountryStats, lang: Lang) {
   const zh = lang === "zh";
+  const ar = lang === "ar";
   const port = destinations.find((d) => d.id === country.destination)!;
   const hq = stats.containers["40HC"];
-  const transit = country.transit ? (zh ? country.transit.range.zh : country.transit.range.en) : null;
+  const transit = country.transit ? (ar ? (country.transit.range.ar ?? country.transit.range.en) : zh ? country.transit.range.zh : country.transit.range.en) : null;
   const documents = (() => {
     switch (country.slug) {
       case "shipping-from-china-to-saudi-arabia":
-        return zh ? "SABER 单证" : "SABER documents";
+        return ar ? "مستندات سابر" : zh ? "SABER 单证" : "SABER documents";
       case "shipping-from-china-to-egypt":
-        return zh ? "ACID 单证" : "ACID documents";
+        return ar ? "مستندات ACID" : zh ? "ACID 单证" : "ACID documents";
       case "shipping-from-china-to-jordan":
-        return zh ? "亚喀巴清关单证" : "Aqaba customs documents";
+        return ar ? "مستندات التخليص في العقبة" : zh ? "亚喀巴清关单证" : "Aqaba customs documents";
       case "shipping-from-china-to-djibouti":
-        return zh ? "ECTN 与埃塞过境单证" : "ECTN and Ethiopia transit documents";
+        return ar ? "مستندات ECTN والعبور إلى إثيوبيا" : zh ? "ECTN 与埃塞过境单证" : "ECTN and Ethiopia transit documents";
       case "shipping-from-china-to-sudan":
-        return zh ? "ACD 与 SSMO 单证" : "ACD and SSMO documents";
+        return ar ? "مستندات ACD وSSMO" : zh ? "ACD 与 SSMO 单证" : "ACD and SSMO documents";
       default:
-        return zh ? "进口单证" : "import documents";
+        return ar ? "مستندات الاستيراد" : zh ? "进口单证" : "import documents";
     }
   })();
+  if (ar) {
+    const price = hq ? `متوسط 40HQ من الصين إلى ${port.ar} هو ${money(hq.median)} (${hq.count} عرض سعر). ` : "";
+    return `${price}قارن أسعار الشحن البحري 20GP و40HQ إلى ${port.ar} ${hq ? "حسب ميناء الشحن" : "من شنغهاي ونينغبو وشنتشن وتشينغداو ونانشا"}${transit ? `، مدة النقل ${transit}` : ""} مع ${documents}.`;
+  }
   if (zh) {
     const price = hq ? `中国到${port.zh} 40HQ 中位数 ${money(hq.median)}（${hq.count} 条报价）。` : "";
     return `${price}对比上海、宁波、深圳、青岛、南沙到${port.zh}的 20GP/40HQ 海运费（红海航线）${transit ? `、${transit}航程` : ""}与${documents}。`;
@@ -458,13 +476,18 @@ export function countryDescription(country: Country, stats: CountryStats, lang: 
 // brand inside the roughly 60-character snippet Google shows.
 export function countrySeoTitle(country: Country, lang: Lang) {
   const zh = lang === "zh";
+  const ar = lang === "ar";
   const port = destinations.find((d) => d.id === country.destination)!;
   if (country.slug === "shipping-from-china-to-djibouti") {
-    return zh
+    return ar
+      ? "الشحن من الصين إلى جيبوتي وإثيوبيا: أسعار الشحن | RedSeaRate"
+      : zh
       ? "中国到吉布提及埃塞俄比亚海运：40HQ 运价 | RedSeaRate"
       : "China to Djibouti & Ethiopia Freight Rates | RedSeaRate";
   }
-  return zh
+  return ar
+    ? `الشحن من الصين إلى ${country.name.ar ?? country.name.en}: أسعار الشحن إلى ${port.ar} | RedSeaRate`
+    : zh
     ? `中国到${country.name.zh}海运：${port.zh} 40HQ 运价 | RedSeaRate`
     : `China to ${country.name.en}: ${port.id} Freight Rates | RedSeaRate`;
 }

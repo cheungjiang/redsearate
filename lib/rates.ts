@@ -1,8 +1,8 @@
 export const origins = [
-  { id: "Shanghai", zh: "上海", code: "CNSHA" },
-  { id: "Ningbo", zh: "宁波", code: "CNNGB" },
-  { id: "Shenzhen", zh: "深圳", code: "CNSZX" },
-  { id: "Qingdao", zh: "青岛", code: "CNTAO" },
+  { id: "Shanghai", zh: "上海", ar: "شنغهاي", code: "CNSHA" },
+  { id: "Ningbo", zh: "宁波", ar: "نينغبو", code: "CNNGB" },
+  { id: "Shenzhen", zh: "深圳", ar: "شنتشن", code: "CNSZX" },
+  { id: "Qingdao", zh: "青岛", ar: "تشينغداو", code: "CNTAO" },
 ];
 // Chinese names for origins that only appear in collected quotes.
 export const extraOriginNames: Record<string, string> = {
@@ -15,20 +15,31 @@ export const extraOriginNames: Record<string, string> = {
   Foshan: "佛山",
   Qinzhou: "钦州",
 };
+// Arabic names for the same quote-only origins.
+export const extraOriginArNames: Record<string, string> = {
+  "Guangzhou (Nansha)": "قوانغتشو (نانشا)",
+  "Guangzhou (Huangpu)": "قوانغتشو (هوانغبو)",
+  Dalian: "داليان",
+  Lianyungang: "ليانيونقانغ",
+  Tianjin: "تيانجين",
+  Xiamen: "شيامن",
+  Foshan: "فوشان",
+  Qinzhou: "تشينتشو",
+};
 // One record per port. Index cards, country pages and both languages read locode
 // from this object by port id. Do not keep a second code list and zip it by index.
 export const PORTS = {
-  Jeddah: { zh: "吉达", country: "Saudi Arabia", countryZh: "沙特阿拉伯", locode: "SAJED" },
-  Sokhna: { zh: "苏赫纳", country: "Egypt", countryZh: "埃及", locode: "EGSOK" },
-  Aqaba: { zh: "亚喀巴", country: "Jordan", countryZh: "约旦", locode: "JOAQJ" },
-  Djibouti: { zh: "吉布提", country: "Djibouti", countryZh: "吉布提", locode: "DJJIB" },
-  "Port Sudan": { zh: "苏丹港", country: "Sudan", countryZh: "苏丹", locode: "SDPZU" },
+  Jeddah: { zh: "吉达", ar: "جدة", country: "Saudi Arabia", countryZh: "沙特阿拉伯", locode: "SAJED" },
+  Sokhna: { zh: "苏赫纳", ar: "السخنة", country: "Egypt", countryZh: "埃及", locode: "EGSOK" },
+  Aqaba: { zh: "亚喀巴", ar: "العقبة", country: "Jordan", countryZh: "约旦", locode: "JOAQJ" },
+  Djibouti: { zh: "吉布提", ar: "جيبوتي", country: "Djibouti", countryZh: "吉布提", locode: "DJJIB" },
+  "Port Sudan": { zh: "苏丹港", ar: "بورتسودان", country: "Sudan", countryZh: "苏丹", locode: "SDPZU" },
 } as const;
 export type PortId = keyof typeof PORTS;
 
 export const destinations = (Object.keys(PORTS) as PortId[]).map((id) => {
   const port = PORTS[id];
-  return { id, zh: port.zh, country: port.country, countryZh: port.countryZh, code: port.locode };
+  return { id, zh: port.zh, ar: port.ar, country: port.country, countryZh: port.countryZh, code: port.locode };
 });
 
 // The code drawn on an index card must be this port's locode and nothing else.

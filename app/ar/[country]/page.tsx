@@ -5,6 +5,7 @@ import LaneRedirect from "../../lane-redirect";
 import { countries } from "../../../lib/countries";
 import { laneDescription, lanePath, laneTitle } from "../../../lib/lanes";
 import { getLanePlan } from "../../../lib/lanes.server";
+import { extraOriginArNames, origins, PORTS } from "../../../lib/rates";
 import { countryDescription, countrySeoTitle, pageMetadata } from "../../../lib/seo";
 import { countryData } from "../../../lib/site-data";
 
@@ -90,6 +91,7 @@ export default async function Page({ params }: Props) {
         slug: item.slug,
         en: `${item.originEn} to ${item.destEn}`,
         zh: `${item.originZh}到${item.destZh}`,
+        ar: `${origins.find((o) => o.id === item.origin)?.ar ?? extraOriginArNames[item.origin] ?? item.originEn} إلى ${PORTS[item.destination as keyof typeof PORTS]?.ar ?? item.destEn}`,
       }]),
   ).values()].sort((a, b) => a.en.localeCompare(b.en));
   return <CountryPage lang="ar" country={country} stats={stats} today={today} laneSlugs={laneSlugs} routeLinks={routeLinks} />;
