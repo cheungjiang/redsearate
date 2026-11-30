@@ -8,9 +8,9 @@ export const metadata: Metadata = pageMetadata({
   lang: "ar",
   path: "/ar/rates/",
   alternates: { en: "/rates/", zh: "/zh/rates/" },
-  title: "China to Red Sea 40HQ Freight Rate Index | RedSeaRate",
+  title: "مؤشر أسعار الشحن 40HQ من الصين إلى البحر الأحمر | RedSeaRate",
   description:
-    "Current 40HQ market medians from China to Jeddah, Sokhna, Aqaba, Djibouti and Port Sudan, with 20GP and 40HQ references by origin port.",
+    "الوسائط الحالية لأسعار السوق 40HQ من الصين إلى جدة والسخنة والعقبة وجيبوتي وبورتسودان، مع مراجع 20GP و40HQ حسب ميناء الشحن.",
 });
 
 export default async function Page() {

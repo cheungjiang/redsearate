@@ -11,7 +11,7 @@ export default function LaneRedirect({ lang, lane }: { lang: "en" | "zh" | "ar";
   const href = lanePath(country.slug, lang);
   const name = zh ? country.name.zh : country.name.en;
   return (
-    <SubpageShell lang={lang} className="guide-page" languageHref={lanePath(country.slug, zh ? "en" : "zh")}>
+    <SubpageShell lang={lang} className="guide-page" languageHref={lanePath(country.slug, lang === "en" ? "zh" : "en")}>
       <meta httpEquiv="refresh" content={`0; url=${href}`} />
       <article className="guide-article wrap">
         <h1>{zh ? "这条航线页已撤下" : "This lane page has been removed"}</h1>

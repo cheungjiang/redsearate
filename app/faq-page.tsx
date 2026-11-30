@@ -20,9 +20,9 @@ export default function FaqPage({
   const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
   const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const home = `${prefix}/`;
-  const path = zh ? "/zh/faq/" : "/faq/";
-  const ratesHref = zh ? "/zh/rates/" : "/rates/";
-  const briefHref = zh ? "/zh/market-brief/" : "/market-brief/";
+  const path = `${prefix}/faq/`;
+  const ratesHref = `${prefix}/rates/`;
+  const briefHref = `${prefix}/market-brief/`;
   const portName = (id: string) => {
     const port = destinations.find((item) => item.id === id);
     return zh ? port?.zh ?? id : id;
@@ -46,7 +46,7 @@ export default function FaqPage({
   ];
   const related = getGuides().filter((guide) => relatedSlugs.includes(guide.slug));
   return (
-    <SubpageShell lang={lang} className="guide-page country-page" languageHref={zh ? "/faq/" : "/zh/faq/"}>
+    <SubpageShell lang={lang} className="guide-page country-page" languageHref={lang === "en" ? "/zh/faq/" : "/faq/"}>
       <JsonLd data={faqPageJsonLd(items, lang, path)} />
       <article className="guide-article country-article wrap">
         <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航")}>
@@ -116,7 +116,7 @@ export default function FaqPage({
           ))}
           <li><a href={briefHref}>{t("This week's market brief", "本周市场简报")}</a></li>
           <li><a href={ratesHref}>{t("Current Red Sea rates", "查看当前红海运价")}</a></li>
-          <li><a href={zh ? "/zh/methodology/" : "/methodology/"}>{t("How the rate index is built", "红海运价指数的方法与边界")}</a></li>
+          <li><a href={`${prefix}/methodology/`}>{t("How the rate index is built", "红海运价指数的方法与边界")}</a></li>
           {countries.map((country) => (
             <li key={country.slug}>
               <a href={`${prefix}/${country.slug}/`}>{portName(country.destination)}</a>

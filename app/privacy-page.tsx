@@ -6,7 +6,7 @@ export default function PrivacyPage({ lang }: { lang: "en" | "zh" | "ar" }) {
   const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const home = `${prefix}/`;
   return (
-    <SubpageShell lang={lang} className="guide-page" languageHref={zh ? "/privacy/" : "/zh/privacy/"}>
+    <SubpageShell lang={lang} className="guide-page" languageHref={lang === "en" ? "/zh/privacy/" : "/privacy/"}>
       <article className="guide-article wrap">
         <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航")}>
           <a href={home}>{t("Home", "首页")}</a>{" / "}<span>{t("Privacy & data", "隐私与数据")}</span>

@@ -17,7 +17,7 @@ export default function MarketBriefIndex({ lang, briefs }: { lang: "en" | "zh" |
   const home = `${prefix}/`;
   const portName = (id: string) => (zh ? destinations.find((item) => item.id === id)?.zh ?? id : id);
   return (
-    <SubpageShell lang={lang} className="guide-page country-page" languageHref={briefPath(null, zh ? "en" : "zh")}>
+    <SubpageShell lang={lang} className="guide-page country-page" languageHref={briefPath(null, lang === "en" ? "zh" : "en")}>
       <JsonLd data={marketBriefIndexJsonLd(briefs, lang)} />
       <article className="guide-article country-article wrap">
         <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航")}>
@@ -33,7 +33,7 @@ export default function MarketBriefIndex({ lang, briefs }: { lang: "en" | "zh" |
           )}
         </p>
         <p>
-          <a href={zh ? "/zh/rates/" : "/rates/"}>{t("Current rates", "查看当前运价")}</a>
+          <a href={`${prefix}/rates/`}>{t("Current rates", "查看当前运价")}</a>
         </p>
         {briefs.length ? (
           <div className="rates-scroll" tabIndex={0} role="region" aria-label={t("Market brief issues", "市场简报期数")}>
