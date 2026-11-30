@@ -49,9 +49,9 @@ export default function DailyIndexChart({ lang, series }: { lang: "en" | "zh" | 
   const name = (row: DailyIndexSeries) => (zh ? row.port.zh : row.port.id);
   if (!dates.length || !values.length) {
     return (
-      <section className="daily-index" aria-label={t("40HQ median trend, daily", "40HQ 中位数走势（每日）")}>
-        <h2>{t("40HQ median trend, daily", "40HQ 中位数走势（每日）")}</h2>
-        <p className="daily-footnote">{t("No daily median yet.", "还没有可计算的每日中位数。")}</p>
+      <section className="daily-index" aria-label={t("40HQ median trend, daily", "40HQ 中位数走势（每日）", "اتجاه الوسيط اليومي لـ 40HQ")}>
+        <h2>{t("40HQ median trend, daily", "40HQ 中位数走势（每日）", "اتجاه الوسيط اليومي لـ 40HQ")}</h2>
+        <p className="daily-footnote">{t("No daily median yet.", "还没有可计算的每日中位数。", "لا يوجد وسيط يومي بعد.")}</p>
       </section>
     );
   }
@@ -65,12 +65,13 @@ export default function DailyIndexChart({ lang, series }: { lang: "en" | "zh" | 
     return `${name(row)} ${latest?.median == null ? "—" : money(latest.median)}`;
   }).join(", ");
   return (
-    <section className="daily-index" aria-label={t("40HQ median trend, daily", "40HQ 中位数走势（每日）")}>
-      <h2>{t("40HQ median trend, daily", "40HQ 中位数走势（每日）")}</h2>
-      <div className="daily-index-scroll" tabIndex={0} role="region" aria-label={t("Daily 40HQ median chart", "每日 40HQ 中位数图")}>
+    <section className="daily-index" aria-label={t("40HQ median trend, daily", "40HQ 中位数走势（每日）", "اتجاه الوسيط اليومي لـ 40HQ")}>
+      <h2>{t("40HQ median trend, daily", "40HQ 中位数走势（每日）", "اتجاه الوسيط اليومي لـ 40HQ")}</h2>
+      <div className="daily-index-scroll" tabIndex={0} role="region" aria-label={t("Daily 40HQ median chart", "每日 40HQ 中位数图", "الرسم البياني للوسيط اليومي لـ 40HQ")}>
         <svg className="daily-index-chart" viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t(
           `Daily 40HQ median, rolling 28-day window: ${latestText}`,
           `每日 40HQ 中位数，近 28 天滚动窗口：${latestText}`,
+        `الوسيط اليومي لـ 40HQ، نافذة متجددة مدتها 28 يومًا: ${latestText}`,
         )}>
           {ticks.map((tick) => (
             <g key={tick}>
@@ -137,10 +138,12 @@ export default function DailyIndexChart({ lang, series }: { lang: "en" | "zh" | 
       <p className="daily-footnote">{t(
         "Days with fewer than 5 quotes are shown as open dots and are only a reference.",
         "样本不足 5 条的天数以空心点标示，仅供参考。",
+      "تُعرض الأيام التي تحتوي على أقل من 5 عروض أسعار على شكل نقاط فارغة، وهي تُعدّ مجرد مرجع فقط.",
       )}</p>
       <p className="daily-footnote">{t(
         "Each daily median is the rolling median of 40HQ market quotes from the previous 28 days, with outliers removed. A market reading, not a bookable offer and not a forecast.",
         "每个每日中位数是近 28 天 40HQ 市场报价的滚动中位数，已剔除离群值。这是市场参考，不是可订舱报价，也不是预测。",
+      "كل وسيط يومي هو الوسيط المتحرك لعروض أسعار سوق 40HQ خلال الـ28 يومًا الماضية، بعد استبعاد القيم المتطرفة. هذه قراءة للسوق، وليست عرضًا قابلًا للحجز ولا توقعًا.",
       )}</p>
     </section>
   );

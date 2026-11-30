@@ -11,12 +11,12 @@ import {
 import type { Lane, PriceEntry, Shipment, Snapshot } from "./rates.ts";
 
 export const platformNavigation = [
-  { id: "rates", en: "Rates", zh: "运价" },
-  { id: "space-board", en: "Space Board", zh: "舱位板" },
-  { id: "loads", en: "Loads", zh: "货盘" },
-  { id: "agents", en: "Agents", zh: "代理" },
-  { id: "brief", en: "Brief", zh: "市场简报" },
-  { id: "guides", en: "Guides", zh: "指南" },
+  { id: "rates", en: "Rates", zh: "运价", ar: "الأسعار" },
+  { id: "space-board", en: "Space Board", zh: "舱位板", ar: "لوحة المساحات" },
+  { id: "loads", en: "Loads", zh: "货盘", ar: "البضائع" },
+  { id: "agents", en: "Agents", zh: "代理", ar: "الوكلاء" },
+  { id: "brief", en: "Brief", zh: "市场简报", ar: "النشرة" },
+  { id: "guides", en: "Guides", zh: "指南", ar: "الأدلة" },
 ] as const;
 
 export type IndexEntry = {

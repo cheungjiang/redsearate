@@ -155,13 +155,14 @@ export default function Home({
     try {
       await navigator.clipboard.writeText(inquiryText);
       setCopied(
-        t("Copied. Paste it into WeChat.", "已复制，粘贴到微信发给我们。"),
+        t("Copied. Paste it into WeChat.", "已复制，粘贴到微信发给我们。", "تم النسخ. الصقه في WeChat."),
       );
     } catch {
       setCopied(
         t(
           "Copy failed. Select the text above.",
           "复制失败，请手动选择上方文字。",
+        "فشلت عملية النسخ. حدد النص أعلاه.",
         ),
       );
     }
@@ -177,11 +178,11 @@ export default function Home({
   return (
     <div className="editorial-site home-page">
       <a className="skip" href="#main">
-        {t("Skip to content", "跳至正文")}
+        {t("Skip to content", "跳至正文", "الانتقال إلى المحتوى")}
       </a>
       <header className="header wrap">
         <a
-          href={zh ? "/zh/" : "/"}
+          href={`${prefix}/`}
           className="brand"
           aria-label="RedSeaRate home"
         >
@@ -190,40 +191,40 @@ export default function Home({
         <nav
           id="main-navigation"
           className={menu ? "navigation open" : "navigation"}
-          aria-label={t("Main navigation", "主导航")}
+          aria-label={t("Main navigation", "主导航", "التنقل الرئيسي")}
         >
           {platformNavigation.map((item) => (
             <a key={item.id} onClick={() => setMenu(false)} href={`#${item.id}`}>
-              {t(item.en, item.zh)}
+              {t(item.en, item.zh, item.ar)}
             </a>
           ))}
           <div className="mobile-menu-actions">
-            <a className="button small join-button" href="#join" onClick={() => setMenu(false)}>{t("Join", "加入")}</a>
-            <button className="button small coral" onClick={() => { setMenu(false); openInquiry("quote"); }}>{t("Get a quote", "获取报价")}</button>
+            <a className="button small join-button" href="#join" onClick={() => setMenu(false)}>{t("Join", "加入", "انضم إلينا")}</a>
+            <button className="button small coral" onClick={() => { setMenu(false); openInquiry("quote"); }}>{t("Get a quote", "获取报价", "احصل على عرض أسعار")}</button>
           </div>
         </nav>
         <div className="header-actions">
           <a
             className="language"
-            href={zh ? "/" : "/zh/"}
-            lang={zh ? "en" : "zh-CN"}
+            href={lang === "en" ? "/zh/" : "/"}
+            lang={lang === "en" ? "zh-CN" : "en"}
           >
             <Globe2 size={16} />
-            {zh ? "EN" : "中文"}
+            {lang === "en" ? "中文" : "EN"}
           </a>
-          <a className="button small join-button header-join" href="#join">{t("Join", "加入")}</a>
+          <a className="button small join-button header-join" href="#join">{t("Join", "加入", "انضم إلينا")}</a>
           <button
             className="button small coral header-quote"
             onClick={() => openInquiry("quote")}
           >
-            {t("Get a quote", "获取报价")}
+            {t("Get a quote", "获取报价", "احصل على عرض أسعار")}
             <ArrowUpRight size={15} />
           </button>
           <button
             className="menu-toggle"
             aria-controls="main-navigation"
             aria-expanded={menu}
-            aria-label={t("Toggle navigation", "展开导航")}
+            aria-label={t("Toggle navigation", "展开导航", "تبديل التنقل")}
             onClick={() => setMenu(!menu)}
           >
             {menu ? <X /> : <Menu />}
@@ -235,42 +236,43 @@ export default function Home({
           <div className="hero-copy">
             <h1 className="hero-title">
               <span className="eyebrow">
-                {t("OCEAN FREIGHT · CHINA → RED SEA", "海运整箱与拼箱 · 中国 → 红海")}
+                {t("OCEAN FREIGHT · CHINA → RED SEA", "海运整箱与拼箱 · 中国 → 红海", "الشحن البحري · الصين إلى البحر الأحمر")}
               </span>
               <span className="hero-headline">
-                {t("From China.", "从中国。")}
+                {t("From China.", "从中国。", "من الصين.")}
                 <br />
-                {t("To the Red Sea.", "到红海。")}
+                {t("To the Red Sea.", "到红海。", "إلى البحر الأحمر.")}
               </span>
             </h1>
             <p>
               {t(
                 "Ocean freight from China to Jeddah, Sokhna, Aqaba, Djibouti and Port Sudan. Compare the route. Know the costs. Plan your next shipment.",
                 "从中国出发，连接吉达、苏赫纳、亚喀巴、吉布提与苏丹港。看清航线与费用，再安排下一程。",
+              "الشحن البحري من الصين إلى جدة والسخنة والعقبة وجيبوتي وبورتسودان. قارن بين المسارات. تعرف على التكاليف. وخطط لشحنتك القادمة.",
               )}
             </p>
             <div className="hero-actions">
               <a className="button coral" href="#estimate">
-                {t("Get an Estimate", "获取海运估价")}
+                {t("Get an Estimate", "获取海运估价", "احصل على تقدير للتكلفة")}
                 <ArrowRight size={18} />
               </a>
               <a className="text-link" href="#rates">
-                {t("Explore the route", "查看航线")}
+                {t("Explore the route", "查看航线", "استكشف المسار")}
                 <ArrowUpRight size={15} />
               </a>
             </div>
             <div className="hero-trust">
               <span>
                 <ShieldCheck size={16} />
-                <span><strong>{t("Clear rate scope", "费用口径清楚")}</strong><small>{t("Ocean freight, port to port", "港到港海运费")}</small></span>
+                <span><strong>{t("Clear rate scope", "费用口径清楚", "نطاق سعر واضح")}</strong><small>{t("Ocean freight, port to port", "港到港海运费", "الشحن البحري، من ميناء إلى ميناء")}</small></span>
               </span>
               <span>
                 <Anchor size={16} />
-                <span><strong>{t("28-day market window", "市场价看近 28 天")}</strong><small>{t("Bookable offers expire", "可订报价过期不展示")}</small></span>
+                <span><strong>{t("28-day market window", "市场价看近 28 天", "نافذة السوق: 28 يومًا")}</strong><small>{t("Bookable offers expire", "可订报价过期不展示", "تنتهي صلاحية العروض القابلة للحجز")}</small></span>
               </span>
               <span>
                 <Globe2 size={16} />
-                <span><strong>{t("Talk to our team", "直接联系团队")}</strong><small>{t("WeChat & WhatsApp", "微信与 WhatsApp")}</small></span>
+                <span><strong>{t("Talk to our team", "直接联系团队", "تواصل مع فريقنا")}</strong><small>{t("WeChat & WhatsApp", "微信与 WhatsApp", "WeChat و WhatsApp")}</small></span>
               </span>
             </div>
           </div>
@@ -282,6 +284,7 @@ export default function Home({
               alt={t(
                 "Aerial view of a container ship crossing deep teal ocean",
                 "集装箱船航行于深蓝海面的航拍画面",
+              "منظر جوي لسفينة حاويات تعبر المحيط ذي اللون الأزرق المخضر الغامق",
               )}
               fetchPriority="high"
               width="1536"
@@ -289,8 +292,8 @@ export default function Home({
             />
             <div className="image-top">
               <span className="image-label">
-                {t("A CLEARER ROUTE.", "下一程，向海而行。")}<br />
-                {t("A BROADER HORIZON.", "先看清，再出发。")}
+                {t("A CLEARER ROUTE.", "下一程，向海而行。", "طريق أكثر وضوحًا.")}<br />
+                {t("A BROADER HORIZON.", "先看清，再出发。", "أفق أوسع.")}
               </span>
               <ArrowUpRight size={24} />
             </div>
@@ -307,18 +310,20 @@ export default function Home({
                 {t(
                   "Get an ocean freight estimate",
                   "查一程海运，心中有数",
+                "احصل على تقدير لتكلفة الشحن البحري",
                 )}
               </h2>
               <p>
                 {t(
                   "Your route. Your cargo. A clearer picture.",
                   "输入航线与货量，获取预算参考。",
+                "مسارك. شحنتك. صورة أوضح.",
                 )}
               </p>
             </div>
             <div
               className="segmented"
-              aria-label={t("Shipping mode", "运输方式")}
+              aria-label={t("Shipping mode", "运输方式", "طريقة الشحن")}
             >
               {(["FCL", "LCL"] as const).map((mode) => (
                 <button
@@ -330,8 +335,8 @@ export default function Home({
                   {mode}{" "}
                   <span>
                     {mode === "FCL"
-                      ? t("Full container", "整柜")
-                      : t("Shared container", "拼箱")}
+                      ? t("Full container", "整柜", "حاوية كاملة")
+                      : t("Shared container", "拼箱", "حاوية مشتركة")}
                   </span>
                 </button>
               ))}
@@ -347,7 +352,7 @@ export default function Home({
               <label>
                 <span>
                   <MapPin size={13} />
-                  {t("Origin port", "起运港")}
+                  {t("Origin port", "起运港", "ميناء الشحن")}
                 </span>
                 <select
                   value={shipment.origin}
@@ -355,7 +360,7 @@ export default function Home({
                 >
                   {origins.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {zh ? p.zh : p.id}, {t("China", "中国")}
+                      {zh ? p.zh : p.id}, {t("China", "中国", "الصين")}
                     </option>
                   ))}
                 </select>
@@ -366,7 +371,7 @@ export default function Home({
               <label>
                 <span>
                   <MapPin size={13} />
-                  {t("Destination port", "目的港")}
+                  {t("Destination port", "目的港", "ميناء الوصول")}
                 </span>
                 <select
                   value={shipment.destination}
@@ -384,7 +389,7 @@ export default function Home({
                   <label>
                     <span>
                       <Box size={13} />
-                      {t("Container type", "柜型")}
+                      {t("Container type", "柜型", "نوع الحاوية")}
                     </span>
                     <select
                       value={shipment.container}
@@ -396,9 +401,9 @@ export default function Home({
                     </select>
                   </label>
                   <label className="quantity">
-                    <span>{t("Quantity", "数量")}</span>
+                    <span>{t("Quantity", "数量", "الكمية")}</span>
                     <input
-                      aria-label={t("Container quantity", "集装箱数量")}
+                      aria-label={t("Container quantity", "集装箱数量", "عدد الحاويات")}
                       required
                       type="number"
                       min="1"
@@ -411,7 +416,7 @@ export default function Home({
               ) : (
                 <>
                   <label>
-                    <span>{t("Volume (CBM)", "体积（立方米）")}</span>
+                    <span>{t("Volume (CBM)", "体积（立方米）", "الحجم (متر مكعب)")}</span>
                     <input
                       required
                       type="number"
@@ -423,7 +428,7 @@ export default function Home({
                     />
                   </label>
                   <label className="weight">
-                    <span>{t("Weight (kg)", "重量（公斤）")}</span>
+                    <span>{t("Weight (kg)", "重量（公斤）", "الوزن (كجم)")}</span>
                     <input
                       required
                       type="number"
@@ -438,7 +443,7 @@ export default function Home({
               <label>
                 <span>
                   <Clock3 size={13} />
-                  {t("Cargo ready date", "备货日期")}
+                  {t("Cargo ready date", "备货日期", "تاريخ جاهزية الشحنة")}
                 </span>
                 <input
                   required
@@ -449,7 +454,7 @@ export default function Home({
                 />
               </label>
               <button className="button coral estimate-button" type="submit">
-                {t("Estimate rate", "获取估价")}
+                {t("Estimate rate", "获取估价", "احصل على التقدير")}
                 <ArrowRight size={17} />
               </button>
             </div>
@@ -459,11 +464,13 @@ export default function Home({
             {t(
               "No sign-up. No commitment. Just a better starting point.",
               "无需注册，无需承诺，先为出运做好准备。",
+            "لا حاجة للتسجيل. لا التزام. مجرد نقطة انطلاق أفضل.",
             )}
             <span>
               {t(
                 `USD · Checked ${snapshot.today}`,
                 `美元 · ${snapshot.today} 查询`,
+              `دولار أمريكي · تم التحقق في ${snapshot.today}`,
               )}
             </span>
           </div>
@@ -472,10 +479,10 @@ export default function Home({
               <div>
                 <span className="eyebrow">
                   {result.offer
-                    ? t("OUR OFFER", "本站报价")
+                    ? t("OUR OFFER", "本站报价", "عرضنا")
                     : result.market
-                      ? t("MARKET REFERENCE · MEDIAN", "市场参考价 · 中位数")
-                      : t("NO CURRENT PRICE", "暂无有效价格")}
+                      ? t("MARKET REFERENCE · MEDIAN", "市场参考价 · 中位数", "مرجع السوق · الوسيط")
+                      : t("NO CURRENT PRICE", "暂无有效价格", "لا يوجد سعر حالي")}
                 </span>
                 <h3>
                   {result.offer ? (
@@ -490,7 +497,7 @@ export default function Home({
                       ≈ {money(result.market.median)} <small>USD</small>
                     </>
                   ) : (
-                    t("Price on request", "请询价")
+                    t("Price on request", "请询价", "السعر عند الطلب")
                   )}
                 </h3>
                 <p>
@@ -499,30 +506,34 @@ export default function Home({
                     ? `${shipment.quantity} × ${shipment.container}`
                     : `${shipment.volume} CBM / ${shipment.weight} kg · ${result.units.toFixed(1)} W/M`}
                   {result.offer?.transitMin &&
-                    ` · ${result.offer.transitMin}–${result.offer.transitMax ?? result.offer.transitMin} ${t("days", "天")}`}
+                    ` · ${result.offer.transitMin}–${result.offer.transitMax ?? result.offer.transitMin} ${t("days", "天", "يومًا")}`}
                   {result.offer &&
-                    ` · ${t("valid until", "有效至")} ${result.offer.validUntil}`}
+                    ` · ${t("valid until", "有效至", "صالح حتى")} ${result.offer.validUntil}`}
                 </p>
                 <p className="market-line">
                   {(result.pricedOrigin !== shipment.origin
                     ? t(
                         `${port(shipment.origin)} to ${port(shipment.destination)} has no price in the last ${MARKET_WINDOW_DAYS} days. The figure is from ${port(result.pricedOrigin)}. `,
                         `${port(shipment.origin)}到${port(shipment.destination)}近 ${MARKET_WINDOW_DAYS} 天没有报价，下面的数字来自${port(result.pricedOrigin)}。`,
+                      `لم يُسجل سعر ${port(shipment.origin)} إلى ${port(shipment.destination)} خلال الأيام ${MARKET_WINDOW_DAYS} الماضية. هذا الرقم مأخوذ من ${port(result.pricedOrigin)}. `,
                       )
                     : "") +
                     (result.market && !result.offer
                       ? t(
                           `Median of ${result.market.count} market prices collected in the last ${MARKET_WINDOW_DAYS} days. Not a bookable offer: space and the final price are confirmed on WeChat or WhatsApp.`,
                           `近 ${MARKET_WINDOW_DAYS} 天收集的 ${result.market.count} 条市场报价的中位数，不是可直接订舱的报价；舱位和最终价格以微信或 WhatsApp 确认为准。`,
+                        `وسيط ${result.market.count} سعرًا من أسعار السوق التي جُمعت خلال آخر ${MARKET_WINDOW_DAYS} يومًا. هذا العرض غير قابل للحجز: يتم تأكيد توفر المساحة والسعر النهائي عبر WeChat أو WhatsApp.`,
                         )
                       : result.market
                         ? t(
                             `Market reference: median ${money(result.market.median)} from ${result.market.count} team-collected prices in the last ${MARKET_WINDOW_DAYS} days.`,
                             `市场参考：近 ${MARKET_WINDOW_DAYS} 天团队收集的 ${result.market.count} 条报价，中位数 ${money(result.market.median)}。`,
+                          `مرجع السوق: الوسيط ${money(result.market.median)} من ${result.market.count} عرض سعر جمعه الفريق خلال آخر ${MARKET_WINDOW_DAYS} يومًا.`,
                           )
                         : t(
                             "No current market price for this lane yet. Ask us for a quote.",
                             "该航线暂无市场报价，欢迎直接询价。",
+                          "لا يوجد سعر سوقي حالي لهذا المسار حتى الآن. يرجى الاتصال بنا للحصول على عرض أسعار.",
                           ))}
                 </p>
               </div>
@@ -531,14 +542,14 @@ export default function Home({
                   className="button coral"
                   onClick={() => openInquiry("quote")}
                 >
-                  {t("Get a tailored quote", "获取专属报价")}
+                  {t("Get a tailored quote", "获取专属报价", "احصل على عرض أسعار مخصص")}
                   <ArrowRight size={16} />
                 </button>
                 <button
                   className="text-button"
                   onClick={() => openInquiry("booking")}
                 >
-                  {t("Request a booking", "提交订舱需求")}
+                  {t("Request a booking", "提交订舱需求", "اطلب حجزًا")}
                   <ArrowUpRight size={14} />
                 </button>
               </div>
@@ -546,13 +557,14 @@ export default function Home({
                 {t(
                   "Total port-to-port ocean freight for the shipment entered. Excludes origin and destination charges, customs, insurance and inland transport. Space and final price are confirmed on WeChat or WhatsApp.",
                   "按所填货量计算的港到港海运费合计，不含起运港及目的港费用、清关、保险和内陆运输。舱位和最终价格以微信或 WhatsApp 确认为准。",
+                "إجمالي الشحن البحري من ميناء إلى ميناء للشحنة المُدخلة. لا يشمل رسوم المنشأ والمقصد والرسوم الجمركية والتأمين والنقل الداخلي. يتم تأكيد المساحة والسعر النهائي عبر WeChat أو WhatsApp.",
                 )}
               </p>
             </div>
           )}
         </section>
         <div className="brief-overview wrap">
-          <section id="brief" className="trend-section" aria-label={t("40HQ median trend, daily", "40HQ 中位数走势（每日）")}>
+          <section id="brief" className="trend-section" aria-label={t("40HQ median trend, daily", "40HQ 中位数走势（每日）", "اتجاه الوسيط اليومي لـ 40HQ")}>
             <DailyIndexChart lang={lang} series={daily} />
           </section>
         </div>
@@ -560,15 +572,16 @@ export default function Home({
         <CommunityPreview lang={lang} onContact={() => openInquiry("quote")} />
         <section className="approach wrap">
           <h2>
-            {t("More than a rate.", "不只是一个价格。")}<br />
-            <span>{t("A straighter course.", "是一条更清楚的路。")}</span>
+            {t("More than a rate.", "不只是一个价格。", "أكثر من مجرد سعر.")}<br />
+            <span>{t("A straighter course.", "是一条更清楚的路。", "مسار أكثر استقامة.")}</span>
           </h2>
           <p>{t(
             "A useful quote starts with a clear scope. We connect your cargo, route and timing, then confirm the details with you.",
             "一份有用的报价，先把费用范围说清楚。从货物、航线到出运时间，我们与您逐项确认，让下一程更有把握。",
+          "يبدأ عرض الأسعار المفيد بتحديد نطاق واضح. نقوم بربط شحنتك بالمسار والتوقيت المناسبين، ثم نؤكد التفاصيل معك.",
           )}</p>
           <button className="text-button" onClick={() => openInquiry("quote")}>
-            {t("Discuss your shipment", "聊聊您的出运计划")}<ArrowRight size={20} />
+            {t("Discuss your shipment", "聊聊您的出运计划", "ناقش شحنتك")}<ArrowRight size={20} />
           </button>
         </section>
         <section id="guides" className="section wrap">
@@ -578,17 +591,19 @@ export default function Home({
                 {t(
                   "A LITTLE KNOWLEDGE GOES A LONG WAY",
                   "多一点了解，少一点未知",
+                "القليل من المعرفة يقطع شوطًا طويلاً",
                 )}
               </div>
               <h2>
                 {t(
                   "Good cargo starts with good insight.",
                   "让知识，先于货物启航。",
+                "الشحن الجيد يبدأ بفهم عميق.",
                 )}
               </h2>
             </div>
             <span className="guide-label">
-              {t("THE RED SEA NOTEBOOK", "红海出运笔记")}
+              {t("THE RED SEA NOTEBOOK", "红海出运笔记", "مفكرة البحر الأحمر")}
               <ArrowDownRight size={18} />
             </span>
           </div>
@@ -600,11 +615,11 @@ export default function Home({
                 href={`${prefix}/guides/${g.slug}/`}
               >
                 <span className="article-tag">
-                  {pick(g.tag)} <span>{t("FULL GUIDE", "全文")}</span>
+                  {pick(g.tag)} <span>{t("FULL GUIDE", "全文", "الدليل الكامل")}</span>
                 </span>
                 <h3>{pick(g.title)}</h3>
                 <span className="guide-read">
-                  {t("Read the guide", "阅读全文")}
+                  {t("Read the guide", "阅读全文", "اقرأ الدليل")}
                   <ArrowRight size={15} />
                 </span>
               </a>
@@ -614,18 +629,20 @@ export default function Home({
         <section className="cta-section wrap">
           <div>
             <div className="eyebrow">
-              {t("LET’S MOVE FORWARD", "下一程，一起出发")}
+              {t("LET’S MOVE FORWARD", "下一程，一起出发", "لنمضِ قدماً")}
             </div>
             <h2>
               {t(
                 "Your cargo. Our next conversation.",
                 "您的货物，我们的下一次对话。",
+              "شحنتك. محادثتنا القادمة.",
               )}
             </h2>
             <p>
               {t(
                 "Tell us what’s moving. We’ll help you find a clearer way forward.",
                 "告诉我们您的出运计划，一起找到更清晰的运输方案。",
+              "أخبرنا بما تنقله. وسنساعدك في إيجاد طريق أوضح للمضي قدمًا.",
               )}
             </p>
           </div>
@@ -634,19 +651,20 @@ export default function Home({
               className="button coral"
               onClick={() => openInquiry("quote")}
             >
-              {t("Let’s talk freight", "获取专属海运报价")}
+              {t("Let’s talk freight", "获取专属海运报价", "لنتحدث عن الشحن")}
               <ArrowUpRight size={18} />
             </button>
             <span>
               {t(
                 "No obligation. Just a conversation.",
                 "无需承诺，从一次咨询开始。",
+              "لا يوجد أي التزام. مجرد محادثة.",
               )}
             </span>
           </div>
         </section>
         <section className="faq wrap">
-          <h2>{t("Before you set sail.", "出运前，您可能想了解。")}</h2>
+          <h2>{t("Before you set sail.", "出运前，您可能想了解。", "قبل أن تبحر.")}</h2>
           <div>
             {faqs.map((f) => (
               <details key={f.q.en}>
@@ -659,8 +677,8 @@ export default function Home({
             ))}
           </div>
           <p>
-            <a className="text-button" href={zh ? "/zh/faq/" : "/faq/"}>
-              {t("See all shipping FAQs", "查看全部海运常见问题")}
+            <a className="text-button" href={`${prefix}/faq/`}>
+              {t("See all shipping FAQs", "查看全部海运常见问题", "اطلع على جميع الأسئلة الشائعة المتعلقة بالشحن")}
               <ArrowRight size={15} />
             </a>
           </p>
@@ -668,17 +686,18 @@ export default function Home({
       </main>
       <footer className="wrap">
         <div className="footer-main">
-          <a href={zh ? "/zh/" : "/"} className="brand">
+          <a href={`${prefix}/`} className="brand">
             <BrandLogo />
           </a>
           <p>
             {t(
               "More than a rate. A straighter course.",
               "不止于运价，更是一条更直的航线。",
+            "أكثر من مجرد سعر. مسار أكثر استقامة.",
             )}
           </p>
           <a href="#estimate">
-            {t("Estimate a shipment", "估算运费")}
+            {t("Estimate a shipment", "估算运费", "تقدير تكلفة الشحن")}
             <ArrowUpRight size={14} />
           </a>
         </div>
@@ -688,24 +707,25 @@ export default function Home({
             {t(
               "Operator details pending confirmation",
               "运营信息待确认",
+            "تفاصيل المشغل قيد التأكيد",
             )}
           </span>
-          <a className="text-button" href={zh ? "/zh/methodology/" : "/methodology/"}>
-            {t("Methodology & data", "方法与数据")}
+          <a className="text-button" href={`${prefix}/methodology/`}>
+            {t("Methodology & data", "方法与数据", "المنهجية والبيانات")}
           </a>
-          <a className="text-button" href="#newsletter">{t("Weekly brief", "每周运价简报")}</a>
-          <a className="text-button" href={zh ? "/zh/privacy/" : "/privacy/"}>
-            {t("Privacy & data", "隐私与数据")}
+          <a className="text-button" href="#newsletter">{t("Weekly brief", "每周运价简报", "نشرة أسبوعية")}</a>
+          <a className="text-button" href={`${prefix}/privacy/`}>
+            {t("Privacy & data", "隐私与数据", "الخصوصية والبيانات")}
           </a>
         </div>
       </footer>
       <div className={`mobile-bar${estimatorVisible ? " context-hidden" : ""}`}>
         <a href="#estimate" className="button dark">
-          {t("Estimate freight", "估算海运费")}
+          {t("Estimate freight", "估算海运费", "تقدير تكلفة الشحن")}
           <ArrowRight size={16} />
         </a>
         <button className="button coral" onClick={() => openInquiry("quote")}>
-          {t("Get a quote", "获取报价")}
+          {t("Get a quote", "获取报价", "احصل على عرض أسعار")}
           <ArrowUpRight size={16} />
         </button>
         {contact.whatsapp.length > 0 && (

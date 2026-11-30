@@ -9,9 +9,9 @@ export const metadata: Metadata = pageMetadata({
   lang: "ar",
   path: "/ar/",
   alternates: { en: "/", zh: "/zh/" },
-  title: "China–Red Sea Ocean Freight Rates & Estimates | RedSeaRate",
+  title: "أسعار الشحن البحري من الصين إلى البحر الأحمر والتقديرات | RedSeaRate",
   description:
-    "Ocean freight from China to Jeddah, Sokhna, Aqaba, Djibouti and Port Sudan: live 40HQ market index, FCL and LCL estimates, transit times and booking inquiries.",
+    "الشحن البحري من الصين إلى جدة والسخنة والعقبة وجيبوتي وبورتسودان: مؤشر سوق 40HQ المباشر، وتقديرات الحاويات الكاملة والمجمعة، ومدد النقل، وطلبات الحجز.",
 });
 
 export default async function Page() {

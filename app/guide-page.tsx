@@ -74,7 +74,7 @@ export default async function GuidePage({ lang, guide }: { lang: "en" | "zh" | "
   const publishedLanes = [...new Map([...plan.active, ...plan.curated].map((lane) => [lane.slug, lane])).values()];
   const laneLinks = guide.published ? guideLaneLinks(guide.slug, publishedLanes) : [];
   return (
-    <SubpageShell lang={lang} className="guide-page" current="guides" languageHref={href(guide.slug, !zh)}>
+    <SubpageShell lang={lang} className="guide-page" current="guides" languageHref={href(guide.slug, lang === "en")}>
       <JsonLd data={guideJsonLd(guide, lang)} />
       <article className="guide-article wrap">
         <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航")}>
@@ -125,7 +125,7 @@ export default async function GuidePage({ lang, guide }: { lang: "en" | "zh" | "
           <a className="button coral" href={`${home}#estimate`}>
             {t("Estimate your shipment", "估算我的运费")}<ArrowRight size={16} />
           </a>
-          <a className="text-button" href={zh ? "/zh/rates/" : "/rates/"}>
+          <a className="text-button" href={`${prefix}/rates/`}>
             {t("See current rates", "查看当前运价")}<ArrowRight size={15} />
           </a>
         </div>

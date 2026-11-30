@@ -29,8 +29,8 @@ export default function MarketBriefPage({
   const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
   const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const home = `${prefix}/`;
-  const ratesHref = zh ? "/zh/rates/" : "/rates/";
-  const faqHref = zh ? "/zh/faq/" : "/faq/";
+  const ratesHref = `${prefix}/rates/`;
+  const faqHref = `${prefix}/faq/`;
   const dataAsOf = brief.dataAsOf ?? brief.date;
   const highlights = briefHighlights(brief, lang);
   const portName = (id: string) => {
@@ -48,7 +48,7 @@ export default function MarketBriefPage({
     ? brief.ports.filter((port) => port.weekChange != null)
     : [];
   return (
-    <SubpageShell lang={lang} className="guide-page country-page" languageHref={briefPath(brief.date, zh ? "en" : "zh")}>
+    <SubpageShell lang={lang} className="guide-page country-page" languageHref={briefPath(brief.date, lang === "en" ? "zh" : "en")}>
       <JsonLd data={marketBriefJsonLd(brief, lang)} />
       <article className="guide-article country-article wrap">
         <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航")}>
