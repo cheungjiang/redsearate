@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { publicRateRows, type Rating, type SampleRate } from "../lib/platform";
 import type { JebelAliReference } from "../lib/jebel-ali-prices";
-import { addDays, destinations, extraOriginNames, origins, type Shipment, type Snapshot } from "../lib/rates";
+import { addDays, destinations, extraOriginArNames, extraOriginNames, origins, type Shipment, type Snapshot } from "../lib/rates";
 
 export function RatesTable({
   lang, snapshot, shipment, samples = [], jebelAli = [], onSelect,
@@ -16,6 +16,8 @@ export function RatesTable({
   const t = (en: string, zh: string, ar?: string) => (lang === "zh" ? zh : lang === "ar" ? (ar ?? en) : en);
   const port = (id: string) => lang === "zh"
     ? [...origins, ...destinations].find((p) => p.id === id)?.zh ?? extraOriginNames[id] ?? id
+    : lang === "ar"
+    ? [...origins, ...destinations].find((p) => p.id === id)?.ar ?? extraOriginArNames[id] ?? id
     : id;
   const money = (price: number) => `$${price.toLocaleString("en-US")}`;
   const labels = [

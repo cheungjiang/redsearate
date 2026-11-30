@@ -21,6 +21,7 @@ import {
 import {
   defaultShipment,
   destinations,
+  extraOriginArNames,
   extraOriginNames,
   origins,
   estimate,
@@ -110,7 +111,7 @@ export default function Home({
   const money = (n: number) => "$" + n.toLocaleString("en-US");
   const port = (id: string) => {
     const p = [...origins, ...destinations].find((p) => p.id === id);
-    return zh ? (p?.zh ?? extraOriginNames[id] ?? id) : id;
+    return lang === "ar" ? (p?.ar ?? extraOriginArNames[id] ?? id) : zh ? (p?.zh ?? extraOriginNames[id] ?? id) : id;
   };
   const priceOf = (s: Shipment) => {
     const picked = pricedLane(snapshot, s);
