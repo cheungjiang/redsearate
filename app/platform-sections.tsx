@@ -4,7 +4,7 @@ import { type IndexEntry, type LatestQuote, type SampleRate } from "../lib/platf
 import { sparklinePoints } from "../lib/sparkline";
 import { RatesTable } from "./rates-table";
 import type { JebelAliReference } from "../lib/jebel-ali-prices";
-import { assertIndexCard, countrySlug, destinations, extraOriginNames, origins, type Shipment, type Snapshot } from "../lib/rates";
+import { assertIndexCard, countrySlug, destinations, extraOriginArNames, extraOriginNames, origins, type Shipment, type Snapshot } from "../lib/rates";
 
 type Locale = { lang: "en" | "zh" | "ar" };
 const translate = (lang: Locale["lang"]) =>
@@ -93,8 +93,10 @@ export function RatesPreview({
   const t = translate(lang);
   const port = (id: string) => lang === "zh"
     ? [...origins, ...destinations].find((p) => p.id === id)?.zh ?? id
+    : lang === "ar"
+    ? [...origins, ...destinations].find((p) => p.id === id)?.ar ?? extraOriginArNames[id] ?? id
     : id;
-  const home = lang === "zh" ? "/zh/" : "/";
+  const home = lang === "zh" ? "/zh/" : lang === "ar" ? "/ar/" : "/";
   return (
     <section id="rates" className="platform-section wrap" aria-labelledby="rates-title">
       <div className="platform-heading">
@@ -107,7 +109,7 @@ export function RatesPreview({
           )}</p>
         </div>
         <div className="rates-preview-actions">
-          {!fullPage && <a className="text-button" href={lang === "zh" ? "/zh/rates/" : "/rates/"}>{t("All rates", "全部运价", "جميع الأسعار")}<ArrowUpRight size={16} /></a>}
+          {!fullPage && <a className="text-button" href={`${home}rates/`}>{t("All rates", "全部运价", "جميع الأسعار")}<ArrowUpRight size={16} /></a>}
           <a className="text-button" href={fullPage ? `${home}#estimate` : "#estimate"}>{t("Estimate your shipment", "按货量估价", "احسب تكلفة شحنتك")}<ArrowUpRight size={16} /></a>
         </div>
       </div>
@@ -125,6 +127,8 @@ export function LatestPosts({ lang, quotes }: Locale & { quotes: LatestQuote[] }
   const t = translate(lang);
   const port = (id: string) => lang === "zh"
     ? [...origins, ...destinations].find((p) => p.id === id)?.zh ?? extraOriginNames[id] ?? id
+    : lang === "ar"
+    ? [...origins, ...destinations].find((p) => p.id === id)?.ar ?? extraOriginArNames[id] ?? id
     : id;
   return (
     <section className="latest-posts platform-section wrap" aria-labelledby="latest-title">
@@ -137,7 +141,7 @@ export function LatestPosts({ lang, quotes }: Locale & { quotes: LatestQuote[] }
               {quotes.map((q) => (
                 <li key={q.id}>
                   <div>
-                    <strong>{port(q.origin)} → {port(q.destination)}</strong>
+                    <strong>{port(q.origin)} {lang === "ar" ? "إلى" : "→"} {port(q.destination)}</strong>
                     <span>{[q.container, q.carrier, q.date].filter(Boolean).join(" · ")}</span>
                   </div>
                   <span className="latest-price">${q.price.toLocaleString("en-US")}</span>

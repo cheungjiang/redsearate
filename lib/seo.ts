@@ -290,7 +290,7 @@ export function guideSeoDescription(guide: Guide, lang: Lang) {
   return guideDescription(guide, lang);
 }
 
-const portName = (entry: IndexEntry, lang: Lang) => (lang === "zh" ? entry.port.zh : entry.port.id);
+const portName = (entry: IndexEntry, lang: Lang) => (lang === "zh" ? entry.port.zh : lang === "ar" ? entry.port.ar : entry.port.id);
 
 // One answer-first sentence per port, built only from computed index values.
 export function indexSentences(index: IndexEntry[], today: string, lang: Lang) {
@@ -299,15 +299,21 @@ export function indexSentences(index: IndexEntry[], today: string, lang: Lang) {
     if (entry.median === null)
       return lang === "zh"
         ? `${name}：近 ${INDEX_WINDOW_DAYS} 天暂无 40HQ 市场报价。`
+        : lang === "ar"
+        ? `حتى ${today}، لا توجد عروض أسعار سوقية 40HQ إلى ${name} خلال آخر ${INDEX_WINDOW_DAYS} يومًا.`
         : `${name}: no 40HQ market quotes in the last ${INDEX_WINDOW_DAYS} days yet.`;
     const price = `US$${entry.median.toLocaleString("en-US")}`;
     const change = entry.weekChange === null
       ? ""
       : lang === "zh"
         ? `，周环比 ${entry.weekChange > 0 ? "+" : ""}${entry.weekChange.toFixed(1)}%`
+        : lang === "ar"
+        ? `، التغير الأسبوعي ${entry.weekChange > 0 ? "+" : ""}${entry.weekChange.toFixed(1)}%`
         : `, ${entry.weekChange > 0 ? "+" : ""}${entry.weekChange.toFixed(1)}% week on week`;
     return lang === "zh"
       ? `截至 ${today}，中国至${name} 40HQ 海运市场中位数为每柜 ${price}（近 ${INDEX_WINDOW_DAYS} 天 ${entry.sampleSize} 条报价${change}）。`
+      : lang === "ar"
+      ? `حتى ${today}، يبلغ وسيط 40HQ للشحن البحري من الصين إلى ${name} ${price} للحاوية (${entry.sampleSize} عرض سعر خلال آخر ${INDEX_WINDOW_DAYS} يومًا${change}).`
       : `As of ${today}, the median 40HQ ocean freight market rate from China to ${name} is ${price} per container (${entry.sampleSize} ${entry.sampleSize === 1 ? "quote" : "quotes"} in the last ${INDEX_WINDOW_DAYS} days${change}).`;
   });
 }
@@ -315,6 +321,7 @@ export function indexSentences(index: IndexEntry[], today: string, lang: Lang) {
 const joinNames = (names: string[], lang: Lang) => {
   if (names.length <= 1) return names[0] ?? "";
   if (lang === "zh") return names.length === 2 ? `${names[0]}和${names[1]}` : `${names.slice(0, -1).join("、")}和${names.at(-1)}`;
+  if (lang === "ar") return names.length === 2 ? `${names[0]} و${names[1]}` : `${names.slice(0, -1).join("، ")} و${names.at(-1)}`;
   return names.length === 2 ? `${names[0]} and ${names[1]}` : `${names.slice(0, -1).join(", ")}, and ${names.at(-1)}`;
 };
 
@@ -322,14 +329,19 @@ const joinNames = (names: string[], lang: Lang) => {
 // Every figure comes from the index. Ports without a median are counted as zero quotes.
 export function marketBrief(index: IndexEntry[], today: string, lang: Lang) {
   const zh = lang === "zh";
+  const ar = lang === "ar";
   const name = (entry: IndexEntry) => portName(entry, lang);
-  const quotes = (n: number) => zh ? `${n} 条` : `${n} ${n === 1 ? "quote" : "quotes"}`;
-  const counts = zh
+  const quotes = (n: number) => ar ? `${n} عرض سعر` : zh ? `${n} 条` : `${n} ${n === 1 ? "quote" : "quotes"}`;
+  const counts = ar
+    ? `عدد العروض حسب الميناء: ${index.map((entry) => `${name(entry)} ${entry.sampleSize ?? 0}`).join("، ")}.`
+    : zh
     ? `各港报价数：${index.map((entry) => `${name(entry)} ${entry.sampleSize ?? 0} 条`).join("，")}。`
     : `Quote counts: ${index.map((entry) => `${name(entry)} ${entry.sampleSize ?? 0}`).join(", ")}.`;
   const priced = index.filter((entry) => entry.median !== null);
   if (priced.length === 0) {
-    return zh
+    return ar
+      ? `حتى ${today}، لا يوجد لدى أي من الموانئ الـ${index.length} عرض أسعار سوقي 40HQ خلال آخر ${INDEX_WINDOW_DAYS} يومًا.`
+      : zh
       ? `截至 ${today}，${index.length} 个港口近 ${INDEX_WINDOW_DAYS} 天都没有 40HQ 市场报价。`
       : `As of ${today}, none of the ${index.length} ports has a 40HQ market quote in the last ${INDEX_WINDOW_DAYS} days.`;
   }
@@ -338,19 +350,25 @@ export function marketBrief(index: IndexEntry[], today: string, lang: Lang) {
   const price = `US$${low.toLocaleString("en-US")}`;
   if (priced.length === 1) {
     const only = priced[0];
-    const lead = zh
+    const lead = ar
+      ? `حتى ${today}، ${name(only)} هو الميناء الوحيد من بين ${index.length} موانئ لديه وسيط 40HQ، بقيمة ${price} للحاوية (${quotes(only.sampleSize ?? 0)}).`
+      : zh
       ? `截至 ${today}，${index.length} 个港口里只有${name(only)}有 40HQ 中位数，为每柜 ${price}（${quotes(only.sampleSize ?? 0)}）。`
       : `As of ${today}, ${name(only)} is the only one of the ${index.length} ports with a 40HQ median, at ${price} per container (${quotes(only.sampleSize ?? 0)}).`;
     return `${lead}${zh ? "" : " "}${counts}`;
   }
   const scope = priced.length === index.length
-    ? (zh ? `${index.length} 个港口里` : `of the ${index.length} ports`)
-    : (zh ? "有读数的港口里" : "among the ports with a reading");
+    ? (ar ? `من بين الموانئ الـ${index.length}` : zh ? `${index.length} 个港口里` : `of the ${index.length} ports`)
+    : (ar ? "بين الموانئ التي لها قراءة" : zh ? "有读数的港口里" : "among the ports with a reading");
   const lead = cheapest.length === 1
-    ? zh
+    ? ar
+      ? `حتى ${today}، ${name(cheapest[0])} لديه أدنى وسيط 40HQ ${scope}، بقيمة ${price} للحاوية (${quotes(cheapest[0].sampleSize ?? 0)}).`
+      : zh
       ? `截至 ${today}，${scope} 40HQ 中位数最低的是${name(cheapest[0])}，每柜 ${price}（${quotes(cheapest[0].sampleSize ?? 0)}）。`
       : `As of ${today}, ${name(cheapest[0])} has the lowest 40HQ median ${scope}, at ${price} per container (${quotes(cheapest[0].sampleSize ?? 0)}).`
-    : zh
+    : ar
+      ? `حتى ${today}، ${joinNames(cheapest.map(name), lang)} يتشاركان أدنى وسيط 40HQ ${scope}، بقيمة ${price} للحاوية.`
+      : zh
       ? `截至 ${today}，${scope}，${joinNames(cheapest.map(name), lang)}的 40HQ 中位数并列最低，均为每柜 ${price}。`
       : `As of ${today}, ${joinNames(cheapest.map(name), lang)} share the lowest 40HQ median ${scope}, at ${price} per container.`;
   return `${lead}${zh ? "" : " "}${counts}`;
