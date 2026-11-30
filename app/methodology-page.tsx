@@ -6,7 +6,7 @@ import { JsonLd } from "./json-ld";
 import SubpageShell from "./subpage-shell";
 
 function Blocks({ lang, blocks }: { lang: "en" | "zh" | "ar"; blocks: GuideBlock[] }) {
-  const pick = (text: { en: string; zh: string }) => (lang === "zh" ? text.zh : text.en);
+  const pick = (text: { en: string; zh: string; ar?: string }) => (lang === "zh" ? text.zh : lang === "ar" ? (text.ar ?? text.en) : text.en);
   const href = (path: string) => /^https?:\/\//.test(path) ? path : `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}${path}`;
   return blocks.map((block, index) => {
     if (block.kind === "p") return <p key={index}>{pick(block.text)}</p>;
@@ -38,11 +38,11 @@ export default function MethodologyPage({ lang, content }: { lang: "en" | "zh" |
   const zh = lang === "zh";
   const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
   const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
-  const pick = (text: { en: string; zh: string }) => (zh ? text.zh : text.en);
+  const pick = (text: { en: string; zh: string; ar?: string }) => (lang === "zh" ? text.zh : lang === "ar" ? (text.ar ?? text.en) : text.en);
   const home = `${prefix}/`;
-  const rates = zh ? "/zh/rates/" : "/rates/";
+  const rates = `${prefix}/rates/`;
   return (
-    <SubpageShell lang={lang} className="guide-page country-page" languageHref={zh ? "/methodology/" : "/zh/methodology/"}>
+    <SubpageShell lang={lang} className="guide-page country-page" languageHref={lang === "en" ? "/zh/methodology/" : "/methodology/"}>
       <JsonLd data={methodologyJsonLd(lang, content)} />
       <article className="guide-article country-article wrap">
         <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航")}>

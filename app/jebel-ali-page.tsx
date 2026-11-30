@@ -29,7 +29,7 @@ export default function JebelAliPage({ lang, today }: { lang: "en" | "zh" | "ar"
   const zh = lang === "zh";
   const prefix = lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : "";
   const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
-  const pick = (text: { en: string; zh: string }) => (zh ? text.zh : text.en);
+  const pick = (text: { en: string; zh: string; ar?: string }) => (lang === "zh" ? text.zh : lang === "ar" ? (text.ar ?? text.en) : text.en);
   const href = (inZh = zh) => `${inZh ? "/zh" : ""}/${JEBEL_ALI_SLUG}/`;
   const quotes = readJebelAliQuotes();
   const market = jebelAliMarketStats(quotes, today);
@@ -78,10 +78,10 @@ export default function JebelAliPage({ lang, today }: { lang: "en" | "zh" | "ar"
   const cell = (sample?: { median: number; count: number }) =>
     sample ? `${jebelAliMoney(sample.median)} (${sample.count})` : "—";
   return (
-    <SubpageShell lang={lang} className="guide-page country-page jebel-ali-page" languageHref={href(!zh)}>
+    <SubpageShell lang={lang} className="guide-page country-page jebel-ali-page" languageHref={href(lang === "en")}>
       <JsonLd data={jebelAliJsonLd(market, today, lang)} />
       <p className="jebel-crumb wrap">
-        <a href={zh ? "/zh/rates/" : "/rates/"}>{t("Rates", "航线运价")}</a>
+        <a href={`${prefix}/rates/`}>{t("Rates", "航线运价")}</a>
         {" / "}
         <span aria-current="page">{t(`China → Jebel Ali · ${JEBEL_ALI_CODE}`, `中国 → 杰贝阿里 · ${JEBEL_ALI_CODE}`)}</span>
         <span className="jebel-checked">{t("Sailing date checked", "船期核对于")} <time dateTime={today}>{today}</time></span>
@@ -131,7 +131,7 @@ export default function JebelAliPage({ lang, today }: { lang: "en" | "zh" | "ar"
           direct={JEBEL_ALI_DIRECT}
           carrier={JEBEL_ALI_CARRIER}
           whatsapp={contact.whatsapp}
-          ratesHref={zh ? "/zh/rates/" : "/rates/"}
+          ratesHref={`${prefix}/rates/`}
         />
       </section>
 
