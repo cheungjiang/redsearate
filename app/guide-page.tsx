@@ -77,18 +77,18 @@ export default async function GuidePage({ lang, guide }: { lang: "en" | "zh" | "
     <SubpageShell lang={lang} className="guide-page" current="guides" languageHref={href(guide.slug, lang === "en")}>
       <JsonLd data={guideJsonLd(guide, lang)} />
       <article className="guide-article wrap">
-        <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航")}>
-          <a href={home}>RedSeaRate</a> / <a href={`${home}#guides`}>{t("Guides", "指南")}</a>
-          {guide.published && <> / <span aria-current="page">{zh ? guide.title.zh : guide.title.en}</span></>}
+        <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航", "مسار التنقل")}>
+          <a href={home}>RedSeaRate</a> / <a href={`${home}#guides`}>{t("Guides", "指南", "الأدلة")}</a>
+          {guide.published && <> / <span aria-current="page">{pick(guide.title)}</span></>}
         </nav>
-        <span className="article-tag">{zh ? guide.tag.zh : guide.tag.en}</span>
-        <h1>{zh ? guide.title.zh : guide.title.en}</h1>
+        <span className="article-tag">{pick(guide.tag)}</span>
+        <h1>{pick(guide.title)}</h1>
         <p className="guide-meta">
-          RedSeaRate · {t("Updated", "更新于")} <time dateTime={updated}>{updated}</time>
+          RedSeaRate · {t("Updated", "更新于", "آخر تحديث")} <time dateTime={updated}>{updated}</time>
         </p>
         <p className="guide-lead">{pick(guide.lead)}</p>
-        <nav className="guide-toc" aria-label={t("On this page", "本页目录")}>
-          <p>{t("On this page", "本页目录")}</p>
+        <nav className="guide-toc" aria-label={t("On this page", "本页目录", "في هذه الصفحة")}>
+          <p>{t("On this page", "本页目录", "في هذه الصفحة")}</p>
           <ol>
             {guide.sections.map((section, i) => (
               <li key={ids[i]}><a href={`#${ids[i]}`}>{pick(section.heading)}</a></li>
@@ -110,7 +110,7 @@ export default async function GuidePage({ lang, guide }: { lang: "en" | "zh" | "
         )}
         {guide.faqs && guide.faqs.length > 0 && (
           <>
-            <h2>{t("Questions these steps answer", "这几步能回答的问题")}</h2>
+            <h2>{t("Questions these steps answer", "这几步能回答的问题", "أسئلة تجيب عنها هذه الخطوات")}</h2>
             <div className="faq-list">
               {guide.faqs.map((faq) => (
                 <details key={faq.q.en}>
@@ -123,17 +123,17 @@ export default async function GuidePage({ lang, guide }: { lang: "en" | "zh" | "
         )}
         <div className="guide-cta">
           <a className="button coral" href={`${home}#estimate`}>
-            {t("Estimate your shipment", "估算我的运费")}<ArrowRight size={16} />
+            {t("Estimate your shipment", "估算我的运费", "قدّر تكلفة شحنتك")}<ArrowRight size={16} />
           </a>
           <a className="text-button" href={`${prefix}/rates/`}>
-            {t("See current rates", "查看当前运价")}<ArrowRight size={15} />
+            {t("See current rates", "查看当前运价", "اطّلع على الأسعار الحالية")}<ArrowRight size={15} />
           </a>
         </div>
         <aside className="related-guides" aria-labelledby="related-title">
-          <h2 id="related-title">{t("More guides", "更多指南")}</h2>
+          <h2 id="related-title">{t("More guides", "更多指南", "المزيد من الأدلة")}</h2>
           <ul>
             {related.map((g) => (
-              <li key={g.slug}><a href={href(g.slug)}>{zh ? g.title.zh : g.title.en}</a></li>
+              <li key={g.slug}><a href={`${prefix}/guides/${g.slug}/`}>{pick(g.title)}</a></li>
             ))}
           </ul>
         </aside>
