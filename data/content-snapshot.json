@@ -6946,7 +6946,7 @@
       ],
       "status": "publish",
       "published": "2026-11-22",
-      "updated": "2026-11-29",
+      "updated": "2026-12-01",
       "order": 9,
       "body": [
         {
@@ -7241,6 +7241,22 @@
               "text": "A: No. Under DAP, the seller delivers to the named place, but the buyer handles import clearance and pays duty, VAT and any destination charges. The seller's price should include the transport to that place, not the import taxes."
             }
           ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "Q: What is the difference between DDP and DAP?"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "A: Under DAP the seller delivers to the named place and the buyer handles import clearance and pays duty and VAT. Under DDP the seller delivers to the named place and also handles import clearance and pays duty and VAT. The delivery point can be the same. What changes is who owns the import file and the tax liability."
+            }
+          ]
         }
       ]
     },
@@ -7257,7 +7273,7 @@
       ],
       "status": "publish",
       "published": "2026-11-22",
-      "updated": "2026-11-29",
+      "updated": "2026-12-01",
       "order": 9,
       "body": [
         {
@@ -7550,6 +7566,22 @@
           "richText": [
             {
               "text": "答：不含。DAP 下卖方送到指定地点，但进口清关、关税、增值税和目的港费用由买方负责。卖方价格应包含送到该地点的运输，不包含进口税费。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "问：DDP 和 DAP 有什么区别？"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "答：DAP 下，卖方把货送到指定地点，买方办理进口清关并缴纳关税和增值税。DDP 下，卖方送到指定地点，同时办理进口清关并缴纳关税和增值税。交货地点可以相同，区别在于谁持有进口文件、谁承担税务责任。"
             }
           ]
         }
@@ -7860,6 +7892,22 @@
           "richText": [
             {
               "text": "ج: لا. بموجب شروط التسليم DAP، يقوم البائع بتسليم البضاعة إلى المكان المحدد، لكن المشتري يتولى إجراءات التخليص الجمركي ويدفع الرسوم الجمركية وضريبة القيمة المضافة وأي رسوم أخرى في مكان الوصول. وينبغي أن يشمل سعر البائع تكاليف النقل إلى ذلك المكان، دون ضرائب الاستيراد."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "س: ما الفرق بين DDP و DAP؟"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "ج: بموجب شروط DAP، يقوم البائع بالتسليم إلى المكان المحدد، بينما يتولى المشتري إجراءات التخليص الجمركي ويدفع الرسوم الجمركية وضريبة القيمة المضافة. أما بموجب شروط DDP، فيقوم البائع بالتسليم إلى المكان المحدد، كما يتولى إجراءات التخليص الجمركي ويدفع الرسوم الجمركية وضريبة القيمة المضافة. ويمكن أن تكون نقطة التسليم هي نفسها. وما يتغير هو الجهة التي تمتلك ملف الاستيراد والالتزام الضريبي."
             }
           ]
         }

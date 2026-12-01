@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { faqs, guides } from "./content.ts";
 import { countries, countryStats } from "./countries.ts";
-import { guideLaneLinks } from "./document-guides.ts";
+import { guideCrossLinks, guideLaneLinks } from "./document-guides.ts";
 import { destinations } from "./rates.ts";
 import { GUIDES_PUBLISHED, GUIDES_UPDATED, countryDescription, countrySeoTitle, guideDescription, guideJsonLd, guideSeoDescription, guideSeoTitle, homeJsonLd, indexSentences, marketBrief, ratesJsonLd } from "./seo.ts";
 
@@ -170,4 +170,22 @@ test("document guides link only the lanes this build publishes", () => {
   assert.deepEqual(guideLaneLinks("shipping-to-sokhna-acid", active).map((lane) => lane.zh), ["深圳到苏赫纳"]);
   assert.deepEqual(guideLaneLinks("shipping-to-jeddah-saber", []), []);
   assert.deepEqual(guideLaneLinks("first-shipment-checklist", active), []);
+});
+
+test("guide cross-links point at the priority targets", () => {
+  assert.deepEqual(guideCrossLinks("fcl-vs-lcl-red-sea").map((link) => link.href), [
+    "/guides/ddp-dap-red-sea-door-cost/",
+  ]);
+  assert.deepEqual(guideCrossLinks("first-shipment-checklist").map((link) => link.href), [
+    "/guides/ddp-dap-red-sea-door-cost/",
+    "/guides/fcl-vs-lcl-red-sea/",
+    "/guides/shipping-to-sokhna-acid/",
+  ]);
+  assert.deepEqual(guideCrossLinks("jeddah-sokhna-aqaba-gateway").map((link) => link.href), [
+    "/guides/shipping-to-sokhna-acid/",
+    "/guides/ddp-dap-red-sea-door-cost/",
+    "/guides/djibouti-import-clearance-ethiopia-transit/",
+  ]);
+  assert.deepEqual(guideCrossLinks("shipping-to-jeddah-saber"), []);
+  assert.deepEqual(guideCrossLinks("shipping-to-sokhna-acid"), []);
 });
