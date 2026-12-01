@@ -47,7 +47,7 @@ export function IndexSnapshot({ lang, liveEntries, demoEntries, asOf, brief, hom
         {entries.map(({ port, median, weekChange, sampleSize, weeklyMedians }) => (
           <article className="index-port" key={port.id} data-state={median === null ? "awaiting" : "live"}>
             <span className="index-code">{assertIndexCard(port)}</span>
-            <h3><a href={`${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/${countrySlug(port.id)}/`}>{lang === "zh" ? port.zh : port.id}</a></h3>
+            <h3><a href={`${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/${countrySlug(port.id)}/`}>{lang === "zh" ? port.zh : lang === "ar" ? port.ar : port.id}</a></h3>
             <dl>
               <div className="index-price-row"><dt>{t("40HQ median", "40HQ 中位数", "وسيط 40HQ")}</dt><dd className="index-median">{median === null ? home ? t("Awaiting first quote", "等待首批报价", "في انتظار عرض الأسعار الأول") : t("Unavailable", "暂不可用", "غير متوفر") : `$${median.toLocaleString("en-US")}`}</dd></div>
               <div><dt>{t("Week on week", "周环比", "التغير الأسبوعي")}</dt><dd className="index-change" data-direction={weekChange === null ? "building" : weekChange > 0 ? "up" : weekChange < 0 ? "down" : "flat"}>{changeText(weekChange)}</dd></div>

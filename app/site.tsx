@@ -361,7 +361,7 @@ export default function Home({
                 >
                   {origins.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {zh ? p.zh : p.id}, {t("China", "中国", "الصين")}
+                      {lang === "ar" ? p.ar : zh ? p.zh : p.id}, {t("China", "中国", "الصين")}
                     </option>
                   ))}
                 </select>
@@ -380,7 +380,7 @@ export default function Home({
                 >
                   {destinations.map((p) => (
                     <option key={p.id} value={p.id}>
-                      {zh ? p.zh : p.id}, {zh ? p.countryZh : p.country}
+                      {lang === "ar" ? p.ar : zh ? p.zh : p.id}, {lang === "ar" ? p.countryAr : zh ? p.countryZh : p.country}
                     </option>
                   ))}
                 </select>
