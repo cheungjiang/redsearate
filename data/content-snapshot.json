@@ -560,7 +560,7 @@
       "tags": [
         "نظرة على السوق"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 1,
       "body": [
         {
@@ -821,7 +821,8 @@
           ]
         }
       ],
-      "updated": "2026-12-01"
+      "updated": "2026-12-01",
+      "published": "2026-12-01"
     },
     {
       "title": "Jeddah, Sokhna or Aqaba: choose your gateway.",
@@ -1294,7 +1295,7 @@
       "tags": [
         "دليل الشحن"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 2,
       "body": [
         {
@@ -1512,7 +1513,8 @@
           ]
         }
       ],
-      "updated": "2026-12-01"
+      "updated": "2026-12-01",
+      "published": "2026-12-01"
     },
     {
       "title": "Your first shipment? Start with this checklist.",
@@ -2161,7 +2163,7 @@
       "tags": [
         "خطط لشحنتك"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 3,
       "body": [
         {
@@ -2467,7 +2469,8 @@
           ]
         }
       ],
-      "updated": "2026-12-01"
+      "updated": "2026-12-01",
+      "published": "2026-12-01"
     },
     {
       "title": "Shipping to Jeddah: SABER in 5 steps",
@@ -3094,7 +3097,7 @@
       "tags": [
         "دليل الشحن"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-11-30",
       "order": 4,
       "body": [
@@ -3387,7 +3390,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Shipping to Sokhna: the ACID number in 3 steps",
@@ -3894,7 +3898,7 @@
       "tags": [
         "دليل الشحن"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-11-30",
       "order": 5,
       "body": [
@@ -4127,7 +4131,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Cape vs Suez: what it does to Red Sea rates",
@@ -4714,7 +4719,7 @@
       "tags": [
         "المسارات"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 6,
       "body": [
@@ -4987,7 +4992,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "FCL vs LCL to the Red Sea: which fits?",
@@ -5646,7 +5652,7 @@
       "tags": [
         "نمط الشحن"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 7,
       "body": [
@@ -5955,7 +5961,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "20GP, 40GP or 40HQ: which container?",
@@ -6614,7 +6621,7 @@
       "tags": [
         "الحاويات"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 8,
       "body": [
@@ -6923,7 +6930,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "DDP vs DAP to the Red Sea: what is included?",
@@ -7558,7 +7566,7 @@
       "tags": [
         "إنكوتيرمز"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 9,
       "body": [
@@ -7855,7 +7863,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Dangerous goods and batteries to the Red Sea",
@@ -8634,7 +8643,7 @@
       "tags": [
         "الامتثال"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 10,
       "body": [
@@ -9003,7 +9012,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Port Sudan: clearance, transit and charges",
@@ -9686,7 +9696,7 @@
       "tags": [
         "دليل الميناء"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 11,
       "body": [
@@ -10007,7 +10017,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Djibouti: clearance, transit and charges",
@@ -10690,7 +10701,7 @@
       "tags": [
         "دليل الميناء"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 12,
       "body": [
@@ -11011,7 +11022,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Shanghai to Red Sea Shipping: Routes & Transit",
@@ -11662,7 +11674,7 @@
       "tags": [
         "ميناء الشحن"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 13,
       "body": [
@@ -11967,7 +11979,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Ningbo to Red Sea Shipping: Routes & Transit",
@@ -12618,7 +12631,7 @@
       "tags": [
         "ميناء الشحن"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 14,
       "body": [
@@ -12923,7 +12936,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Shenzhen to Red Sea Shipping: Routes & Transit",
@@ -13574,7 +13588,7 @@
       "tags": [
         "ميناء الشحن"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 15,
       "body": [
@@ -13879,7 +13893,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Qingdao to Red Sea Shipping: Routes & Transit",
@@ -14530,7 +14545,7 @@
       "tags": [
         "ميناء الشحن"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 16,
       "body": [
@@ -14835,7 +14850,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Jordan Import Clearance: Aqaba Guide",
@@ -15430,7 +15446,7 @@
       "tags": [
         "الاستيراد والتخليص"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 17,
       "body": [
@@ -15707,7 +15723,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Sudan Import Clearance: Port Sudan Guide",
@@ -16302,7 +16319,7 @@
       "tags": [
         "الاستيراد والتخليص"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 18,
       "body": [
@@ -16579,7 +16596,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Djibouti Clearance & Ethiopia Transit",
@@ -17174,7 +17192,7 @@
       "tags": [
         "الاستيراد والتخليص"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 19,
       "body": [
@@ -17451,7 +17469,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Red Sea vs Jebel Ali: Which Gateway?",
@@ -18038,7 +18057,7 @@
       "tags": [
         "اتخاذ القرار"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 20,
       "body": [
@@ -18311,7 +18330,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "Direct vs Transhipment to the Red Sea",
@@ -18938,7 +18958,7 @@
       "tags": [
         "اتخاذ القرار"
       ],
-      "status": "draft",
+      "status": "publish",
       "updated": "2026-12-01",
       "order": 21,
       "body": [
@@ -19231,7 +19251,8 @@
             }
           ]
         }
-      ]
+      ],
+      "published": "2026-12-01"
     },
     {
       "title": "What is the difference between our offer and market reference?",
@@ -19289,7 +19310,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 1,
       "body": [
         {
@@ -19359,7 +19380,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 2,
       "body": [
         {
@@ -19429,7 +19450,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 3,
       "body": [
         {
@@ -19499,7 +19520,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 4,
       "body": [
         {
@@ -19569,7 +19590,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 5,
       "body": [
         {
@@ -19639,7 +19660,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 6,
       "body": [
         {
@@ -19847,7 +19868,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 1,
       "body": [
         {
@@ -19894,7 +19915,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 2,
       "body": [
         {
@@ -19941,7 +19962,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 3,
       "body": [
         {
@@ -19988,7 +20009,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 4,
       "body": [
         {
@@ -20035,7 +20056,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 5,
       "body": [
         {
@@ -20082,7 +20103,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 6,
       "body": [
         {
@@ -20129,7 +20150,7 @@
       "tags": [
         "الأسئلة الشائعة"
       ],
-      "status": "draft",
+      "status": "publish",
       "order": 7,
       "body": [
         {
