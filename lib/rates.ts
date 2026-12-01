@@ -29,17 +29,17 @@ export const extraOriginArNames: Record<string, string> = {
 // One record per port. Index cards, country pages and both languages read locode
 // from this object by port id. Do not keep a second code list and zip it by index.
 export const PORTS = {
-  Jeddah: { zh: "吉达", ar: "جدة", country: "Saudi Arabia", countryZh: "沙特阿拉伯", locode: "SAJED" },
-  Sokhna: { zh: "苏赫纳", ar: "السخنة", country: "Egypt", countryZh: "埃及", locode: "EGSOK" },
-  Aqaba: { zh: "亚喀巴", ar: "العقبة", country: "Jordan", countryZh: "约旦", locode: "JOAQJ" },
-  Djibouti: { zh: "吉布提", ar: "جيبوتي", country: "Djibouti", countryZh: "吉布提", locode: "DJJIB" },
-  "Port Sudan": { zh: "苏丹港", ar: "بورتسودان", country: "Sudan", countryZh: "苏丹", locode: "SDPZU" },
+  Jeddah: { zh: "吉达", ar: "جدة", country: "Saudi Arabia", countryZh: "沙特阿拉伯", countryAr: "المملكة العربية السعودية", locode: "SAJED" },
+  Sokhna: { zh: "苏赫纳", ar: "السخنة", country: "Egypt", countryZh: "埃及", countryAr: "مصر", locode: "EGSOK" },
+  Aqaba: { zh: "亚喀巴", ar: "العقبة", country: "Jordan", countryZh: "约旦", countryAr: "الأردن", locode: "JOAQJ" },
+  Djibouti: { zh: "吉布提", ar: "جيبوتي", country: "Djibouti", countryZh: "吉布提", countryAr: "جيبوتي", locode: "DJJIB" },
+  "Port Sudan": { zh: "苏丹港", ar: "بورتسودان", country: "Sudan", countryZh: "苏丹", countryAr: "السودان", locode: "SDPZU" },
 } as const;
 export type PortId = keyof typeof PORTS;
 
 export const destinations = (Object.keys(PORTS) as PortId[]).map((id) => {
   const port = PORTS[id];
-  return { id, zh: port.zh, ar: port.ar, country: port.country, countryZh: port.countryZh, code: port.locode };
+  return { id, zh: port.zh, ar: port.ar, country: port.country, countryZh: port.countryZh, countryAr: port.countryAr, code: port.locode };
 });
 
 // The code drawn on an index card must be this port's locode and nothing else.
