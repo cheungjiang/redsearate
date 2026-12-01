@@ -26,6 +26,16 @@ html[dir="rtl"] .editorial-site .hero-title .eyebrow {
 }
 
 /* --- base (no media query) --- */
+/* Hero photo fade: in LTR the white fade sits on the photo's left edge, the
+   edge next to the copy column, so the big headline stays readable where it
+   spills onto the photo. In RTL the copy sits on the right, so the fade must
+   move to the photo's right edge — and a little wider (12% vs 7%), because
+   the Arabic headline is wider than the English one and spills further. */
+[dir="rtl"] .hero-visual:after {
+  background:
+    linear-gradient(270deg, #fff 0%, #ffffff00 12%),
+    linear-gradient(180deg, #062e3626 0%, #062e3600 30%, #08282cc4 100%);
+}
 [dir="rtl"] .hero-visual { margin-right: 0; margin-left: calc((100vw - min(1240px, 100vw - 112px)) / -2); }
 [dir="rtl"] select { padding-right: 10px; padding-left: 22px; }
 [dir="rtl"] .estimate-note > span { margin-left: 0; margin-right: auto; }
