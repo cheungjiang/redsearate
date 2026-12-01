@@ -174,7 +174,7 @@ export function faqPageJsonLd(items: { q: string; a: string }[], lang: Lang, pat
       },
       breadcrumbs([
         { name: "RedSeaRate", path: home(lang) },
-        { name: zh ? "常见问题" : "FAQ", path },
+        { name: zh ? "常见问题" : lang === "ar" ? "الأسئلة الشائعة" : "FAQ", path },
       ]),
     ],
   };
@@ -226,7 +226,7 @@ export function methodologyJsonLd(
 export function guideJsonLd(guide: Guide, lang: Lang) {
   const zh = lang === "zh";
   const path = `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/guides/${guide.slug}/`;
-  const title = zh ? guide.title.zh : guide.title.en;
+  const title = zh ? guide.title.zh : lang === "ar" ? (guide.title.ar ?? guide.title.en) : guide.title.en;
   const graph: object[] = [
     {
       "@type": "Article",
@@ -248,14 +248,14 @@ export function guideJsonLd(guide: Guide, lang: Lang) {
       inLanguage: lang === "zh" ? "zh-CN" : lang === "ar" ? "ar" : "en",
       mainEntity: guide.faqs.map((faq) => ({
         "@type": "Question",
-        name: zh ? faq.q.zh : faq.q.en,
-        acceptedAnswer: { "@type": "Answer", text: zh ? faq.a.zh : faq.a.en },
+        name: zh ? faq.q.zh : lang === "ar" ? (faq.q.ar ?? faq.q.en) : faq.q.en,
+        acceptedAnswer: { "@type": "Answer", text: zh ? faq.a.zh : lang === "ar" ? (faq.a.ar ?? faq.a.en) : faq.a.en },
       })),
     });
   }
   graph.push(breadcrumbs([
     { name: "RedSeaRate", path: home(lang) },
-    { name: zh ? "指南" : "Guides", path: `${home(lang)}#guides` },
+    { name: zh ? "指南" : lang === "ar" ? "الأدلة" : "Guides", path: `${home(lang)}#guides` },
     { name: title, path },
   ]));
   return { "@context": "https://schema.org", "@graph": graph };
@@ -281,12 +281,12 @@ const SABER_SEO = {
 } as const;
 
 export function guideSeoTitle(guide: Guide, lang: Lang) {
-  if (guide.slug === "shipping-to-jeddah-saber") return SABER_SEO[lang === "ar" ? "en" : lang].title;
+  if (guide.slug === "shipping-to-jeddah-saber" && lang !== "ar") return SABER_SEO[lang].title;
   return `${lang === "zh" ? guide.title.zh : lang === "ar" ? (guide.title.ar ?? guide.title.en) : guide.title.en} | RedSeaRate`;
 }
 
 export function guideSeoDescription(guide: Guide, lang: Lang) {
-  if (guide.slug === "shipping-to-jeddah-saber") return SABER_SEO[lang === "ar" ? "en" : lang].description;
+  if (guide.slug === "shipping-to-jeddah-saber" && lang !== "ar") return SABER_SEO[lang].description;
   return guideDescription(guide, lang);
 }
 
