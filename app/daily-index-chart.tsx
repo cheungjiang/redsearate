@@ -46,7 +46,7 @@ export default function DailyIndexChart({ lang, series }: { lang: "en" | "zh" | 
   const t = (en: string, cn: string, ar?: string) => (lang === "zh" ? cn : lang === "ar" ? (ar ?? en) : en);
   const dates = series[0]?.points.map((point) => point.date) ?? [];
   const values = series.flatMap((row) => row.points.flatMap((point) => point.median ?? []));
-  const name = (row: DailyIndexSeries) => (zh ? row.port.zh : row.port.id);
+  const name = (row: DailyIndexSeries) => (lang === "ar" ? row.port.ar : zh ? row.port.zh : row.port.id);
   if (!dates.length || !values.length) {
     return (
       <section className="daily-index" aria-label={t("40HQ median trend, daily", "40HQ 中位数走势（每日）", "اتجاه الوسيط اليومي لـ 40HQ")}>
