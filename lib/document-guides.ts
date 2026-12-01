@@ -60,6 +60,44 @@ export function guideLaneLinks(slug: string, active: readonly PublishedLane[]) {
     .sort((a, b) => a.href.localeCompare(b.href));
 }
 
+// Hand-placed guide-to-guide links. The "More guides" list is tag-based and
+// does not reliably surface the pages that need authority, so the priority
+// targets get explicit links from the decision guides whose readers need
+// them. Anchor text is the target guide's title, so the link carries the
+// keyword the target page ranks for. Same { href, en, zh } shape as
+// guideLaneLinks; ar pages render the English anchor, like lane links.
+export function guideCrossLinks(slug: string): { href: string; en: string; zh: string }[] {
+  const LINKS: Record<string, { href: string; en: string; zh: string }[]> = {
+    "fcl-vs-lcl-red-sea": [
+      { href: "/guides/ddp-dap-red-sea-door-cost/", en: "DDP vs DAP to the Red Sea: what is included?", zh: "DDP 与 DAP：红海到门成本怎么算？" },
+    ],
+    "20gp-40gp-40hq-container-choice": [
+      { href: "/guides/ddp-dap-red-sea-door-cost/", en: "DDP vs DAP to the Red Sea: what is included?", zh: "DDP 与 DAP：红海到门成本怎么算？" },
+      { href: "/guides/fcl-vs-lcl-red-sea/", en: "FCL vs LCL to the Red Sea: which fits?", zh: "整柜还是拼箱：红海出货怎么选？" },
+    ],
+    "first-shipment-checklist": [
+      { href: "/guides/ddp-dap-red-sea-door-cost/", en: "DDP vs DAP to the Red Sea: what is included?", zh: "DDP 与 DAP：红海到门成本怎么算？" },
+      { href: "/guides/fcl-vs-lcl-red-sea/", en: "FCL vs LCL to the Red Sea: which fits?", zh: "整柜还是拼箱：红海出货怎么选？" },
+      { href: "/guides/shipping-to-sokhna-acid/", en: "Shipping to Sokhna: the ACID number in 3 steps", zh: "运往苏赫纳：ACID 编号分三步" },
+    ],
+    "red-sea-freight-rate-factors": [
+      { href: "/guides/ddp-dap-red-sea-door-cost/", en: "DDP vs DAP to the Red Sea: what is included?", zh: "DDP 与 DAP：红海到门成本怎么算？" },
+    ],
+    "jeddah-sokhna-aqaba-gateway": [
+      { href: "/guides/shipping-to-sokhna-acid/", en: "Shipping to Sokhna: the ACID number in 3 steps", zh: "运往苏赫纳：ACID 编号分三步" },
+      { href: "/guides/ddp-dap-red-sea-door-cost/", en: "DDP vs DAP to the Red Sea: what is included?", zh: "DDP 与 DAP：红海到门成本怎么算？" },
+      { href: "/guides/djibouti-import-clearance-ethiopia-transit/", en: "Djibouti Clearance & Ethiopia Transit", zh: "吉布提清关与埃塞俄比亚过境" },
+    ],
+    "direct-vs-transhipment-red-sea": [
+      { href: "/guides/ddp-dap-red-sea-door-cost/", en: "DDP vs DAP to the Red Sea: what is included?", zh: "DDP 与 DAP：红海到门成本怎么算？" },
+    ],
+    "djibouti-clearance-transit-local-charges": [
+      { href: "/guides/djibouti-import-clearance-ethiopia-transit/", en: "Djibouti Clearance & Ethiopia Transit", zh: "吉布提清关与埃塞俄比亚过境" },
+    ],
+  };
+  return LINKS[slug] ?? [];
+}
+
 export const documentGuides: DocumentGuide[] = [
   {
     slug: "shipping-to-jeddah-saber",

@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { Guide, GuideBlock, Localized } from "../lib/content";
 import { getGuides } from "../lib/content-store";
-import { guideLaneLinks } from "../lib/document-guides";
+import { guideCrossLinks, guideLaneLinks } from "../lib/document-guides";
 import { getLanePlan } from "../lib/lanes.server";
 import { GUIDES_UPDATED, guideJsonLd } from "../lib/seo";
 import { JsonLd } from "./json-ld";
@@ -73,6 +73,7 @@ export default async function GuidePage({ lang, guide }: { lang: "en" | "zh" | "
   const plan = await getLanePlan();
   const publishedLanes = [...new Map([...plan.active, ...plan.curated].map((lane) => [lane.slug, lane])).values()];
   const laneLinks = guide.published ? guideLaneLinks(guide.slug, publishedLanes) : [];
+  const crossLinks = guide.published ? guideCrossLinks(guide.slug) : [];
   return (
     <SubpageShell lang={lang} className="guide-page" current="guides" languageHref={href(guide.slug, lang === "en")}>
       <JsonLd data={guideJsonLd(guide, lang)} />
@@ -101,10 +102,10 @@ export default async function GuidePage({ lang, guide }: { lang: "en" | "zh" | "
             <Blocks lang={lang} blocks={section.blocks} />
           </section>
         ))}
-        {laneLinks.length > 0 && (
+        {[...laneLinks, ...crossLinks].length > 0 && (
           <ul className="guide-links">
-            {laneLinks.map((lane) => (
-              <li key={lane.href}><a href={`${prefix}${lane.href}`}>{zh ? lane.zh : lane.en}</a></li>
+            {[...laneLinks, ...crossLinks].map((link) => (
+              <li key={link.href}><a href={`${prefix}${link.href}`}>{zh ? link.zh : link.en}</a></li>
             ))}
           </ul>
         )}
