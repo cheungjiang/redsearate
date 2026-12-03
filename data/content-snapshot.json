@@ -20715,6 +20715,88 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Red Sea Freight Market Brief — 3 Dec 2026 | RedSeaRate",
+      "slug": "2026-12-03",
+      "language": "en",
+      "kind": "brief",
+      "placement": "brief",
+      "description": "Aqaba down $100 to $7,500, its first move in three weeks; Jeddah 20GP's 6.9% fall is a bigger sample, not a cheaper market. 40HQ medians as of 3 Dec 2026.",
+      "tags": [
+        "MARKET OUTLOOK"
+      ],
+      "status": "draft",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "order": 1,
+      "body": [
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "As of Thursday 3 December 2026, the China–Red Sea 40HQ index is flat almost everywhere. Jeddah stands at $7,900, Sokhna at $7,050, Djibouti at $7,550 and Port Sudan at $7,800 — each within 2% of a week ago. The one mover is Aqaba, down $100 on the week to $7,500, its first move since 9 November after three weeks flat at $7,600. For reference, Jebel Ali is up slightly at $8,950. All figures are 28-day medians of published market quotes."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "Neither move should be read as a market shift. Aqaba's step came from a single low row — a Qingdao to Aqaba 40HQ quote at $6,750 recorded in the early hours — and Jeddah's 20GP median fell 6.9% to $5,263 only because the sample grew from 77 to 119 quotes, with the share below $5,500 rising from 44% to 60% as new low rows entered and old high rows rolled out of the window. Jeddah 40HQ eased 2.0% for the same reason, as its sample grew from 113 to 165 quotes. Sokhna's 0.4% dip and Jebel Ali's 1.7% rise are single-row and sample effects of the same kind."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "Samples are large enough to read week to week. The 40HQ counts stand at 165 for Jeddah, 83 for Sokhna, 191 for Aqaba, 38 for Djibouti, 42 for Port Sudan and 253 for Jebel Ali — every port well above the five-quote threshold. December sailings are now being listed, with departures from 3 to 17 December on the board, and the MIDTRANS December table is in effect. No price is forecast here; next week's reading will be judged on the same basis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "红海运价市场简报 — 2026 年 12 月 3 日 | RedSeaRate",
+      "slug": "2026-12-03",
+      "language": "zh",
+      "kind": "brief",
+      "placement": "brief",
+      "description": "亚喀巴三周来首次动，降 $100 至 $7,500；吉达 20GP 跌 6.9% 是样本变大，不是市场跌价。六港 40HQ 中位数截至 12 月 3 日。",
+      "tags": [
+        "市场观察"
+      ],
+      "status": "draft",
+      "published": "2026-12-03",
+      "updated": "2026-12-03",
+      "order": 1,
+      "body": [
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "截至 2026 年 12 月 3 日（周四），中国—红海五港 40HQ 中位数基本横盘。吉达 $7,900、索科纳 $7,050、吉布提 $7,550、苏丹港 $7,800，四港较一周前变动都在 2% 以内；唯一动的是亚喀巴，降 $100 到 $7,500，是 11 月 9 日以来三周首次动，之前一直在 $7,600 横盘。杰贝阿里参考价 $8,950，小幅上移。以上均为近 28 天已发布报价的中位数。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "这两个动向都不能当成市场涨跌。亚喀巴这一步是单条低价行拉动的——凌晨录入的一条青岛→亚喀巴 40HQ $6,750；吉达 20GP 中位数跌 6.9% 到 $5,263 也是样本构成变了：样本从 77 条增到 119 条，低于 $5,500 的行占比从 44% 升到 60%，新录的低价行进来、旧高价行滚出 28 天窗口。吉达 40HQ 回落 2.0% 同理，样本从 113 条增到 165 条。索科纳的 0.4% 和杰贝阿里的 1.7% 也是同类单行/样本效应。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "样本量现在够用了。40HQ 样本：吉达 165 条、索科纳 83 条、亚喀巴 191 条、吉布提 38 条、苏丹港 42 条、杰贝阿里 253 条，五港加杰贝阿里都远过 5 条的出指数门槛。12 月船期已经开始挂牌，开航日从 12 月 3 日到 17 日，MIDTRANS 12 月表也已生效。这里不预测下周价格，下周的读数按同样口径判断。"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
