@@ -20797,6 +20797,88 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Red Sea Freight Market Brief — 7 Dec 2026 | RedSeaRate",
+      "slug": "2026-12-07",
+      "language": "en",
+      "kind": "brief",
+      "placement": "brief",
+      "description": "Flat week across the Red Sea: all five ports within 4% of a week ago; Jebel Ali's 3.9% rise is window roll, not a rally. 40HQ medians as of 7 Dec 2026.",
+      "tags": [
+        "MARKET OUTLOOK"
+      ],
+      "status": "draft",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "order": 1,
+      "body": [
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "As of Monday 7 December 2026, the China–Red Sea 40HQ index is flat for a second straight week. Jeddah stands at $7,900, Sokhna at $7,000, Aqaba at $7,400, Djibouti at $7,550 and Port Sudan at $7,800 — each within 4% of a week ago. For reference, Jebel Ali is $9,250. All figures are 28-day medians of published market quotes."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "None of the moves should be read as a market shift. Jebel Ali's 3.9% rise is window roll: early-November low rows expired out of the 28-day window while 30 newly recorded 40HQ rows all came in above $9,200. Aqaba's step down to $7,400 and Jeddah's 20GP fall of 3.7% to $5,200 are the same kind of sample effect — new rows pulling the median, not cheaper freight. Sokhna's 0.7% dip is small-sample noise of the same kind."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "Samples remain large enough to read week to week. The 40HQ counts stand at 169 for Jeddah, 86 for Sokhna, 197 for Aqaba, 48 for Djibouti, 44 for Port Sudan and 269 for Jebel Ali — every port well above the five-quote threshold. December sailings are now being listed across the six lanes, and the MIDTRANS December table is in effect. No price is forecast here; the next reading, on Thursday 10 December, will be judged on the same basis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "红海运价市场简报 — 2026 年 12 月 7 日 | RedSeaRate",
+      "slug": "2026-12-07",
+      "language": "zh",
+      "kind": "brief",
+      "placement": "brief",
+      "description": "红海五港横盘一周：较一周前变动都在 4% 以内；杰贝阿里涨 3.9% 是窗口滚动，不是市场上涨。六港 40HQ 中位数截至 12 月 7 日。",
+      "tags": [
+        "市场观察"
+      ],
+      "status": "draft",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "order": 1,
+      "body": [
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "截至 2026 年 12 月 7 日（周一），中国—红海五港 40HQ 中位数连续第二周横盘。吉达 $7,900、苏赫纳 $7,000、亚喀巴 $7,400、吉布提 $7,550、苏丹港 $7,800，五港较一周前变动都在 4% 以内；杰贝阿里参考价 $9,250。以上均为近 28 天已发布报价的中位数。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "这些动向都不能当成市场涨跌。杰贝阿里涨 3.9% 是窗口滚动：11 月初的低价行滚出 28 天窗口，同时新录的 30 条 40HQ 行全在 $9,200 以上。亚喀巴回落到 $7,400、吉达 20GP 跌 3.7% 到 $5,200 也是同类样本效应——新行拉低了中位数，不是运价跌了；苏赫纳的 0.7% 也是小样本波动。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "样本量现在够用了。40HQ 样本：吉达 169 条、苏赫纳 86 条、亚喀巴 197 条、吉布提 48 条、苏丹港 44 条、杰贝阿里 269 条，五港加杰贝阿里都远过 5 条的出指数门槛。12 月船期六条线都已开始挂牌，MIDTRANS 12 月表也已生效。这里不预测下周价格，下周四（12 月 10 日）的读数按同样口径判断。"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
