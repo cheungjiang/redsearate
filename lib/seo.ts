@@ -267,26 +267,83 @@ export function guideDescription(guide: Guide, lang: Lang) {
   return lead.length > limit ? `${lead.slice(0, limit - 1).trimEnd()}…` : lead;
 }
 
-// The SABER H1 stays the short step title. The query-aligned title and
-// description are search metadata only.
-const SABER_SEO = {
-  en: {
-    title: "Shipping to Jeddah: SABER Certificate Requirements in 5 Steps | RedSeaRate",
-    description: "A Jeddah shipment needs a shipment certificate (SCoC) at SAR 350 before VAT, valid for 90 days, and the HS code sets which SABER certificate requirements apply.",
+// A guide's H1 stays the short on-page title. The query-aligned title and
+// description are search metadata only, written per guide so the snippet
+// names the concrete fact a searcher is looking for (the 19-digit code,
+// the ECTN, the cost question) instead of repeating the H1.
+type GuideSeo = { en: { title: string; description: string }; zh: { title: string; description: string } };
+const GUIDE_SEO: Record<string, GuideSeo> = {
+  "shipping-to-jeddah-saber": {
+    en: {
+      title: "Shipping to Jeddah: SABER Certificate Requirements in 5 Steps | RedSeaRate",
+      description: "A Jeddah shipment needs a shipment certificate (SCoC) at SAR 350 before VAT, valid for 90 days, and the HS code sets which SABER certificate requirements apply.",
+    },
+    zh: {
+      title: "运往吉达：SABER 证书要求分五步 | RedSeaRate",
+      description: "吉达每一票货都要装运证书（SCoC），费用 SAR 350（不含增值税），有效期 90 天，HS 编码决定具体的 SABER 证书要求。",
+    },
   },
-  zh: {
-    title: "运往吉达：SABER 证书要求分五步 | RedSeaRate",
-    description: "吉达每一票货都要装运证书（SCoC），费用 SAR 350（不含增值税），有效期 90 天，HS 编码决定具体的 SABER 证书要求。",
+  "shipping-to-sokhna-acid": {
+    en: {
+      title: "ACID Number Egypt: 19-Digit Code in 3 Steps | RedSeaRate",
+      description: "Sokhna needs the 19-digit ACID on the documents. The importer files it on NAFEZA, the exporter uploads on CargoX — the 3-step sequence for a Sokhna shipment.",
+    },
+    zh: {
+      title: "埃及 ACID 号：19 位编码三步搞定 | RedSeaRate",
+      description: "苏赫纳出运要在单证上放 19 位 ACID 号，进口商在 NAFEZA 申报，出口商在 CargoX 上传，三步流程一次说清。",
+    },
   },
-} as const;
+  "djibouti-import-clearance-ethiopia-transit": {
+    en: {
+      title: "Djibouti to Ethiopia Transit: ECTN & Clearance | RedSeaRate",
+      description: "Djibouti is two flows in one port: local cargo and Ethiopia-bound transit. The ECTN and the Ethiopia import file decide which one you are in.",
+    },
+    zh: {
+      title: "吉布提清关与埃塞过境：ECTN 指南 | RedSeaRate",
+      description: "吉布提一个港两条流：本地货与埃塞过境货，ECTN 与埃塞进口文件决定你走哪一条。",
+    },
+  },
+  "red-sea-freight-rate-factors": {
+    en: {
+      title: "Red Sea Freight Rates: What Moves the Price? | RedSeaRate",
+      description: "A Red Sea rate moves when capacity, demand, empty boxes or the routing changes. Compare two quotes only when the scope matches — here is what to check first.",
+    },
+    zh: {
+      title: "红海运价怎么动：容量、需求与航线 | RedSeaRate",
+      description: "红海运价跟着舱位、需求、空箱和航线走，两份报价只有口径一致才能比，先看这几项再比价。",
+    },
+  },
+  "jeddah-sokhna-aqaba-gateway": {
+    en: {
+      title: "Jeddah, Sokhna or Aqaba: Which Gateway? | RedSeaRate",
+      description: "Pick the Red Sea port that serves your consignee. The cheapest port-to-port rate is not always the cheapest once trucking and customs are included.",
+    },
+    zh: {
+      title: "吉达、苏赫纳还是亚喀巴：选哪个门户港 | RedSeaRate",
+      description: "按收货人选红海门户港，港到港最便宜的不一定是全程最便宜的，拖车与清关算进去再比。",
+    },
+  },
+  "red-sea-vs-jebel-ali": {
+    en: {
+      title: "Red Sea vs Jebel Ali: Which Gateway Costs Less? | RedSeaRate",
+      description: "Jebel Ali is in Dubai, not on the Red Sea. The right gateway depends on the final address, the import regime and the inland leg — not just the ocean rate.",
+    },
+    zh: {
+      title: "红海还是杰贝阿里：哪个门户更便宜 | RedSeaRate",
+      description: "杰贝阿里在迪拜，不在红海，选哪个门户看最终地址、进口制度和内陆段，不只看海运费。",
+    },
+  },
+};
 
 export function guideSeoTitle(guide: Guide, lang: Lang) {
-  if (guide.slug === "shipping-to-jeddah-saber" && lang !== "ar") return SABER_SEO[lang].title;
+  const override = GUIDE_SEO[guide.slug];
+  if (override && lang !== "ar") return lang === "zh" ? override.zh.title : override.en.title;
   return `${lang === "zh" ? guide.title.zh : lang === "ar" ? (guide.title.ar ?? guide.title.en) : guide.title.en} | RedSeaRate`;
 }
 
 export function guideSeoDescription(guide: Guide, lang: Lang) {
-  if (guide.slug === "shipping-to-jeddah-saber" && lang !== "ar") return SABER_SEO[lang].description;
+  const override = GUIDE_SEO[guide.slug];
+  if (override && lang !== "ar") return lang === "zh" ? override.zh.description : override.en.description;
   return guideDescription(guide, lang);
 }
 
@@ -490,6 +547,27 @@ export function countryDescription(country: Country, stats: CountryStats, lang: 
   return `${price}Compare 20GP and 40HQ Red Sea rates ${hq ? "by origin port" : "from Shanghai, Ningbo, Shenzhen, Qingdao and Nansha"}${transit ? `, ${transit} transit` : ""} plus ${documents}.`;
 }
 
+// The one import document a searcher associates with the destination:
+// the title tag names it next to the 40HQ rate so the result reads as the
+// clearance answer, not just another rate page.
+function countryDocsWord(country: Country, lang: "en" | "zh") {
+  const zh = lang === "zh";
+  switch (country.slug) {
+    case "shipping-from-china-to-saudi-arabia":
+      return "SABER";
+    case "shipping-from-china-to-egypt":
+      return "ACID";
+    case "shipping-from-china-to-jordan":
+      return zh ? "清关" : "Customs";
+    case "shipping-from-china-to-djibouti":
+      return "ECTN";
+    case "shipping-from-china-to-sudan":
+      return "ACD";
+    default:
+      return zh ? "进口单证" : "import documents";
+  }
+}
+
 // A shorter title tag than the on-page H1: keeps the port keyword and the
 // brand inside the roughly 60-character snippet Google shows.
 export function countrySeoTitle(country: Country, lang: Lang) {
@@ -506,8 +584,8 @@ export function countrySeoTitle(country: Country, lang: Lang) {
   return ar
     ? `الشحن من الصين إلى ${country.name.ar ?? country.name.en}: أسعار الشحن إلى ${port.ar} | RedSeaRate`
     : zh
-    ? `中国到${country.name.zh}海运：${port.zh} 40HQ 运价 | RedSeaRate`
-    : `China to ${country.name.en}: ${port.id} Freight Rates | RedSeaRate`;
+    ? `中国到${country.name.zh}海运：${port.zh} 40HQ 运价 · ${countryDocsWord(country, "zh")} | RedSeaRate`
+    : `China to ${country.name.en}: ${port.id} 40HQ & ${countryDocsWord(country, "en")} | RedSeaRate`;
 }
 
 export function countryJsonLd(country: Country, stats: CountryStats, today: string, lang: Lang) {

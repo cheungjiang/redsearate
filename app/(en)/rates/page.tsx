@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   alternates: { en: "/rates/", zh: "/zh/rates/" },
   title: "Red Sea Freight Rates (40HQ Index): China to Jeddah, Sokhna, Aqaba, Djibouti & Port Sudan | RedSeaRate",
   description:
-    "Current 40HQ market medians from China to Jeddah, Sokhna, Aqaba, Djibouti and Port Sudan, with 20GP and 40HQ references by origin port.",
+    "Current 40HQ medians from China to Jeddah, Sokhna, Aqaba, Djibouti, Port Sudan and Jebel Ali, with 20GP and 40HQ references by origin port.",
 });
 
 export default async function Page() {

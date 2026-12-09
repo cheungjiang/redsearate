@@ -10,7 +10,7 @@ export const metadata: Metadata = pageMetadata({
   alternates: { en: "/rates/", zh: "/zh/rates/" },
   title: "中国到红海 40HQ 海运运价与指数 | RedSeaRate",
   description:
-    "查看中国至吉达、苏赫纳、亚喀巴、吉布提和苏丹港的 40HQ 海运市场中位数，以及按起运港分列的港到港参考运价，随收集的报价持续更新。",
+    "查看中国至吉达、苏赫纳、亚喀巴、吉布提、苏丹港和杰贝阿里的 40HQ 海运市场中位数，以及按起运港分列的港到港参考运价，随收集的报价持续更新。",
 });
 
 export default async function Page() {

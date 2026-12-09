@@ -155,6 +155,38 @@ test("SABER and ACID guides stay inside the draft and the country pages", () => 
   assert.match(guidePlain(acid, "en"), /19-digit/);
 });
 
+test("high-impression guide snippets name the concrete fact, not the H1", () => {
+  // GSC 2026-12-09: these five guides have impressions but no clicks.
+  const cases: { slug: string; enTitle: RegExp; zhTitle: RegExp; enMeta: RegExp; zhMeta: RegExp }[] = [
+    { slug: "shipping-to-sokhna-acid", enTitle: /19-Digit Code/, zhTitle: /19 位编码/, enMeta: /19-digit ACID/, zhMeta: /19 位 ACID 号/ },
+    { slug: "djibouti-import-clearance-ethiopia-transit", enTitle: /ECTN/, zhTitle: /ECTN/, enMeta: /ECTN and the Ethiopia import file/, zhMeta: /ECTN 与埃塞进口文件/ },
+    { slug: "red-sea-freight-rate-factors", enTitle: /What Moves the Price/, zhTitle: /运价怎么动/, enMeta: /capacity, demand, empty boxes/, zhMeta: /舱位、需求、空箱/ },
+    { slug: "jeddah-sokhna-aqaba-gateway", enTitle: /Which Gateway/, zhTitle: /选哪个门户港/, enMeta: /cheapest port-to-port rate/, zhMeta: /港到港最便宜/ },
+    { slug: "red-sea-vs-jebel-ali", enTitle: /Which Gateway Costs Less/, zhTitle: /哪个门户更便宜/, enMeta: /not just the ocean rate/, zhMeta: /不只看海运费/ },
+  ];
+  for (const { slug, enTitle, zhTitle, enMeta, zhMeta } of cases) {
+    const guide = guides.find((g) => g.slug === slug);
+    assert.ok(guide, slug);
+    assert.match(guideSeoTitle(guide, "en"), enTitle);
+    assert.match(guideSeoTitle(guide, "zh"), zhTitle);
+    assert.ok(guideSeoTitle(guide, "en").length <= 60, guideSeoTitle(guide, "en"));
+    const en = guideSeoDescription(guide, "en");
+    assert.ok(en.length >= 140 && en.length <= 160, `${slug}: ${en.length}`);
+    assert.match(en, enMeta);
+    assert.match(guideSeoDescription(guide, "zh"), zhMeta);
+  }
+});
+
+test("country title tags name the destination's import document", () => {
+  const bySlug = new Map(countries.map((country) => [country.slug, country]));
+  assert.match(countrySeoTitle(bySlug.get("shipping-from-china-to-saudi-arabia")!, "en"), /SABER/);
+  assert.match(countrySeoTitle(bySlug.get("shipping-from-china-to-egypt")!, "en"), /ACID/);
+  assert.match(countrySeoTitle(bySlug.get("shipping-from-china-to-jordan")!, "en"), /Customs/);
+  assert.match(countrySeoTitle(bySlug.get("shipping-from-china-to-sudan")!, "en"), /ACD/);
+  assert.match(countrySeoTitle(bySlug.get("shipping-from-china-to-saudi-arabia")!, "zh"), /SABER/);
+  assert.match(countrySeoTitle(bySlug.get("shipping-from-china-to-egypt")!, "zh"), /ACID/);
+});
+
 test("document guides link only the lanes this build publishes", () => {
   const active = [
     { slug: "shipping-from-ningbo-to-jeddah", destination: "Jeddah", originEn: "Ningbo", originZh: "宁波", destEn: "Jeddah", destZh: "吉达" },
