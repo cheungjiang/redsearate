@@ -8,7 +8,7 @@ import { JsonLd } from "../json-ld";
 export const metadata: Metadata = pageMetadata({
   lang: "ar",
   path: "/ar/",
-  alternates: { en: "/", zh: "/zh/" },
+  alternates: { en: "/", zh: "/zh/", ar: "/ar/" },
   title: "أسعار الشحن البحري من الصين إلى البحر الأحمر والتقديرات | RedSeaRate",
   description:
     "الشحن البحري من الصين إلى جدة والسخنة والعقبة وجيبوتي وبورتسودان: مؤشر سوق 40HQ المباشر، وتقديرات الحاويات الكاملة والمجمعة، ومدد النقل، وطلبات الحجز.",

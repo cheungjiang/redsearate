@@ -105,7 +105,7 @@ export default async function GuidePage({ lang, guide }: { lang: "en" | "zh" | "
         {[...laneLinks, ...crossLinks].length > 0 && (
           <ul className="guide-links">
             {[...laneLinks, ...crossLinks].map((link) => (
-              <li key={link.href}><a href={`${prefix}${link.href}`}>{zh ? link.zh : link.en}</a></li>
+              <li key={link.href}><a href={`${prefix}${link.href}`}>{zh ? link.zh : lang === "ar" ? link.ar : link.en}</a></li>
             ))}
           </ul>
         )}

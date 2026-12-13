@@ -9,7 +9,7 @@ export function generateMetadata(): Metadata {
   return pageMetadata({
     lang: "en",
     path: `/${JEBEL_ALI_SLUG}/`,
-    alternates: { en: `/${JEBEL_ALI_SLUG}/`, zh: `/zh/${JEBEL_ALI_SLUG}/` },
+    alternates: { en: `/${JEBEL_ALI_SLUG}/`, zh: `/zh/${JEBEL_ALI_SLUG}/`, ar: `/ar/${JEBEL_ALI_SLUG}/` },
     title: jebelAliSeoTitle("en"),
     description: jebelAliDescription(today, "en"),
     type: "article",

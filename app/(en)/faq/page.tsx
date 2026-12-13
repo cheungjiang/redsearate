@@ -7,7 +7,7 @@ import { pageMetadata } from "../../../lib/seo";
 export const metadata: Metadata = pageMetadata({
   lang: "en",
   path: "/faq/",
-  alternates: { en: "/faq/", zh: "/zh/faq/" },
+  alternates: { en: "/faq/", zh: "/zh/faq/", ar: "/ar/faq/" },
   title: "Red Sea Shipping FAQ: Transit, Rates & Booking | RedSeaRate",
   description:
     "China to Jeddah, Sokhna, Aqaba, Djibouti and Port Sudan: transit times, 20GP/40GP/40HQ rates, booking steps and document links.",

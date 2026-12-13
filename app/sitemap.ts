@@ -16,21 +16,23 @@ export default async function sitemap() {
   const lanes = await getLanePlan();
   // Arabic URLs are listed only once the page has real Arabic content;
   // the /ar/ routes exist for plumbing, but an Arabic URL must not claim
-  // English fallback text as Arabic. Guides gate on a published ar doc.
+  // English fallback text as Arabic. Guides gate on a published ar doc;
+  // the fixed pages below all carry Arabic copy.
   type PageEntry = { en: string; zh: string; ar?: string; modified: string };
   const pages: PageEntry[] = [
-    { en: "/", zh: "/zh/", modified: today },
-    { en: "/rates/", zh: "/zh/rates/", modified: today },
-    { en: "/faq/", zh: "/zh/faq/", modified: today },
-    { en: "/methodology/", zh: "/zh/methodology/", modified: methodology.updated },
-    { en: "/privacy/", zh: "/zh/privacy/", modified: "2026-11-24" },
-    ...countries.map(({ slug }) => ({ en: `/${slug}/`, zh: `/zh/${slug}/`, modified: today })),
+    { en: "/", zh: "/zh/", ar: "/ar/", modified: today },
+    { en: "/rates/", zh: "/zh/rates/", ar: "/ar/rates/", modified: today },
+    { en: "/faq/", zh: "/zh/faq/", ar: "/ar/faq/", modified: today },
+    { en: "/methodology/", zh: "/zh/methodology/", ar: "/ar/methodology/", modified: methodology.updated },
+    { en: "/privacy/", zh: "/zh/privacy/", ar: "/ar/privacy/", modified: "2026-11-24" },
+    ...countries.map(({ slug }) => ({ en: `/${slug}/`, zh: `/zh/${slug}/`, ar: `/ar/${slug}/`, modified: today })),
     ...[...new Set([...lanes.active, ...lanes.curated].map(({ slug }) => slug))].map((slug) => ({
       en: lanePath(slug, "en"),
       zh: lanePath(slug, "zh"),
+      ar: lanePath(slug, "ar"),
       modified: today,
     })),
-    { en: `/${JEBEL_ALI_SLUG}/`, zh: `/zh/${JEBEL_ALI_SLUG}/`, modified: today },
+    { en: `/${JEBEL_ALI_SLUG}/`, zh: `/zh/${JEBEL_ALI_SLUG}/`, ar: `/ar/${JEBEL_ALI_SLUG}/`, modified: today },
     ...guides.map((guide) => ({
       en: `/guides/${guide.slug}/`,
       zh: `/zh/guides/${guide.slug}/`,

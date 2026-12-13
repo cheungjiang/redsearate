@@ -33,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return pageMetadata({
       lang: "en",
       path: lanePath(lane.slug, "en"),
-      alternates: { en: lanePath(lane.slug, "en"), zh: lanePath(lane.slug, "zh") },
+      alternates: { en: lanePath(lane.slug, "en"), zh: lanePath(lane.slug, "zh"), ar: lanePath(lane.slug, "ar") },
       title: laneTitle(lane, "en"),
       description: laneDescription(lane, "en"),
     });
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return pageMetadata({
       lang: "en",
       path: lanePath(curated.slug, "en"),
-      alternates: { en: lanePath(curated.slug, "en"), zh: lanePath(curated.slug, "zh") },
+      alternates: { en: lanePath(curated.slug, "en"), zh: lanePath(curated.slug, "zh"), ar: lanePath(curated.slug, "ar") },
       title: laneTitle(curated, "en"),
       description: laneDescription(curated, "en"),
     });
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     lang: "en",
     path: `/${country.slug}/`,
-    alternates: { en: `/${country.slug}/`, zh: `/zh/${country.slug}/` },
+    alternates: { en: `/${country.slug}/`, zh: `/zh/${country.slug}/`, ar: `/ar/${country.slug}/` },
     title: countrySeoTitle(country, "en"),
     description: countryDescription(country, stats, "en"),
     type: "article",

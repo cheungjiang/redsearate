@@ -16,7 +16,7 @@ import { methodologyContent } from "./methodology-content.ts";
 test("the seed round-trips every guide without losing bilingual copy", () => {
   const documents = seedContentDocuments();
   const mapped = documentsToGuides(documents);
-  assert.equal(documents.length, 72);
+  assert.equal(documents.length, 73);
   assert.equal(mapped.length, guides.length);
   for (const guide of guides) {
     assert.deepEqual(mapped.find((item) => item.slug === guide.slug), guide);
