@@ -176,36 +176,42 @@ export const countries: Country[] = [
   {
     slug: "shipping-from-china-to-djibouti",
     destination: "Djibouti",
-    name: L("Djibouti", "吉布提"),
+    name: L("Djibouti", "吉布提", "جيبوتي"),
     title: L(
       "Shipping from China to Djibouti & Ethiopia: Rates, Transit, ECTN",
       "中国到吉布提及埃塞俄比亚海运：运价、航程与 ECTN",
+      "الشحن من الصين إلى جيبوتي وإثيوبيا: الأسعار ومدة النقل وشهادة ECTN",
     ),
     transit: {
-      range: L("19–30 days", "19–30 天"),
+      range: L("19–30 days", "19–30 天", "19–30 يومًا"),
       note: L(
         "Port to port to Djibouti. Direct services take about 19–24 days; one-stop services via Singapore or Colombo take 25–30 days. For Ethiopia, add the Addis Ababa–Djibouti railway (12–15 hours) or 2–5 days by road.",
         "到吉布提港到港。直航约 19–24 天，经新加坡或科伦坡中转 25–30 天。去埃塞俄比亚再加亚吉铁路约 12–15 小时，或公路 2–5 天。",
+        "من ميناء إلى ميناء إلى جيبوتي. تستغرق الرحلات المباشرة حوالي 19–24 يومًا؛ أما الرحلات عبر سنغافورة أو كولومبو فتستغرق 25–30 يومًا. ولإثيوبيا، أضف خط سكة حديد أديس أبابا–جيبوتي (12–15 ساعة) أو 2–5 أيام برًّا.",
       ),
     },
     documents: [
       L(
         "ECTN (Electronic Cargo Tracking Note) for all containers unloaded in Djibouti since 15 June 2023, applied for with the bill of lading, commercial invoice and freight invoice, ideally at least five days before departure.",
         "自 2023 年 6 月 15 日起，在吉布提卸货的集装箱都需 ECTN（电子货物跟踪单），凭提单、商业发票和运费发票申请，最好在开船前至少 5 天办好。",
+        "شهادة ECTN (مذكرة التتبع الإلكتروني للبضائع) لجميع الحاويات التي تُفرغ في جيبوتي منذ 15 يونيو 2023، ويُتقدَّم بطلبها مع بوليصة الشحن والفاتورة التجارية وفاتورة الشحن، ويُفضَّل قبل الإبحار بخمسة أيام على الأقل.",
       ),
       L(
         "Cargo in direct transit to Ethiopia is exempt from the Djibouti ECTN when the bill of lading states \"In transit to Ethiopia\" and the consignee is in Ethiopia.",
         "直接转运埃塞俄比亚的货物，如提单注明 \"In transit to Ethiopia\" 且收货人在埃塞俄比亚，可免办吉布提 ECTN。",
+        "تُعفى البضائع العابرة مباشرة إلى إثيوبيا من شهادة ECTN الخاصة بجيبوتي إذا نصّت بوليصة الشحن على \"In transit to Ethiopia\" وكان المرسل إليه في إثيوبيا.",
       ),
       L(
         "For Ethiopia, the importer needs an import licence and foreign-exchange approval through an Ethiopian bank before shipping; clearance happens at Modjo dry port.",
         "去埃塞俄比亚的货，进口商须在出运前持有进口许可证并通过埃塞银行取得外汇额度；清关在莫焦（Modjo）陆港进行。",
+        "لإثيوبيا، يحتاج المستورد إلى ترخيص استيراد وموافقة على النقد الأجنبي عبر بنك إثيوبي قبل الشحن؛ ويتم التخليص في ميناء مودجو الجاف.",
       ),
     ],
     taxes: null,
     situation: L(
       "Djibouti handles nearly all of landlocked Ethiopia's sea imports. Containers move under customs bond to Ethiopia, so the Djibouti transit papers must match the Ethiopian import declaration exactly.",
       "吉布提承接内陆国埃塞俄比亚几乎全部海运进口。集装箱在海关监管下转运埃塞，因此吉布提转运单证必须与埃塞进口申报完全一致。",
+      "تستقبل جيبوتي كل واردات إثيوبيا البحرية تقريبًا، وهي دولة غير ساحلية. وتتحرك الحاويات تحت كفالة جمركية إلى إثيوبيا، لذا يجب أن تتطابق مستندات العبور في جيبوتي مع بيان الاستيراد الإثيوبي تمامًا.",
     ),
     sources: [
       { title: "CTN Djibouti: ECTN FAQ", url: "https://ctndjibouti.com/frequently-asked-questions/" },
@@ -214,33 +220,39 @@ export const countries: Country[] = [
   {
     slug: "shipping-from-china-to-sudan",
     destination: "Port Sudan",
-    name: L("Sudan", "苏丹"),
+    name: L("Sudan", "苏丹", "السودان"),
     title: L(
       "Shipping from China to Sudan: Port Sudan Rates & ACD Rules",
       "中国到苏丹海运：苏丹港 40HQ 运价与 ACD 申报",
+      "الشحن من الصين إلى السودان: أسعار بورتسودان وقواعد ACD",
     ),
     transit: null,
     documents: [
       L(
         "Advance Cargo Declaration (ACD, also called ECTN), mandatory for all Sudan-bound cargo on vessels sailing from 1 January 2026. Obtain the 15-digit ACD number before loading in China and print it on the bill of lading.",
         "预先货物申报（ACD，又称 ECTN）：2026 年 1 月 1 日起开航的所有去苏丹货物必须办理。须在中国装船前取得 15 位 ACD 编号并打印在提单上。",
+        "الإقرار المسبق للبضائع (ACD، ويُسمى أيضًا ECTN)، إلزامي لجميع البضائع المتجهة إلى السودان على السفن المبحرة اعتبارًا من 1 يناير 2026. احصل على رقم ACD المكوّن من 15 رقمًا قبل التحميل في الصين واطبعه على بوليصة الشحن.",
       ),
       L(
         "The ACD application needs the draft bill of lading, commercial invoice, freight invoice, certificate of origin and packing list.",
         "申请 ACD 需提供提单草稿、商业发票、运费发票、原产地证和装箱单。",
+        "يحتاج طلب ACD إلى مسودة بوليصة الشحن والفاتورة التجارية وفاتورة الشحن وشهادة المنشأ وقائمة التعبئة.",
       ),
       L(
         "Most commercial goods need an SSMO certificate of inspection from an authorised agency before leaving China, plus an import licence and IM form.",
         "多数商品出运前须由授权机构出具苏丹标准计量局（SSMO）检验证书，另需进口许可证和 IM 表。",
+        "تحتاج معظم البضائع التجارية إلى شهادة فحص SSMO من جهة معتمدة قبل مغادرة الصين، بالإضافة إلى ترخيص استيراد ونموذج IM.",
       ),
     ],
     taxes: L(
       "Customs duty is 5–25% for most goods, plus 17% VAT.",
       "多数货物关税 5–25%，另加 17% 增值税。",
+      "الرسوم الجمركية 5–25% لمعظم البضائع، بالإضافة إلى ضريبة القيمة المضافة بنسبة 17%.",
     ),
     situation: L(
       "Sudan has been in armed conflict since April 2023, and Port Sudan is the country's working gateway. Direct sailings from China are limited, so much cargo is transhipped via Jeddah, Jebel Ali or Djibouti; a missed connection can add a week or more. Confirm port, banking and inland conditions with the consignee before booking.",
       "苏丹自 2023 年 4 月起处于武装冲突中，苏丹港是目前可用的主要门户。中国直航有限，很多货经吉达、杰贝阿里或吉布提中转，错过衔接可能多等一周以上。订舱前请与收货人确认港口、银行和内陆运输状况。",
+      "يشهد السودان نزاعًا مسلحًا منذ أبريل 2023، وبورتسودان هي بوابة البلاد العاملة. الرحلات المباشرة من الصين محدودة، لذا تُعاد شحن بضائع كثيرة عبر جدة أو جبل علي أو جيبوتي؛ وفوات الربط قد يضيف أسبوعًا أو أكثر. أكّد أوضاع الميناء والبنوك والنقل الداخلي مع المرسل إليه قبل الحجز.",
     ),
     sources: [
       { title: "Maersk: mandatory ACD for Sudan imports", url: "https://www.maersk.com/news/articles/2026/02/09/mandatory-acd-requirement-sudan-imports" },

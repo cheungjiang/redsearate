@@ -15,10 +15,12 @@ export const METHODOLOGY_UPDATED = "2026-11-23";
 export const METHODOLOGY_TITLE = {
   en: "How RedSeaRate Builds Its Rate Index",
   zh: "红海运价指数的方法与边界",
+  ar: "كيف يبني RedSeaRate مؤشر الأسعار",
 } as const;
 export const METHODOLOGY_DESCRIPTION = {
   en: "How RedSeaRate collects China–Red Sea 40HQ quotes, builds the 28-day median, removes outliers and what the index leaves out.",
   zh: "红海运价指数如何收集中国至红海 40HQ 报价、计算近 28 天中位数、剔除离群值，以及这些数字不包含什么。",
+  ar: "كيف يجمع RedSeaRate عروض 40HQ من الصين إلى البحر الأحمر، ويحسب وسيط 28 يومًا، ويزيل القيم الشاذة، وما الذي لا يشمله المؤشر.",
 } as const;
 type Lang = "en" | "zh" | "ar";
 const home = (lang: Lang) => (lang === "zh" ? "/zh/" : lang === "ar" ? "/ar/" : "/");
@@ -97,7 +99,7 @@ export function homeJsonLd(
     contactType: "sales",
     telephone,
     url: `${SITE}${home(lang)}#estimate`,
-    availableLanguage: ["English", "Chinese"],
+    availableLanguage: ["English", "Chinese", "Arabic"],
     areaServed: organization.areaServed,
   }));
   return {
@@ -117,10 +119,12 @@ export function homeJsonLd(
       {
         "@type": "Service",
         "@id": `${SITE}/#service`,
-        name: zh ? "中国至红海海运" : "China to Red Sea ocean freight",
-        serviceType: zh ? "海运整箱（FCL）与拼箱（LCL）" : "Ocean freight (FCL and LCL)",
+        name: zh ? "中国至红海海运" : lang === "ar" ? "الشحن البحري من الصين إلى البحر الأحمر" : "China to Red Sea ocean freight",
+        serviceType: zh ? "海运整箱（FCL）与拼箱（LCL）" : lang === "ar" ? "الشحن البحري (حاويات كاملة FCL وحاويات مجمعة LCL)" : "Ocean freight (FCL and LCL)",
         description: zh
           ? "从上海、宁波、深圳、青岛和南沙起运至吉达、苏赫纳、亚喀巴、吉布提和苏丹港的港到港海运，提供市场运价参考与订舱询价。"
+          : lang === "ar"
+          ? "الشحن البحري من ميناء إلى ميناء من شنغهاي ونينغبو وشنتشن وتشينغداو ونانشا إلى جدة والسخنة والعقبة وجيبوتي وبورتسودان، مع مراجع أسعار السوق وطلبات الحجز."
           : "Port-to-port ocean freight from Shanghai, Ningbo, Shenzhen, Qingdao and Nansha to Jeddah, Sokhna, Aqaba, Djibouti and Port Sudan, with market rate references and booking inquiries.",
         url: `${SITE}${home(lang)}`,
         provider: { "@id": organization["@id"] },
@@ -138,8 +142,8 @@ export function homeJsonLd(
             isPartOf: { "@id": `${SITE}/#website` },
             mainEntity: homeFaqs.map((f) => ({
               "@type": "Question",
-              name: zh ? f.q.zh : f.q.en,
-              acceptedAnswer: { "@type": "Answer", text: zh ? f.a.zh : f.a.en },
+              name: zh ? f.q.zh : lang === "ar" ? (f.q.ar ?? f.q.en) : f.q.en,
+              acceptedAnswer: { "@type": "Answer", text: zh ? f.a.zh : lang === "ar" ? (f.a.ar ?? f.a.en) : f.a.en },
             })),
           }]
         : []),
@@ -198,8 +202,8 @@ export function methodologyJsonLd(
 ) {
   const zh = lang === "zh";
   const path = `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/methodology/`;
-  const title = zh ? meta.title.zh : meta.title.en;
-  const description = zh ? meta.description.zh : meta.description.en;
+  const title = zh ? meta.title.zh : lang === "ar" ? (meta.title.ar ?? meta.title.en) : meta.title.en;
+  const description = zh ? meta.description.zh : lang === "ar" ? (meta.description.ar ?? meta.description.en) : meta.description.en;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -217,7 +221,7 @@ export function methodologyJsonLd(
       },
       breadcrumbs([
         { name: "RedSeaRate", path: home(lang) },
-        { name: zh ? "方法与数据" : "Methodology", path },
+        { name: zh ? "方法与数据" : lang === "ar" ? "المنهجية" : "Methodology", path },
       ]),
     ],
   };
@@ -382,7 +386,7 @@ export function ratesJsonLd(lang: Lang) {
     "@graph": [
       breadcrumbs([
         { name: "RedSeaRate", path: home(lang) },
-        { name: zh ? "航线运价" : "Rates", path },
+        { name: zh ? "航线运价" : lang === "ar" ? "الأسعار" : "Rates", path },
       ]),
     ],
   };
@@ -409,7 +413,7 @@ export function countryFaqs(country: Country, stats: CountryStats, today: string
     q: ar ? `كم تبلغ تكلفة شحن حاوية من الصين إلى ${name}؟` : zh ? `中国到${name}一个集装箱海运费多少钱？` : `How much does it cost to ship a container from China to ${name}?`,
     a: hq
       ? ar
-        ? `حتى ${today}، يبلغ متوسط 40HQ للشحن البحري من الصين إلى ${portName} ${money(hq.median)} للحاوية، استنادًا إلى ${quotes(hq.count)} خلال آخر ${INDEX_WINDOW_DAYS} يومًا (النطاق ${money(hq.low)}–${money(hq.high)}).${gp ? ` ويبلغ متوسط 20GP ${money(gp.median)} (${quotes(gp.count)}).` : ""} وهذه أرقام الشحن البحري من ميناء إلى ميناء، ولا تشمل الرسوم المحلية والرسوم الجمركية والنقل الداخلي.`
+        ? `حتى ${today}، يبلغ وسيط 40HQ للشحن البحري من الصين إلى ${portName} ${money(hq.median)} للحاوية، استنادًا إلى ${quotes(hq.count)} خلال آخر ${INDEX_WINDOW_DAYS} يومًا (النطاق ${money(hq.low)}–${money(hq.high)}).${gp ? ` ووسيط 20GP هو ${money(gp.median)} (${quotes(gp.count)}).` : ""} وهذه أرقام الشحن البحري من ميناء إلى ميناء، ولا تشمل الرسوم المحلية والرسوم الجمركية والنقل الداخلي.`
         : zh
         ? `截至 ${today}，中国到${portName}的 40HQ 海运市场中位数为每柜 ${money(hq.median)}，基于近 ${INDEX_WINDOW_DAYS} 天的 ${quotes(hq.count)}（区间 ${money(hq.low)}–${money(hq.high)}）。${gp ? `20GP 中位数为 ${money(gp.median)}（${quotes(gp.count)}）。` : ""}以上为港到港海运费，不含港杂、关税和内陆运输。`
         : `As of ${today}, the median 40HQ ocean freight market rate from China to ${portName} is ${money(hq.median)} per container, based on ${quotes(hq.count)} in the last ${INDEX_WINDOW_DAYS} days (range ${money(hq.low)}–${money(hq.high)}).${gp ? ` The 20GP median is ${money(gp.median)} (${quotes(gp.count)}).` : ""} These are port-to-port ocean freight figures, excluding local charges, duty and inland transport.`
@@ -434,7 +438,7 @@ export function countryFaqs(country: Country, stats: CountryStats, today: string
         ? "该港口按起运港拆开的样本仍然偏少，请对照下方表格和样本量一起看。"
         : "Origin-level samples are still thin for this port — compare the table below together with the sample counts."
       : ar
-        ? `خلال آخر ${INDEX_WINDOW_DAYS} يومًا، كان متوسط 40HQ الأدنى إلى ${portName} من ${originName(cheapest.origin)}، بقيمة ${money(s.median)} (${quotes(s.count)})، من بين ${candidates.length} ميناء شحن جرت مقارنتها، ضمن موانئ الشحن التي لديها ${MIN_ORIGIN_QUOTES} عروض أسعار على الأقل. أضف النقل بالشاحنة من مصنعك: فأقرب ميناء هو الأرخص في الغالب من حيث التكلفة الإجمالية.`
+        ? `خلال آخر ${INDEX_WINDOW_DAYS} يومًا، كان وسيط 40HQ الأدنى إلى ${portName} من ${originName(cheapest.origin)}، بقيمة ${money(s.median)} (${quotes(s.count)})، من بين ${candidates.length} ميناء شحن جرت مقارنتها، ضمن موانئ الشحن التي لديها ${MIN_ORIGIN_QUOTES} عروض أسعار على الأقل. أضف النقل بالشاحنة من مصنعك: فأقرب ميناء هو الأرخص في الغالب من حيث التكلفة الإجمالية.`
         : zh
         ? `近 ${INDEX_WINDOW_DAYS} 天的报价中，在至少有 ${MIN_ORIGIN_QUOTES} 条报价的起运港里，${originName(cheapest.origin)}出运的 40HQ 中位数最低，为 ${money(s.median)}（${quotes(s.count)}），共比较了 ${candidates.length} 个起运港。离工厂最近的港口加上拖车费，往往才是总成本最低的选择。`
         : `In the last ${INDEX_WINDOW_DAYS} days, ${originName(cheapest.origin)} had the lowest 40HQ median to ${portName}, at ${money(s.median)} (${quotes(s.count)}), out of ${candidates.length} origin ${candidates.length === 1 ? "port" : "ports"} compared, among origin ports with at least ${MIN_ORIGIN_QUOTES} quotes. Add trucking from your factory: the nearest port is often the cheapest in total.`,
@@ -479,7 +483,7 @@ export function countryDescription(country: Country, stats: CountryStats, lang: 
     }
   })();
   if (ar) {
-    const price = hq ? `متوسط 40HQ من الصين إلى ${port.ar} هو ${money(hq.median)} (${hq.count} عرض سعر). ` : "";
+    const price = hq ? `وسيط 40HQ من الصين إلى ${port.ar} هو ${money(hq.median)} (${hq.count} عرض سعر). ` : "";
     return `${price}قارن أسعار الشحن البحري 20GP و40HQ إلى ${port.ar} ${hq ? "حسب ميناء الشحن" : "من شنغهاي ونينغبو وشنتشن وتشينغداو ونانشا"}${transit ? `، مدة النقل ${transit}` : ""} مع ${documents}.`;
   }
   if (zh) {
@@ -513,7 +517,7 @@ export function countrySeoTitle(country: Country, lang: Lang) {
 export function countryJsonLd(country: Country, stats: CountryStats, today: string, lang: Lang) {
   const zh = lang === "zh";
   const path = `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/${country.slug}/`;
-  const title = zh ? country.title.zh : country.title.en;
+  const title = zh ? country.title.zh : lang === "ar" ? (country.title.ar ?? country.title.en) : country.title.en;
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -542,7 +546,7 @@ export function countryJsonLd(country: Country, stats: CountryStats, today: stri
       },
       breadcrumbs([
         { name: "RedSeaRate", path: home(lang) },
-        { name: zh ? "航线运价" : "Rates", path: lang === "zh" ? "/zh/rates/" : lang === "ar" ? "/ar/rates/" : "/rates/" },
+        { name: zh ? "航线运价" : lang === "ar" ? "الأسعار" : "Rates", path: lang === "zh" ? "/zh/rates/" : lang === "ar" ? "/ar/rates/" : "/rates/" },
         { name: title, path },
       ]),
     ],
@@ -552,7 +556,7 @@ export function countryJsonLd(country: Country, stats: CountryStats, today: stri
 export function jebelAliJsonLd(stats: CountryStats, today: string, lang: Lang) {
   const zh = lang === "zh";
   const path = `${lang === "zh" ? "/zh" : lang === "ar" ? "/ar" : ""}/${JEBEL_ALI_SLUG}/`;
-  const title = JEBEL_ALI_TITLE[lang === "ar" ? "en" : lang];
+  const title = JEBEL_ALI_TITLE[lang];
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -580,7 +584,7 @@ export function jebelAliJsonLd(stats: CountryStats, today: string, lang: Lang) {
       },
       breadcrumbs([
         { name: "RedSeaRate", path: home(lang) },
-        { name: zh ? "航线运价" : "Rates", path: lang === "zh" ? "/zh/rates/" : lang === "ar" ? "/ar/rates/" : "/rates/" },
+        { name: zh ? "航线运价" : lang === "ar" ? "الأسعار" : "Rates", path: lang === "zh" ? "/zh/rates/" : lang === "ar" ? "/ar/rates/" : "/rates/" },
         { name: title, path },
       ]),
     ],
@@ -607,8 +611,8 @@ export function marketBriefJsonLd(brief: MarketBrief, lang: Lang) {
         publisher: organization,
       },
       breadcrumbs([
-        { name: zh ? "首页" : "Home", path: home(lang) },
-        { name: zh ? "市场简报" : "Market brief", path: briefPath(null, lang) },
+        { name: zh ? "首页" : lang === "ar" ? "الرئيسية" : "Home", path: home(lang) },
+        { name: zh ? "市场简报" : lang === "ar" ? "نشرة السوق" : "Market brief", path: briefPath(null, lang) },
         { name: headline, path },
       ]),
     ],
@@ -641,8 +645,8 @@ export function marketBriefIndexJsonLd(briefs: MarketBrief[], lang: Lang) {
         },
       },
       breadcrumbs([
-        { name: zh ? "首页" : "Home", path: home(lang) },
-        { name: zh ? "市场简报" : "Market brief", path },
+        { name: zh ? "首页" : lang === "ar" ? "الرئيسية" : "Home", path: home(lang) },
+        { name: zh ? "市场简报" : lang === "ar" ? "نشرة السوق" : "Market brief", path },
       ]),
     ],
   };

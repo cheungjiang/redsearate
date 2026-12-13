@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({
     lang: "ar",
     path: `/ar/market-brief/${date}/`,
-    alternates: { en: `/market-brief/${date}/`, zh: `/zh/market-brief/${date}/` },
+    alternates: { en: `/market-brief/${date}/`, zh: `/zh/market-brief/${date}/`, ar: `/ar/market-brief/${date}/` },
     title: briefTitle(date, "ar"),
     description: briefDescription(brief, "ar"),
     type: "article",
@@ -32,8 +32,8 @@ export default async function Page({ params }: Props) {
   const index = briefs.findIndex((item) => item.date === date);
   const brief = briefs[index];
   const note = getBriefNote(date);
-  const withNote = note.en || note.zh
-    ? { ...brief, note: { en: note.en ?? note.zh!, zh: note.zh ?? note.en! } }
+  const withNote = note.en || note.zh || note.ar
+    ? { ...brief, note: { en: note.en ?? note.zh!, zh: note.zh ?? note.en!, ...(note.ar ? { ar: note.ar } : {}) } }
     : brief;
   return (
     <MarketBriefPage

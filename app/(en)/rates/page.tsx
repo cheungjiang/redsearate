@@ -7,7 +7,7 @@ import { JsonLd } from "../../json-ld";
 export const metadata: Metadata = pageMetadata({
   lang: "en",
   path: "/rates/",
-  alternates: { en: "/rates/", zh: "/zh/rates/" },
+  alternates: { en: "/rates/", zh: "/zh/rates/", ar: "/ar/rates/" },
   title: "Red Sea Freight Rates (40HQ Index): China to Jeddah, Sokhna, Aqaba, Djibouti & Port Sudan | RedSeaRate",
   description:
     "Current 40HQ market medians from China to Jeddah, Sokhna, Aqaba, Djibouti and Port Sudan, with 20GP and 40HQ references by origin port.",

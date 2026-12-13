@@ -157,10 +157,10 @@ test("SABER and ACID guides stay inside the draft and the country pages", () => 
 
 test("document guides link only the lanes this build publishes", () => {
   const active = [
-    { slug: "shipping-from-ningbo-to-jeddah", destination: "Jeddah", originEn: "Ningbo", originZh: "宁波", destEn: "Jeddah", destZh: "吉达" },
-    { slug: "shipping-from-qingdao-to-jeddah", destination: "Jeddah", originEn: "Qingdao", originZh: "青岛", destEn: "Jeddah", destZh: "吉达" },
-    { slug: "shipping-from-shenzhen-to-sokhna", destination: "Sokhna", originEn: "Shenzhen", originZh: "深圳", destEn: "Sokhna", destZh: "苏赫纳" },
-    { slug: "shipping-from-shanghai-to-jeddah", destination: "Jeddah", originEn: "Shanghai", originZh: "上海", destEn: "Jeddah", destZh: "吉达" },
+    { slug: "shipping-from-ningbo-to-jeddah", destination: "Jeddah", originEn: "Ningbo", originZh: "宁波", originAr: "نينغبو", destEn: "Jeddah", destZh: "吉达", destAr: "جدة" },
+    { slug: "shipping-from-qingdao-to-jeddah", destination: "Jeddah", originEn: "Qingdao", originZh: "青岛", originAr: "تشينغداو", destEn: "Jeddah", destZh: "吉达", destAr: "جدة" },
+    { slug: "shipping-from-shenzhen-to-sokhna", destination: "Sokhna", originEn: "Shenzhen", originZh: "深圳", originAr: "شنتشن", destEn: "Sokhna", destZh: "苏赫纳", destAr: "السخنة" },
+    { slug: "shipping-from-shanghai-to-jeddah", destination: "Jeddah", originEn: "Shanghai", originZh: "上海", originAr: "شنغهاي", destEn: "Jeddah", destZh: "吉达", destAr: "جدة" },
   ];
   assert.deepEqual(guideLaneLinks("shipping-to-jeddah-saber", active).map((lane) => lane.href), [
     "/shipping-from-ningbo-to-jeddah/",
