@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return pageMetadata({
     lang: "ar",
     path: `/ar/guides/${guide.slug}/`,
-    alternates: { en: `/guides/${guide.slug}/`, zh: `/zh/guides/${guide.slug}/` },
+    alternates: { en: `/guides/${guide.slug}/`, zh: `/zh/guides/${guide.slug}/`, ...(guide.title.ar ? { ar: `/ar/guides/${guide.slug}/` } : {}) },
     title: guideSeoTitle(guide, "ar"),
     description: guideSeoDescription(guide, "ar"),
     type: "article",

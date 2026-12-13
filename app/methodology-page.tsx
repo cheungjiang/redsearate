@@ -45,15 +45,15 @@ export default function MethodologyPage({ lang, content }: { lang: "en" | "zh" |
     <SubpageShell lang={lang} className="guide-page country-page" languageHref={lang === "en" ? "/zh/methodology/" : "/methodology/"}>
       <JsonLd data={methodologyJsonLd(lang, content)} />
       <article className="guide-article country-article wrap">
-        <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航")}>
-          <a href={home}>{t("Home", "首页")}</a>
+        <nav className="breadcrumbs" aria-label={t("Breadcrumb", "面包屑导航", "مسار التنقل")}>
+          <a href={home}>{t("Home", "首页", "الرئيسية")}</a>
           {" / "}
-          <span>{t("Methodology", "方法与数据")}</span>
+          <span>{t("Methodology", "方法与数据", "المنهجية")}</span>
         </nav>
         <span className="article-tag">{pick(content.tag)}</span>
         <h1>{pick(content.title)}</h1>
         <p className="guide-meta">
-          RedSeaRate · {t("Updated", "更新于")} <time dateTime={content.updated}>{content.updated}</time>
+          RedSeaRate · {t("Updated", "更新于", "آخر تحديث")} <time dateTime={content.updated}>{content.updated}</time>
         </p>
         <p className="guide-lead">{pick(content.lead)}</p>
 
@@ -66,10 +66,10 @@ export default function MethodologyPage({ lang, content }: { lang: "en" | "zh" |
 
         <div className="guide-cta">
           <a className="button coral" href={`${home}#estimate`}>
-            {t("Ask for a quote on your cargo", "按你的货询价")}
+            {t("Ask for a quote on your cargo", "按你的货询价", "اطلب عرض سعر لبضاعتك")}
             <ArrowRight size={16} />
           </a>
-          <a className="text-button" href={rates}>{t("See current rates", "查看当前运价")}</a>
+          <a className="text-button" href={rates}>{t("See current rates", "查看当前运价", "الأسعار الحالية")}</a>
         </div>
       </article>
     </SubpageShell>

@@ -7,7 +7,7 @@ import { JsonLd } from "../../json-ld";
 export const metadata: Metadata = pageMetadata({
   lang: "ar",
   path: "/ar/rates/",
-  alternates: { en: "/rates/", zh: "/zh/rates/" },
+  alternates: { en: "/rates/", zh: "/zh/rates/", ar: "/ar/rates/" },
   title: "مؤشر أسعار الشحن 40HQ من الصين إلى البحر الأحمر | RedSeaRate",
   description:
     "الوسائط الحالية لأسعار السوق 40HQ من الصين إلى جدة والسخنة والعقبة وجيبوتي وبورتسودان، مع مراجع 20GP و40HQ حسب ميناء الشحن.",

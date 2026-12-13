@@ -56,7 +56,7 @@ export default function CountryPage({
             {t(
               `China to Saudi Arabia shipping price (ocean freight, port-to-port to Jeddah): 40HQ median ${money(hq.median)} per container, ${hq.count} quotes, as of ${today}. Transit ${transitRange}. Excludes origin and destination charges, duty and VAT.`,
               `中国到沙特海运价格（海运费，港到港，至吉达）：40HQ 中位数 ${money(hq.median)} /柜，${hq.count} 条报价，截至 ${today}。航程 ${transitRange}。不含起运港和目的港费用、关税和增值税。`,
-              `سعر الشحن من الصين إلى السعودية (الشحن البحري، من ميناء إلى ميناء إلى جدة): متوسط 40HQ هو ${money(hq.median)} للحاوية، ${hq.count} عرض سعر، حتى ${today}. مدة النقل ${transitRange}. لا يشمل رسوم المنشأ والمقصد والرسوم الجمركية وضريبة القيمة المضافة.`,
+              `سعر الشحن من الصين إلى السعودية (الشحن البحري، من ميناء إلى ميناء إلى جدة): وسيط 40HQ هو ${money(hq.median)} للحاوية، ${hq.count} عرض سعر، حتى ${today}. مدة النقل ${transitRange}. لا يشمل رسوم المنشأ والمقصد والرسوم الجمركية وضريبة القيمة المضافة.`,
             )}
           </p>
         )}
@@ -178,7 +178,7 @@ export default function CountryPage({
           <h2 id="countries-title">{t("Other Red Sea destinations", "其他红海目的地", "وجهات أخرى على البحر الأحمر")}</h2>
           <ul>
             {countries.filter((c) => c.slug !== country.slug).map((c) => (
-              <li key={c.slug}><a href={href(c.slug)}>{pick(c.title)}</a></li>
+              <li key={c.slug}><a href={`${prefix}/${c.slug}/`}>{pick(c.title)}</a></li>
             ))}
           </ul>
           <h2>{t("Sources", "资料来源", "المصادر")}</h2>

@@ -8,7 +8,7 @@ export function generateMetadata(): Metadata {
   return pageMetadata({
     lang: "zh",
     path: "/zh/methodology/",
-    alternates: { en: "/methodology/", zh: "/zh/methodology/" },
+    alternates: { en: "/methodology/", zh: "/zh/methodology/", ar: "/ar/methodology/" },
     title: `${content.title.zh} | RedSeaRate`,
     description: content.description.zh,
     type: "article",

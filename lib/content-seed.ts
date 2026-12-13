@@ -106,7 +106,7 @@ function faqPageDocuments(): ContentDocument[] {
 
 function methodologyDocuments(): ContentDocument[] {
   const content: MethodologyDoc = methodologyContent;
-  return (["en", "zh"] as const).map((lang) => ({
+  return (["en", "zh", "ar"] as const).map((lang) => ({
     title: at(content.title, lang),
     slug: content.slug,
     language: lang,

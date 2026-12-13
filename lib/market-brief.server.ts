@@ -24,10 +24,11 @@ export function marketBriefSitemap() {
   const briefs = readMarketBriefs();
   const latest = briefs[0]?.date ?? briefs.at(-1)?.date;
   return [
-    { en: "/market-brief/", zh: "/zh/market-brief/", modified: latest ?? "2026-11-09" },
+    { en: "/market-brief/", zh: "/zh/market-brief/", ar: "/ar/market-brief/", modified: latest ?? "2026-11-09" },
     ...[...briefs].sort((a, b) => a.date.localeCompare(b.date)).map((brief) => ({
       en: `/market-brief/${brief.date}/`,
       zh: `/zh/market-brief/${brief.date}/`,
+      ar: `/ar/market-brief/${brief.date}/`,
       modified: brief.date,
     })),
   ];

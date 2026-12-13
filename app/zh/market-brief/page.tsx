@@ -8,7 +8,7 @@ export function generateMetadata(): Metadata {
   return pageMetadata({
     lang: "zh",
     path: "/zh/market-brief/",
-    alternates: { en: "/market-brief/", zh: "/zh/market-brief/" },
+    alternates: { en: "/market-brief/", zh: "/zh/market-brief/", ar: "/ar/market-brief/" },
     title: briefIndexTitle("zh"),
     description: briefIndexDescription("zh"),
     type: "article",
