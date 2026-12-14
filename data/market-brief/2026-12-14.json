@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-14",
+  "dataAsOf": "2026-12-14",
+  "windowDays": 28,
+  "container": "40HQ",
+  "outliersDropped": true,
+  "comparedWith": "2026-12-07",
+  "method": {
+    "en": "Each 40HQ median uses market quotes collected in the last 28 days, with outliers removed. It is a market reading, not a bookable offer. A change in the quotes that make up the sample also moves the week-on-week figure, so that figure is not a forecast.",
+    "zh": "每个 40HQ 中位数取近 28 天收集到的市场报价，已剔除离群值。这是市场读数，不是可订舱报价。样本构成变化也会影响周环比，所以周环比不是涨跌预测。",
+    "ar": "يستخدم كل وسيط 40HQ عروض الأسعار السوقية المجموعة خلال آخر 28 يومًا، بعد إزالة القيم الشاذة. وهذه قراءة سوقية، وليست عرضًا قابلًا للحجز. كما أن تغيّر العروض المكوّنة للعينة يحرّك رقم التغير الأسبوعي، لذا فهذا الرقم ليس توقعًا."
+  },
+  "ports": [
+    {
+      "destination": "Jeddah",
+      "median": 7900,
+      "count": 192,
+      "low": 6900,
+      "high": 11714,
+      "weekChange": 0,
+      "indexWeekChange": 0
+    },
+    {
+      "destination": "Sokhna",
+      "median": 6700,
+      "count": 92,
+      "low": 5500,
+      "high": 9414,
+      "weekChange": -4.3,
+      "indexWeekChange": -4.3
+    },
+    {
+      "destination": "Aqaba",
+      "median": 7400,
+      "count": 147,
+      "low": 6000,
+      "high": 10014,
+      "weekChange": 0,
+      "indexWeekChange": 0
+    },
+    {
+      "destination": "Djibouti",
+      "median": 7550,
+      "count": 50,
+      "low": 6200,
+      "high": 9314,
+      "weekChange": 0,
+      "indexWeekChange": 0
+    },
+    {
+      "destination": "Port Sudan",
+      "median": 7800,
+      "count": 45,
+      "low": 7300,
+      "high": 9714,
+      "weekChange": 0,
+      "indexWeekChange": 0
+    }
+  ]
+}
