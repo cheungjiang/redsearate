@@ -21213,6 +21213,129 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Red Sea Freight Market Brief — 14 Dec 2026 | RedSeaRate",
+      "slug": "2026-12-14",
+      "language": "en",
+      "kind": "brief",
+      "placement": "brief",
+      "description": "Four of five Red Sea ports flat for the third week; Sokhna's 4.3% fall and Jebel Ali's 2.6% rise are sample effects. 40HQ medians as of 14 Dec 2026.",
+      "tags": [
+        "MARKET OUTLOOK"
+      ],
+      "status": "publish",
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "order": 1,
+      "body": [
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "As of Monday 14 December 2026, the China–Red Sea 40HQ index is flat at four of the five ports for the third week running. Jeddah holds at $7,900, Aqaba at $7,400, Djibouti at $7,550 and Port Sudan at $7,800, each unchanged week on week. Sokhna reads $6,700, down 4.3%. For comparison, Jebel Ali is $9,500, up 2.6%. Every figure is the median of published market quotes from the last 28 days."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "Neither move is a market turn. Sokhna's fall comes from the new rows: 17 quotes added this week sit at a $6,300 median, below the old $7,000 reading, and they pull the median down; Sokhna's 20GP median is unchanged at $4,950. Jebel Ali's rise is the mirror image — new 40HQ rows at a $9,900 median entering the window while mid-November's low rows roll out, with its 20GP median up 5.4% to $8,220 on the same effect. Jeddah's 20GP median, up 2.9% to $5,350, and Port Sudan's, down 2.7% to $5,400, are sample replacement of the same kind."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "Samples stay large enough to read week to week: 194 quotes behind Jeddah's 40HQ median, 94 for Sokhna, 153 for Aqaba, 48 for Djibouti, 46 for Port Sudan and 295 for Jebel Ali. Aqaba's sample is the one to watch — it shrank from 199 to 153 after the MIDTRANS Aqaba rows expired on 7 December without renewal, so its reading will react more to each new quote. December sailings are listed across all six lanes. No forecast here; the next reading, on Thursday 17 December, is judged on the same basis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "红海运价市场简报 — 2026 年 12 月 14 日 | RedSeaRate",
+      "slug": "2026-12-14",
+      "language": "zh",
+      "kind": "brief",
+      "placement": "brief",
+      "description": "红海五港四港连续第三周持平；苏赫纳跌 4.3%、杰贝阿里涨 2.6% 均为样本效应。40HQ 中位数截至 2026 年 12 月 14 日。",
+      "tags": [
+        "市场观察"
+      ],
+      "status": "publish",
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "order": 1,
+      "body": [
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "截至 2026 年 12 月 14 日周一，中国至红海 40HQ 指数五港中有四港连续第三周持平。吉达 $7,900、亚喀巴 $7,400、吉布提 $7,550、苏丹港 $7,800，周环比均为 0。苏赫纳 $6,700，跌 4.3%。作为对照，杰贝阿里 $9,500，涨 2.6%。所有数字均为近 28 天已发布市场报价的中位数。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "两个变动都不是市场转向。苏赫纳的下跌来自新行：本周新增 17 条报价中位 $6,300，低于原 $7,000 读数，把中位数拉了下来；苏赫纳 20GP 中位数 $4,950 未动。杰贝阿里的上涨是镜像——新 40HQ 行中位 $9,900 进入窗口，11 月中旬的低价行滚出，其 20GP 中位数同因涨 5.4% 至 $8,220。吉达 20GP 中位数涨 2.9% 至 $5,350、苏丹港跌 2.7% 至 $5,400，都是同类样本替换。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "样本量仍足以逐周读数：吉达 40HQ 中位数背后 194 条报价，苏赫纳 94 条，亚喀巴 153 条，吉布提 48 条，苏丹港 46 条，杰贝阿里 295 条。要留意的是亚喀巴样本——MIDTRANS 亚喀巴行 12 月 7 日到期未续，样本从 199 条缩到 153 条，读数对每条新报价会更敏感。六条航线 12 月船期均已挂出。这里不做价格预测；下一期读数在 12 月 17 日周四，按同一口径评估。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "نشرة سوق الشحن في البحر الأحمر — 14 ديسمبر 2026 | RedSeaRate",
+      "slug": "2026-12-14",
+      "language": "ar",
+      "kind": "brief",
+      "placement": "brief",
+      "description": "أربعة من موانئ البحر الأحمر الخمسة مستقرة للأسبوع الثالث؛ وانخفاض السخنة بنسبة 4.3% وارتفاع جبل علي بنسبة 2.6% تأثيرا عينة. وسيط أسعار 40HQ حتى 14 ديسمبر 2026.",
+      "tags": [
+        "نظرة على السوق"
+      ],
+      "status": "publish",
+      "published": "2026-12-14",
+      "updated": "2026-12-14",
+      "order": 1,
+      "body": [
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "حتى يوم الاثنين 14 ديسمبر 2026، ظل مؤشر 40HQ بين الصين والبحر الأحمر مستقرًا في أربعة من الموانئ الخمسة للأسبوع الثالث على التوالي. جدة عند 7,900 دولار، والعقبة عند 7,400 دولار، وجيبوتي عند 7,550 دولارًا، وبورتسودان عند 7,800 دولار، وكلها دون تغير أسبوعي. والسخنة عند 6,700 دولار، منخفضة بنسبة 4.3%. وللمقارنة، بلغ جبل علي 9,500 دولار، مرتفعًا بنسبة 2.6%. وجميع الأرقام هي وسيط أسعار السوق المنشورة خلال آخر 28 يومًا."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "لا يُعدّ أي من التحركين تحولًا في السوق. فانخفاض السخنة يأتي من الصفوف الجديدة: 17 عرضًا أُضيف هذا الأسبوع بوسيط 6,300 دولار، دون القراءة السابقة البالغة 7,000 دولار، وهي تسحب الوسيط إلى الأسفل؛ ووسيط 20GP في السخنة ثابت عند 4,950 دولارًا. وارتفاع جبل علي هو الصورة المعاكسة — صفوف 40HQ جديدة بوسيط 9,900 دولار تدخل النافذة بينما تخرج صفوف منتصف نوفمبر المنخفضة، ووسيط 20GP فيه مرتفع بنسبة 5.4% إلى 8,220 دولارًا بالتأثير نفسه. ووسيط 20GP في جدة، المرتفع بنسبة 2.9% إلى 5,350 دولارًا، وفي بورتسودان، المنخفض بنسبة 2.7% إلى 5,400 دولار، هما استبدال عينة من النوع نفسه."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "لا تزال العينات كبيرة بما يكفي للقراءة أسبوعًا بعد أسبوع: 194 عرضًا خلف وسيط 40HQ في جدة، و94 في السخنة، و153 في العقبة، و48 في جيبوتي، و46 في بورتسودان، و295 في جبل علي. وعينة العقبة هي التي تستحق المراقبة — فقد تقلصت من 199 إلى 153 بعد انتهاء صفوف MIDTRANS للعقبة في 7 ديسمبر دون تجديد، لذا ستتفاعل قراءتها أكثر مع كل عرض جديد. ورحلات ديسمبر مدرجة على الخطوط الستة كلها. لا توقع للأسعار هنا؛ وستُقيَّم القراءة التالية، يوم الخميس 17 ديسمبر، على الأساس نفسه."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
