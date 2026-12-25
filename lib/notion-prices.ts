@@ -21,8 +21,9 @@ export type NotionQuote = {
   createdTime: string;
 };
 
-// Rows publish without manual review unless marked 拒绝.
-export const REJECTED = "拒绝";
+// Only rows explicitly marked 允许发布 reach the public site; 待审核 and
+// 拒绝 rows never enter the index (caliber decision 2026-12-25, option B).
+export const PUBLISHED = "允许发布";
 const tierNames: Record<string, Tier> = {
   AI收集的市场价: "market",
   你们可提供的报价: "offer",
@@ -74,7 +75,7 @@ export function toPublicEntry(
   q: NotionQuote,
   id: number,
 ): { entry: PriceEntry } | { skip: string } {
-  if (q.status === REJECTED) return { skip: "已拒绝" };
+  if (q.status !== PUBLISHED) return { skip: `未允许发布：${q.status || "空"}` };
   if (q.destination === "Jebel Ali" || q.destination === "杰贝阿里" || q.destination === "AEJEA") {
     return { skip: "杰贝阿里不进红海指数" };
   }
