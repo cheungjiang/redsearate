@@ -13,7 +13,7 @@ import {
 import { fetchNotionContent } from "../lib/notion-content.ts";
 import {
   fromNotionPage,
-  REJECTED,
+  PUBLISHED,
   toPublicEntry,
   type NotionPage,
 } from "../lib/notion-prices.ts";
@@ -72,7 +72,7 @@ if (!token) {
 
 const pages = await queryAll(dataSource, {
   property: "审核状态",
-  select: { does_not_equal: REJECTED },
+  select: { equals: PUBLISHED },
 });
 
 const entries: PriceEntry[] = [];
