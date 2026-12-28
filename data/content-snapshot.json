@@ -21459,6 +21459,129 @@
           ]
         }
       ]
+    },
+    {
+      "title": "Red Sea Freight Market Brief — 28 Dec 2026 | RedSeaRate",
+      "slug": "2026-12-28",
+      "language": "en",
+      "kind": "brief",
+      "placement": "brief",
+      "description": "Jeddah flat for the fourth week; Djibouti +6.8% and Sokhna -3.1% are sample effects. 40HQ medians as of 28 Dec 2026, plus Jeddah security and Maersk PSS notes.",
+      "tags": [
+        "MARKET OUTLOOK"
+      ],
+      "status": "publish",
+      "published": "2026-12-28",
+      "updated": "2026-12-28",
+      "order": 1,
+      "body": [
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "As of Monday 28 December 2026, the China–Red Sea 40HQ index is mixed but quiet. Jeddah holds at $7,900, unchanged for the fourth week. Sokhna reads $6,300, down 3.1%, Aqaba $7,530, up 1.8%, Djibouti $8,060, up 6.8%, and Port Sudan $7,500, down 3.8%. For comparison, Jebel Ali is $10,000, up 1.0%. Every figure is the median of published market quotes from the last 28 days."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "The moves are sample effects, not market turns. Djibouti's rise comes from repeated $8,420 reference rows entering the window as older quotes roll out; Aqaba's sample shrank from 128 to 70 quotes in a week, so its median moves on roll-off alone; Sokhna's fall is low-priced new rows at $6,300. Port Sudan is unchanged from the $7,500 confirmed on 24 December — the weekly figure is measured against the previous issue. Samples: 137 quotes behind Jeddah, 81 for Sokhna, 70 for Aqaba, 50 for Djibouti, 40 for Port Sudan and 270 for Jebel Ali."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "Threats against Saudi Red Sea ports, including Jeddah, were reported on 26 Dec, and Saudi air defences intercepted two drones launched toward the west on 27 Dec; no confirmed disruption at Jeddah had been reported as of publication. Confirm space sailing by sailing. Maersk has announced a peak season surcharge for Far East to Jeddah from 1 Jan 2027 (USD 800/20', USD 1,600/40' and 45', non-SPOT by PCD). It is one carrier's surcharge, not a like-for-like move in the market median. No forecast here; the next reading is on Thursday 31 December."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "红海运价市场简报 — 2026 年 12 月 28 日 | RedSeaRate",
+      "slug": "2026-12-28",
+      "language": "zh",
+      "kind": "brief",
+      "placement": "brief",
+      "description": "吉达连续第四周持平；吉布提涨 6.8%、苏赫纳跌 3.1% 均为样本效应。40HQ 中位数截至 2026 年 12 月 28 日，附吉达安全与 Maersk PSS 说明。",
+      "tags": [
+        "市场观察"
+      ],
+      "status": "publish",
+      "published": "2026-12-28",
+      "updated": "2026-12-28",
+      "order": 1,
+      "body": [
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "截至 2026 年 12 月 28 日周一，中国至红海 40HQ 指数涨跌互现但整体平静。吉达 $7,900，连续第四周持平。苏赫纳 $6,300，跌 3.1%；亚喀巴 $7,530，涨 1.8%；吉布提 $8,060，涨 6.8%；苏丹港 $7,500，跌 3.8%。作为对照，杰贝阿里 $10,000，涨 1.0%。所有数字均为近 28 天已发布市场报价的中位数。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "这些变动都是样本效应，不是市场转向。吉布提的上涨来自 $8,420 参考行重复进入窗口、旧报价滚出；亚喀巴样本一周内从 128 条缩到 70 条，中位数光靠滚出就会动；苏赫纳的下跌是 $6,300 低价新行。苏丹港与 12 月 24 日确认的 $7,500 持平，周变化是对上一期简报计的。样本量：吉达 137 条、苏赫纳 81 条、亚喀巴 70 条、吉布提 50 条、苏丹港 40 条、杰贝阿里 270 条。"
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "12 月 26 日出现针对含吉达在内的沙特红海港口的威胁表态；12 月 27 日沙特防空拦截了 2 架向西部发射的无人机，截至发稿未见吉达港运营中断的证实消息。订舱请逐票向承运方确认。Maersk 已公布远东→吉达旺季附加费，2027 年 1 月 1 日起 20 英尺 USD 800、40/45 英尺 USD 1,600（非 SPOT 订舱按 PCD 计）；这是单一承运人的附加费，不等于市场中位数同幅上移。这里不做价格预测；下一期读数在 12 月 31 日周四。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "نشرة سوق الشحن في البحر الأحمر — 28 ديسمبر 2026 | RedSeaRate",
+      "slug": "2026-12-28",
+      "language": "ar",
+      "kind": "brief",
+      "placement": "brief",
+      "description": "جدة مستقرة للأسبوع الرابع؛ وارتفاع جيبوتي بنسبة 6.8% وانخفاض السخنة بنسبة 3.1% تأثيرا عينة. وسيط أسعار 40HQ حتى 28 ديسمبر 2026، مع ملاحظتي أمن جدة ورسم Maersk.",
+      "tags": [
+        "نظرة على السوق"
+      ],
+      "status": "publish",
+      "published": "2026-12-28",
+      "updated": "2026-12-28",
+      "order": 1,
+      "body": [
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "حتى يوم الاثنين 28 ديسمبر 2026، كان مؤشر 40HQ بين الصين والبحر الأحمر متباينًا لكنه هادئ إجمالًا. جدة عند 7,900 دولار، دون تغير للأسبوع الرابع. والسخنة عند 6,300 دولار، منخفضة بنسبة 3.1%، والعقبة عند 7,530 دولارًا، مرتفعة بنسبة 1.8%، وجيبوتي عند 8,060 دولارًا، مرتفعة بنسبة 6.8%، وبورتسودان عند 7,500 دولار، منخفضًا بنسبة 3.8%. وللمقارنة، بلغ جبل علي 10,000 دولار، مرتفعًا بنسبة 1.0%. وجميع الأرقام هي وسيط أسعار السوق المنشورة خلال آخر 28 يومًا."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "التحركات تأثيرات عينة، لا تحولات في السوق. فارتفاع جيبوتي يأتي من صفوف مرجعية متكررة بقيمة 8,420 دولارًا تدخل النافذة بينما تخرج عروض أقدم؛ وعينة العقبة تقلصت من 128 إلى 70 عرضًا في أسبوع، لذا يتحرك وسيطها بمجرد الخروج من النافذة؛ وانخفاض السخنة سببه صفوف جديدة منخفضة عند 6,300 دولار. وبورتسودان ثابت عند 7,500 دولار المؤكد في 24 ديسمبر — ورقم التغير الأسبوعي محسوب مقابل العدد السابق. العينات: 137 عرضًا خلف جدة، و81 للسخنة، و70 للعقبة، و50 لجيبوتي، و40 لبورتسودان، و270 لجبل علي."
+            }
+          ]
+        },
+        {
+          "type": "paragraph",
+          "richText": [
+            {
+              "text": "أُبلغ في 26 ديسمبر عن تهديدات ضد موانئ السعودية على البحر الأحمر، بما فيها جدة، واعترضت الدفاعات الجوية السعودية في 27 ديسمبر طائرتين مسيّرتين أُطلقتا باتجاه الغرب؛ ولم يُبلغ حتى النشر عن أي تعطيل مؤكد في جدة. أكّد الحجز رحلةً برحلة. وأعلنت Maersk رسم موسم ذروة من الشرق الأقصى إلى جدة اعتبارًا من 1 يناير 2027 (800 دولار أمريكي للحاوية 20 قدمًا، و1,600 دولار للحاويتين 40 و45 قدمًا، لغير SPOT حسب PCD). وهو رسم شركة شحن واحدة، لا تحرك مماثل في وسيط السوق. لا توقع للأسعار هنا؛ والقراءة التالية يوم الخميس 31 ديسمبر."
+            }
+          ]
+        }
+      ]
     }
   ]
 }
